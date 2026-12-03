@@ -113,7 +113,7 @@ This supplies $`C=\chi`$ for the trine measurement and the Clifford and Gaussian
 
 Peter W. Shor, “The Classical Capacity Achievable by a Quantum Channel Assisted by Limited Entanglement,” *Quantum Information and Computation* **4**(6–7), 537–545 (2004). [arXiv:quant-ph/0402129](https://arxiv.org/abs/quant-ph/0402129).
 
-The rate formula in Section 3 handles ensembles of shared purifications with their average marginal entropy as the cost. The regularized form allows block coding. This is distinct from the ordinary-capacity additivity theorem above.
+Theorem 1 and equation (6) give the rate formula for ensembles of shared purifications with their average marginal entropy as the cost. The regularized form allows block coding.
 
 <a id="zhu2017"></a>
 

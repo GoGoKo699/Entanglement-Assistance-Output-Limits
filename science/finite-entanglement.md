@@ -63,7 +63,7 @@ w(p,q)\le q\bigl(1+\ln(p/q)\bigr),\qquad
 w(p,q)\le (p+q)/2.
 ```
 
-The first bound follows from $`\ln x\le x-1`$ with $`x=p/q`$. The second integrates the weighted harmonic–arithmetic mean inequality. The diagonal sum is at most one. In the off-diagonal sum with $`i<j`$ and $`i\le K`$, each $`p_j\le1/2`$ is counted at most $`K`$ times. Including the transpose entries bounds this contribution by $`4K(1+1/\ln2)S(\rho)`$. Terms with both indices above $`K`$ contribute at most $`r\sum_{j>K}p_j\le r S(\rho)/\ln(K+1)`$, using $`p_j\le1/(K+1)`$. Combining these estimates with the whole-form row-sum bound gives
+The first bound follows from $`\ln x\le x-1`$ with $`x=p/q`$. The second integrates the weighted harmonic–arithmetic mean inequality. The diagonal sum is at most one. In the off-diagonal sum with $`i\lt j`$ and $`i\le K`$, each $`p_j\le1/2`$ is counted at most $`K`$ times. Including the transpose entries bounds this contribution by $`4K(1+1/\ln2)S(\rho)`$. Terms with both indices above $`K`$ contribute at most $`r\sum_{j>K}p_j\le r S(\rho)/\ln(K+1)`$, using $`p_j\le1/(K+1)`$. Combining these estimates with the whole-form row-sum bound gives
 
 ```math
 \mathcal B(\rho)\le
