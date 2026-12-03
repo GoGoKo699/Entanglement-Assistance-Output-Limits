@@ -502,16 +502,16 @@ PH_j^2P-(PH_jP)^2
 
 <a id="m30"></a>
 
-### M30 — Sharp order, local limit and exact equality
+### M30 — Sharp order, exact equality and finite entanglement cost
 
 **ID and phase:** M30 · narrative/innovation.
 
-**Central question:** Which statements hold for arbitrary channels, and which use a fixed full-rank replacer?
+**Central question:** At a maximally mixed replacer, why do order-sharp gain and exact saturation have different entanglement costs?
 
-**Understanding target:** Trace the arbitrary-channel bound from the regularized Holevo radius to both amplification counts. Combine it with the weak-signal examples to give the worst-case order $`\min\{a,b^2-1\}`$ when $`b\le a`$. State the matching local law for every aspect ratio with a fixed full-rank replacer. At the maximally mixed replacer, explain the sharper local bound $`\min\{r,k+1\}`$ and what exact saturation at $`r\ge2`$ entails.
+**Understanding target:** Trace the arbitrary-channel bound and its matching weak-signal example from M21–M28. Explain why a Schmidt-rank bound on an assisted witness gives no bound in terms of average entropy by itself. For the one-letter weak-signal rate, use the head and tail of the Schmidt spectrum to bound the curvature. Compare the Gaussian schedule's logarithmic entropy cost with the linear cost forced by preserving each eigenspace at exact Clifford saturation. Identify which step would require new control to obtain the unrestricted block capacity.
 
 **Dependencies and story role:** M22, M23, M24, M27, M28, M29. The final synthesis separates the regimes and connects each claim to its proof.
 
-**Conceptual connection:** The output-only bound holds uniformly and commuting outputs retain linear order in $`b`$. A sharp order for arbitrary signal strengths and arbitrarily large output-to-input dimension ratio remains open.
+**Conceptual connection:** A very small Schmidt weight can lower the entanglement cost of a letter without reducing its occupied rank. The rank-two example uses this to beat endpoint time-sharing within the same rate and budget model.
 
-**Source pointers:** [Exact output claims](../science/model.md#uniform-output-bound), [global and local joint dimension laws](../science/joint-dimensions.md), [matching examples](../science/sharp_examples.md).
+**Source pointers:** [Exact output claims](../science/model.md#uniform-output-bound), [global and local joint dimension laws](../science/joint-dimensions.md), [finite-budget proof and benchmark](../science/finite-entanglement.md), [Wilde §19.4 bridge](WILDE_BRIDGE.md#9-charge-the-shared-schmidt-entropy).

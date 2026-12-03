@@ -15,6 +15,7 @@ For a channel T:A→B, write a=dim A, b=rank T(I_A) for its effective output dim
 - [Output-dimension proof](science/output_bound.md): the regularized Holevo information-radius center, binary Holevo bound, output-basis amplification estimate, and capacity consequence.
 - [Joint dimension laws](science/joint-dimensions.md): arbitrary-channel input and output bound, matching finite-dimensional witness, full-rank weak-signal law, and exact local saturation at a maximally mixed replacer.
 - [Matching examples](science/sharp_examples.md): Clifford measure-and-prepare family, exact weak-signal ratio and commuting-output case.
+- [Finite entanglement budget](science/finite-entanglement.md): one-letter weak-signal rate, order-sharp average entropy cost, exact saturation, rank-two endpoint comparison, and the fixed-block boundary.
 - [Worked channel comparisons](science/examples.md): identity, genuine classical stochastic channels, trine measurement, depolarizing limits, and discarded input padding.
 - [Interpretation](science/interpretation.md): physical meaning, exact-factor question, and limits of the result.
 

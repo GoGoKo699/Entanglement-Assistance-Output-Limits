@@ -115,6 +115,10 @@ For a positive definite output state $`\sigma`$, define the replacer $`R_\sigma(
 
 For the maximally mixed replacer, a BSST witness of Schmidt rank $`k`$ has a limiting contribution to the ratio bounded by $`\min\{r,k+1\}`$. The optimized local ratio is exactly $`a+1`$ when $`b\ge a\ge 2`$. When $`r\ge2`$, attaining the exact affine-dimension value $`r`$ requires Schmidt rank at least $`2^{\lfloor r/2\rfloor}`$. This rank is a property of the mutual-information witness in the unlimited-assistance model.
 
+## Finite entanglement assistance near a replacer
+
+In the [finite-budget coding model](finite-entanglement.md#coding-model-and-the-curvature-formula), the shared resources for separate signal letters are pure states with average entanglement entropy at most $`E`$ ebits per use. The decoder can act collectively. For a fixed maximally mixed replacer, the weak-signal gain has a sharp budget order over channels with $`r`$ active output directions and input dimension at least $`r`$. The [entropy-cost theorem](finite-entanglement.md#a-matching-entropy-budget-order) and [exact-equality cost](finite-entanglement.md#exact-saturation-costs-linearly-many-ebits) concern the one-letter rate. General block coding under the same budget has a separate regularized objective.
+
 ## Proof route and interpretation
 
 The [BKM geometry page](bkm_geometry.md) develops the metric comparisons. The [main proof](output_bound.md) starts with the mean state of an optimal Holevo ensemble:

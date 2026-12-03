@@ -26,6 +26,7 @@ Use these sections for the specific connections below. The [milestone map](MILES
 | Optimized reference–output correlation | §13.4, p. 389 | [The assisted-capacity formula](../science/model.md#two-standard-capacity-facts) |
 | Reliable ordinary communication | §20.3, p. 548 | The inequality $`\chi(T)\le C(T)`$ |
 | Reliable communication with preshared entanglement | §21.3, p. 577 | [The final passage from a state inequality to assisted capacity](../science/output_bound.md#from-the-quadratic-bound-to-capacities) |
+| Rate of pure-state entanglement manipulation | §19.4, p. 525 | [Shared Schmidt entropy charged in ebits](../science/finite-entanglement.md#coding-model-and-the-curvature-formula) |
 
 ## Translating notation and assumptions
 
@@ -242,6 +243,12 @@ The same regularized reference works for both counts. Substituting $`k\le a`$ yi
 A fixed full-rank replacer lets both capacities be expanded in the same output metric. The ordinary leading coefficient measures the largest ensemble variance of the output image. The assisted coefficient measures the quadratic size of the joint perturbation after its output marginal is removed. At a maximally mixed replacer, a complex Gaussian average bounds the assisted-to-ordinary coefficient ratio by $`\min\{r,k+1\}`$ for a Schmidt-rank-$`k`$ input. The qubit example has $`r=3`$ and $`k=2`$, and its limiting ratio of three reaches both terms of the bound.
 
 With a fixed full-rank replacer, traceless Gaussian observables produce $`\min\{a,b^2-1\}`$ directions with a bounded ordinary image radius and accumulated reference correlations. These measure-and-prepare channels reach the matching order with input dimension proportional to $`b^2`$ when the aim is quadratic gain in $`b`$. Exact saturation of the local $`r`$ bound at the maximally mixed replacer, for $`r\ge2`$, forces anticommutation on the occupied input subspace and Schmidt rank at least $`2^{\lfloor r/2\rfloor}`$. Thus the dimension cost of exact saturation can be much larger than the dimension needed for the right order. See the [local law and saturation proof](../science/joint-dimensions.md).
+
+### 9. Charge the shared Schmidt entropy
+
+Wilde's entanglement manipulation theorem gives the asymptotic conversion rate of a pure shared state in Bell pairs. Use this entropy as the mean cost of an input letter in [Shor's finite-assistance coding formula](../references/RELATED_WORK.md#shor2004). For a small Schmidt probability, its ability to contribute to the joint curvature is limited by a probability times a logarithm. Splitting the spectrum into its larger entries and its tail controls the total gain by the mean entropy. At exact equality, the Clifford observables preserve each Schmidt eigenspace, so each nonzero eigenvalue must occur with substantial multiplicity.
+
+The [rank-two example](../science/finite-entanglement.md#a-rank-two-clifford-benchmark) applies this accounting to a partially entangled pair. A pair with Schmidt weights 0.01 and 0.99 costs about 0.081 ebits per use in the asymptotic accounting. Its small-signal gain already exceeds the endpoint time-share at that cost. The proof accounts for all letters and allows collective decoding.
 
 ## Connect this bridge to the project map
 

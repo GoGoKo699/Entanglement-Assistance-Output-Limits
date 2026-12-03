@@ -13,6 +13,7 @@ The educational anchor is **Mark M. Wilde, *Quantum Information Theory*, second 
 | Check definitions and assumptions | [Communication model](../science/model.md#communication-task) and [effective output dimension](../science/model.md#effective-output-dimension) |
 | Understand the uniform estimates | [BKM geometry](../science/bkm_geometry.md), [the output bound](../science/output_bound.md#the-theorem), and [joint dimension laws](../science/joint-dimensions.md) |
 | Compare a small sender with exact saturation | [Joint dimension laws](../science/joint-dimensions.md) and [the Clifford family](../science/sharp_examples.md) |
+| Price the shared entanglement | [Entropy-budget proof](../science/finite-entanglement.md) and [M30](MILESTONES.md#m30) |
 | Trace imported theorems and the contribution | [Related work and primary sources](../references/RELATED_WORK.md) |
 
 ## How the map fits the science

@@ -33,4 +33,4 @@ For the weak-signal law, the full-rank replacer itself supplies the quadratic re
 
 ## Open regimes
 
-The global sharp order for outputs much larger than inputs and the exact optimal coefficient in $`G_b`$ remain open here. The capacity model assumes unlimited prior entanglement. The Schmidt-rank bound characterizes a witness within that model, while a finite entanglement budget defines a separate operational problem.
+The global sharp order for outputs much larger than inputs and the exact optimal coefficient in $`G_b`$ remain open here. The [finite-budget result](finite-entanglement.md) prices shared entanglement by average entropy across signal letters. Near a maximally mixed replacer the product-signal code can retain the quadratic order with logarithmically many ebits in $`b`$, whereas exact saturation of all $`b^2-1`$ output directions costs order $`b^2`$ ebits. The unrestricted finite-budget block capacity remains open for these examples.
