@@ -33,6 +33,8 @@ The worked trine example uses [Shor's additivity theorem](#shor2002) and [Holevo
 
 ## Primary sources
 
+The [finite-budget analysis](../science/finite-entanglement.md) imports Shor's entanglement-cost coding formula and applies the local BKM expansion to its joint and output-mean terms. The new estimates control the curvature by the entropy of an arbitrary Schmidt spectrum and identify the equality cost. Wolff et al. optimize with unlimited entanglement. Superadditivity of limited assistance for some channels separates a one-letter result from a regularized capacity claim.
+
 <a id="wolff2025"></a>
 
 ### Wolff et al. — Input-dimension bound
@@ -104,6 +106,22 @@ Relevant locations: equations (23)–(26) and the subsequent discussion of the t
 Peter W. Shor, “Additivity of the Classical Capacity of Entanglement-Breaking Quantum Channels,” *Journal of Mathematical Physics* **43**(9), 4334–4340 (2002). [DOI: 10.1063/1.1498000](https://doi.org/10.1063/1.1498000). [arXiv:quant-ph/0201149](https://arxiv.org/abs/quant-ph/0201149).
 
 This supplies $`C=\chi`$ for the trine measurement and the Clifford and Gaussian measure-and-prepare examples.
+
+<a id="shor2004"></a>
+
+### Shor — Classical communication with a limited entanglement budget
+
+Peter W. Shor, “The Classical Capacity Achievable by a Quantum Channel Assisted by Limited Entanglement,” *Quantum Information and Computation* **4**(6–7), 537–545 (2004). [arXiv:quant-ph/0402129](https://arxiv.org/abs/quant-ph/0402129).
+
+The rate formula in Section 3 handles ensembles of shared purifications with their average marginal entropy as the cost. The regularized form allows block coding. This is distinct from the ordinary-capacity additivity theorem above.
+
+<a id="zhu2017"></a>
+
+### Zhu, Zhuang and Shor — Superadditivity with limited assistance
+
+Elton Yechao Zhu, Quntao Zhuang, and Peter W. Shor, “Superadditivity of the Classical Capacity with Limited Entanglement Assistance,” *Physical Review Letters* **119**, 040503 (2017). [DOI](https://doi.org/10.1103/PhysRevLett.119.040503). [arXiv:1704.06955](https://arxiv.org/abs/1704.06955).
+
+The example has additive ordinary capacity and a superadditive limited-assistance rate. It leaves the fixed-block curvature calculation here intact, while showing that ordinary additivity alone cannot settle its block-length dependence.
 
 <a id="holevo2012"></a>
 

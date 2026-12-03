@@ -11,6 +11,6 @@ checks = (
 for script, reference in checks:
     subprocess.run([sys.executable, str(root / script), '--compare',
                     str(root / 'expected' / reference)], check=True)
-for script in ('check_sharp_output.py', 'check_joint_dimensions.py'):
+for script in ('check_sharp_output.py', 'check_joint_dimensions.py', 'check_finite_entanglement.py'):
     subprocess.run([sys.executable, '-B', str(root / script)], check=True)
 print('PASS: all finite scientific checks completed.')

@@ -14,6 +14,8 @@ r&\le b^2-1,\qquad \chi(T)\le C(T).
 
 The bound is uniform through arbitrarily small ordinary capacities and output eigenvalues. The same sharp order holds for every aspect ratio in the weak-signal limit about a fixed full-rank replacer. A Gaussian-observable construction reaches the quadratic order with $`a=\Theta(b^2)`$. The [Clifford family](science/sharp_examples.md) reaches the exact limiting ratio $`b^2-1`$. At a maximally mixed replacer, exact saturation of the affine-dimension bound requires Schmidt support exponential in the number of directions. When all output states commute, the worst-case gain with unrestricted input dimension grows linearly in $`b`$.
 
+With a finite average entanglement budget, [product-signal coding](science/finite-entanglement.md) near a maximally mixed replacer needs order $`\log_2(r+1)`$ ebits per use to retain order-$`r`$ gain. Exact gain $`r`$ requires at least $`\lfloor r/2\rfloor`$ ebits per use and a Clifford channel attains that threshold. A rank-two code also beats time-sharing between the two endpoints on the same channel at a nonzero signal.
+
 ## Read the science
 
 | Question | Account |
@@ -23,6 +25,7 @@ The bound is uniform through arbitrarily small ordinary capacities and output ei
 | How do the input and output jointly constrain the ratio? | [Joint-dimension law](science/joint-dimensions.md) |
 | How does output geometry control entangled inputs? | [Output-dimension bound](science/output_bound.md) |
 | Which families give exact limits and separate commuting outputs? | [Weak-signal channels and commuting outputs](science/sharp_examples.md) |
+| How much shared entanglement does the weak-signal gain cost? | [Finite entanglement budget](science/finite-entanglement.md) |
 | What happens for identity, classical, measurement and depolarizing channels? | [Worked channel comparisons](science/examples.md) |
 | What is the physical conclusion, and what remains open? | [Interpretation](science/interpretation.md) |
 | What is inherited and what changes relative to earlier work? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
@@ -50,7 +53,7 @@ The checks cover both amplification estimates, depolarizing limits at high preci
 
 The bounded system is the output of one channel use. The receiver's share of the preshared entanglement is unrestricted. The ordinary capacity allows collective encoding and decoding across many independent uses; no general single-letter formula for it is assumed.
 
-The weak-signal statements take the signal strength to zero at fixed dimensions, replacer, and perturbation. Both rates vanish quadratically in that limit. The global sharp order for outputs much larger than inputs, the general exact optimal constant, and capacity with a finite entanglement budget remain open here.
+The weak-signal statements take the signal strength to zero at fixed dimensions, replacer, and perturbation. Both rates vanish quadratically in that limit. The finite-budget law concerns product signals with collective decoding. The regularized finite-budget capacity, the global sharp order for outputs much larger than inputs, and the general exact optimal constant remain open here.
 
 ## Purpose and contact
 
