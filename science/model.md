@@ -1,6 +1,6 @@
 # Model and exact claims
 
-[Repository overview](../README.md) · [Joint-dimension law](joint-dimensions.md) · [Output bound](output_bound.md) · [Examples](examples.md)
+[Repository overview](../README.md) · [Main theorem](dimension-laws.md) · [Output bound](quadratic-output.md) · [Examples](examples.md)
 
 ## Communication task
 
@@ -89,27 +89,20 @@ This is the affine dimension of the output image and is independent of the choic
 
 ## Uniform output bound
 
-**Theorem.** Every channel in the stated model satisfies
-
-```math
-C_E(T)\le\bigl(2\sqrt{(e-1)r}+\sqrt b\bigr)^2\,\chi(T)
-\le\bigl(2\sqrt{(e-1)r}+\sqrt b\bigr)^2\,C(T).
-```
-
-The input dimension can be arbitrarily large and the nonzero output eigenvalues can be arbitrarily small. When $`C(T)=0`$ the inequality implies $`C_E(T)=0`$. If $`b=1`$ or $`r=0`$, the channel is a replacer and $`C_E=C=\chi=0`$.
-
-For positive $`C(T)`$, the theorem bounds the ratio by $`O(b^2)`$. The [measure-and-prepare witness](sharp_examples.md) makes the ratio approach $`b^2-1`$ at each fixed $`b\ge2`$, so the quadratic order is sharp. When the output image consists of mutually commuting states, simultaneous diagonalization gives $`r\le b-1`$. The diagonal witness approaches $`b-1`$, and the [commuting-output proof](sharp_examples.md#commuting-outputs-give-a-linear-law) gives $`C_E\le b\chi`$.
+Every channel in the model satisfies $`C_E(T)\le2b^2\chi(T)\le2b^2 C(T)`$. This is uniform over sender dimensions, nonzero output eigenvalues and signal strength. For $`C=0`$ all three rates vanish. For $`b\ge2`$ the [output theorem](quadratic-output.md) and [spectral examples](spectral-optimum.md) put the supremum of $`C_E/C`$ with unrestricted finite sender between $`2b^2-b-1`$ and $`2b^2`$. For commuting outputs the supremum lies between $`b-1`$ and $`b`$ by the [commuting-output proof](sharp_examples.md#commuting-outputs-give-a-linear-law).
 
 ## Joint-dimension and weak-signal results
 
-The [joint-dimension bound](joint-dimensions.md) adds the sender dimension to the same uniform converse.
+The [input and affine bounds](dimension-laws.md) give
 
 ```math
-C_E(T)\le
-\left(\sqrt{2(e-1)\min\{2r,4a-3\}}+\sqrt b\right)^2\,\chi(T).
+\begin{aligned}
+ C_E &\le (12a-11)\chi,\\
+ C_E &\le \left(\frac1{2\ln2-1}+\frac45\right)r\chi.
+\end{aligned}
 ```
 
-At fixed dimensions $`2\le b\le a`$, the supremum of $`C_E(T)/C(T)`$ over channels with positive ordinary capacity is $`\Theta(\min\{a,b^2-1\})`$. The upper bound holds at every signal strength. The lower bound uses weak entanglement-breaking channels. The order also holds for $`b\le K a`$ with fixed $`K`$, with constants allowed to depend on $`K`$.
+The worst gain for $`a,b\ge2`$ has order $`\min\{a,b^2-1\}`$, uniformly in their ratio. At each feasible prescribed $`r\ge1`$ the order is $`\min\{a,r\}`$. [Measure-and-prepare examples](spectral-optimum.md#prescribing-the-affine-dimension) establish the lower bounds.
 
 For a positive definite output state $`\sigma`$, define the replacer $`R_\sigma(X)=\mathrm{Tr}(X)\sigma`$. A weak signal has the form $`T_t=R_\sigma+tL`$, with a fixed nonconstant affine output perturbation on states. The local ratio first takes $`t\to0`$ at fixed $`a,b,\sigma,L`$. Optimizing that limit over perturbations gives $`\Theta(\min\{a,b^2-1\})`$ for every $`a,b\ge2`$ and each fixed full-rank $`\sigma`$. The required signal size can depend on the dimensions, the spectrum of $`\sigma`$, and the perturbation.
 
@@ -119,12 +112,8 @@ For the maximally mixed replacer, a BSST witness of Schmidt rank $`k`$ has a lim
 
 In the [finite-budget coding model](finite-entanglement.md#coding-model-and-the-curvature-formula), the shared resources for separate signal letters are pure states with average entanglement entropy at most $`E`$ ebits per use. The decoder can act collectively. For a fixed maximally mixed replacer, the weak-signal gain has a sharp budget order over channels with $`r`$ active output directions and input dimension at least $`r`$. The [entropy-cost theorem](finite-entanglement.md#a-matching-entropy-budget-order) and [exact-equality cost](finite-entanglement.md#exact-saturation-costs-linearly-many-ebits) concern the one-letter rate. General block coding under the same budget has a separate regularized objective.
 
+The [regularized theorem](regularized-assistance.md) allows arbitrary block lengths in the same entropy model. It exchanges the signal limit and the supremum over block lengths and proves the lower bound of $`\lfloor r/2\rfloor`$ ebits per use for exact limiting gain $`r\ge2`$. The [two-sector examples](equal-endpoints.md) have different costs for the same smaller target even though their ordinary and unlimited assisted capacities agree.
+
 ## Proof route and interpretation
 
-The [BKM geometry page](bkm_geometry.md) develops the metric comparisons. The [main proof](output_bound.md) starts with the mean state of an optimal Holevo ensemble:
-
-1. Bound all image states above by a constant multiple of the regularized center $`\sigma+\chi(T)I`$.
-2. Use the relative-entropy radius to bound the image's BKM squared radius by $`2(e-1)\chi(T)`$.
-3. Resolve the joint channel perturbation into $`r`$ Hermitian output directions and account for the regularization in the reference state.
-
-The [joint proof](joint-dimensions.md) uses the same regularized center for a second amplification estimate over the input Schmidt directions. The local calculation uses a fixed full-rank replacer and compares the two capacities to their respective quadratic coefficients. The [interpretation](interpretation.md) relates these regimes to the size of the sender and the gain possible with commuting outputs.
+The [entropy comparison](entropy-comparison.md) upper bounds relative entropy by the average of two quadratic forms. [Estimating the output coordinates](quadratic-output.md) gives the leading constant two. [Pairing reference indices and optimizing the trace correction](dimension-laws.md) gives the two linear bounds. See the [scientific account](README.md) for the reading order and [interpretation](interpretation.md) for open problems.

@@ -4,6 +4,8 @@
 
 Near a maximally mixed replacer with $`r`$ active output directions, retaining a gain of order $`r`$ requires and suffices with order $`\log_2(r+1)`$ ebits per use in the one-letter coding model. Exact gain $`r`$ demands at least $`\lfloor r/2\rfloor`$ ebits per use. These two thresholds price the same entropy budget.
 
+For the companion results, the [regularized proof](regularized-assistance.md) extends the exact threshold to arbitrary blocks. The [equal-endpoint construction](equal-endpoints.md) compares two budgets for a smaller common target.
+
 ## Coding model and the curvature formula
 
 Consider $`T_t(X)=\mathrm{Tr}(X)u+tL(X)`$ with $`u=I_b/b`$ and a fixed Hermiticity-preserving, trace-annihilating $`L`$. The affine dimension of $`L(\rho)`$ over input states is $`r\ge2`$. Take $`t\to0`$ at fixed input dimension, output dimension, perturbation, and budget. The [measure-and-prepare realization](joint-dimensions.md#the-weak-signal-capacity-ratio) is physical and entanglement breaking for sufficiently small $`|t|`$. The ordinary capacity $`C(T_t)`$ thus equals its Holevo capacity.
@@ -106,4 +108,4 @@ At fixed block length $`n`$, the first derivative of $`T_t^{\otimes n}`$ contain
 
 A repeated classical flag illustrates why the shared entropy cannot simply be counted at each site. In the rank-two code spanned by $`|0\rangle^{\otimes n}`$ and $`|1\rangle^{\otimes n}`$ for $`n\ge2`$, a single-site Pauli $`Z`$ compresses to logical $`Z`$, while single-site $`X,Y`$ compress to zero. The balanced ensemble that swaps the two Schmidt weights has coefficient one per use at every shared entropy. Replicating the label supplies no increase above the ordinary coefficient.
 
-The block calculation first fixes $`n`$ and then takes $`t\to0`$. The general capacity would require control uniform in block length or tensorization at nonzero signal. [Limited-assistance superadditivity](../references/RELATED_WORK.md#zhu2017) prevents inferring either solely from ordinary-capacity additivity. The entropy-budget order and exact saturation theorem here concern the one-letter problem.
+The block calculation first fixes $`n`$ and then takes $`t\to0`$. [Limited-assistance superadditivity](../references/RELATED_WORK.md#zhu2017) prevents inferring uniformity from ordinary additivity alone. The [regularized proof](regularized-assistance.md) obtains an upper bound uniform in block length by revealing the measurement records of a random subset of the inputs. The one-letter budget order above concerns product signals. Exact saturation has the same threshold even with arbitrary blocks.

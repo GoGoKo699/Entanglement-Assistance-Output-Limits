@@ -1,6 +1,6 @@
 # Verification
 
-[Scientific account](../science/README.md) · [Output bound](../science/output_bound.md) · [Joint dimension law](../science/joint-dimensions.md) · [Worked examples](../science/examples.md)
+[Scientific account](../science/README.md) · [Output bound](../science/quadratic-output.md) · [Joint dimension law](../science/dimension-laws.md) · [Worked examples](../science/examples.md)
 
 ## Run the finite checks
 
@@ -11,7 +11,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner compares the amplification and depolarizing reports with the files in [expected/](expected/), then checks the weak-signal families, joint dimension laws and finite entanglement budget. It exits unsuccessfully if an inequality or reference comparison fails.
+The runner executes eleven checks. The first two compare regenerated values with the files in [expected/](expected/). The rest test individual inequalities, matrix identities and channel constructions directly. Run Python with assertions enabled. A failed check stops the runner.
 
 | Check | Purpose | Scope |
 |---|---|---|
@@ -20,6 +20,24 @@ The runner compares the amplification and depolarizing reports with the files in
 | [Weak-signal output examples](check_sharp_output.py) | Check the Clifford relations, measure-and-prepare realization, spectral capacity bounds, and limiting coefficients | Full qubit and qutrit outputs and commuting qutrit outputs |
 | [Joint dimension laws](check_joint_dimensions.py) | Check the input-sensitive BKM estimate, exact weak-signal coefficients, and dimension of the Clifford witnesses | Two uniform-output sizes, one seeded Gaussian qutrit-output example, and Clifford families with two through seven directions |
 | [Finite entanglement budget](check_finite_entanglement.py) | Check the entropy estimate, exact-equality structure, finite-signal rank-two comparison, and fixed-block diagnostic | Uneven Schmidt spectra, a 15-direction Clifford channel, a Gaussian qutrit-output witness, and two- and three-use repeated flags |
+| [Averaged metric](check_sharp_metric.py) | Test the entropy inequality, optimal mixing weight, Schmidt weights and support compression | 361 scalar comparisons, 180 matrix comparisons, 64 joint forms, integral and orientation tests |
+| [Schmidt pairs](check_pairs.py) | Compare dephasing with the weighted pair sum and explicit binary ensembles | 33 channel and input cases, 135 normalized pairs |
+| [Affine dimension](check_affine.py) | Check the measurement inequality and both metric corrections | 40 measurement examples and 50 noncommuting corrections |
+| [Output constant](check_output_constant.py) | Check the Gram bound, Gibbs test, shifted coordinates and geometric spectra | 312 states, 12,792 two-level tests and six spectrum sizes |
+| [Spectral optimum](check_spectra.py) | Reconstruct joint curvatures and evaluate a finite-rate example at high precision | Four Clifford examples and five shared-vector examples |
+| [Arbitrary blocks](check_blocks.py) | Enumerate the random measurement records and check entropy estimates | 12 conditioning tests on two or three uses, plus 18 Clifford tests |
+
+## Sharp dimension bounds
+
+The [averaged metric](../science/entropy-comparison.md) tests include singular matrices, unequal traces and a directed qubit transition for which the Schmidt transpose changes the answer. The [dimension proofs](../science/dimension-laws.md) are checked against explicit binary ensembles and feasible measurements. Testing the latter checks the dual inequality without optimizing a semidefinite program.
+
+For the [output bound](../science/quadratic-output.md), the code takes the radius equal to the relative entropy of each sampled state against a fixed reference. It checks the inequalities before and after shifting that reference. The geometric examples group the level pairs by their distance and evaluate log ratios directly, so even the smallest levels need no floating-point representation as probabilities.
+
+The [spectral checks](../science/spectral-optimum.md) use direct joint matrices in small dimensions. For the larger shared-vector examples they diagonalize a representative block at 75-digit precision and use its multiplicity. At output dimension 64 the calculated mutual information divided by the ordinary capacity upper bound is about 2233.79. This is a lower bound on the gain of that channel.
+
+## Block coding
+
+For the [regularized formula](../science/regularized-assistance.md), the script enumerates every subset and every revealed outcome in a qubit example, checks the divergence chain rule, and accounts for the conditional entropy budget and the score of each padded block. The [cost comparison](../science/equal-endpoints.md) tests include canonical-purification correlations, pair biases and a maximally entangled projection. The uniform limit for unbounded block lengths requires the analytic argument.
 
 ## Complete-amplification audit
 
@@ -76,4 +94,4 @@ Regeneration is appropriate after a reviewed change to the calculation, not a su
 
 ## Analytical scope
 
-The [written proof](../science/output_bound.md), together with the [inherited metric lemmas](../science/bkm_geometry.md) and [capacity theorems](../references/RELATED_WORK.md), establishes the bound for every channel in the model. The finite calculations test algebraic contractions, numerical conventions and representative limiting formulas. They do not certify global novelty, optimal scaling, infinite-dimensional extensions or the general theorem by sampling.
+The [dimension proofs](../science/dimension-laws.md), [output estimate](../science/quadratic-output.md) and [capacity theorems](../references/RELATED_WORK.md) establish the bounds for every channel in the model. The finite calculations test algebraic contractions, numerical conventions and representative limiting formulas. Sampling alone cannot establish optimal scaling or a universal theorem.
