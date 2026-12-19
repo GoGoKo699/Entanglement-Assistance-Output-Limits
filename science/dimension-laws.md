@@ -57,7 +57,7 @@ For example, when $`k=3`$ the three normalized pairs have weights $`p_1+p_2`$, $
 
 ### Bound one pair
 
-Suppress $`ij`$, put $`q=p_i/s_{ij}`$, $`P=\mathrm{diag}(q,1-q)`$, $`m=(T_{ii}+T_{jj})/2`$, $`z=(T_{ii}-T_{jj})/2`$ and $`X=T_{ij}`$. The two basis inputs and the real and imaginary balanced superpositions give three binary ensembles with displacements $`z,\operatorname{Re}X,\operatorname{Im}X`$ about $`m`$, using Hermitian parts. The BKM inner product of two Hermitian matrices is real, so the squared norms of these two parts add to the squared norm of $`X`$. The midpoint estimate gives $`K_m(z)\le2\chi`$ and $`K_m(X)\le4\chi`$.
+Suppress $`ij`$, put $`q=p_i/s_{ij}`$, $`P=\mathrm{diag}(q,1-q)`$, $`m=(T_{ii}+T_{jj})/2`$, $`z=(T_{ii}-T_{jj})/2`$ and $`X=T_{ij}`$. The two basis inputs and the real and imaginary balanced superpositions give three binary ensembles with displacements $`z,\mathrm{Re}\,X,\mathrm{Im}\,X`$ about $`m`$, using Hermitian parts. The BKM inner product of two Hermitian matrices is real, so the squared norms of these two parts add to the squared norm of $`X`$. The midpoint estimate gives $`K_m(z)\le2\chi`$ and $`K_m(X)\le4\chi`$.
 
 Positivity of the two-by-two block matrix forces the off-diagonal blocks to vanish outside the support of $`m`$. The product-reference identity and the entropy comparison on this support give
 

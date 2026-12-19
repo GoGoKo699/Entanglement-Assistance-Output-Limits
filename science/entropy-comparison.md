@@ -250,7 +250,7 @@ Now send $`q\downarrow0`$. The last fraction tends to zero. The necessity also h
 pq\,j(pu,qv)\le\frac{p+q}{2}\,h(u,v).
 ```
 
-**Proof.** Homogeneity reduces the claim to $`p+q=1`$. Write $`x=pu`$, $`y=qv`$, $`z=(x-y)/(x+y)`$ and $`w=p-q`$. Exchanging the two pairs if necessary gives $`z\ge0`$. Put $`f(s)=\operatorname{arctanh}(s)`$ and $`a(s)=f(s)/s`$ with $`a(0)=1`$. Direct substitution yields
+**Proof.** Homogeneity reduces the claim to $`p+q=1`$. Write $`x=pu`$, $`y=qv`$, $`z=(x-y)/(x+y)`$ and $`w=p-q`$. Exchanging the two pairs if necessary gives $`z\ge0`$. Put $`f(s)=\mathrm{arctanh}(s)`$ and $`a(s)=f(s)/s`$ with $`a(0)=1`$. Direct substitution yields
 
 ```math
 \begin{aligned}
