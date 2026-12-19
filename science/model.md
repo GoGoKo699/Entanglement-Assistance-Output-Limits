@@ -42,13 +42,13 @@ S\!\left(\sum_xp_xT(\rho_x)\right)
 \right],
 ```
 
-where the supremum is over finite ensembles of input states. The [Holevo–Schumacher–Westmoreland coding theorem](../references/RELATED_WORK.md#holevo1998) makes these ensemble rates achievable. In particular,
+where the supremum is over finite ensembles of input states. The [Holevo–Schumacher–Westmoreland coding theorem](../references/RELATED_WORK.md#holevo1998) applied to blocks makes each block ensemble rate achievable. The Holevo bound and Fano’s inequality give the converse. Thus
 
 ```math
-\chi(T)\le C(T).
+\chi(T)\le C(T)=\sup_{n\ge1}\frac{\chi(T^{\otimes n})}{n}.
 ```
 
-The ordinary capacity can require regularization. The proof uses the displayed lower bound and never assumes $`C(T)=\chi(T)`$.
+The upper bounds on the gain use $`\chi(T)\le C(T)`$. The [construction for prescribed rates](attainable-rates.md) controls the full supremum.
 
 The [Bennett–Shor–Smolin–Thapliyal theorem](../references/RELATED_WORK.md#bsst2002) gives
 
@@ -97,7 +97,15 @@ C_E\le2\ln(1+N\chi)\le2\ln(1+NC).
 
 If rates are in bits, the first inequality reads $`C_E\le2\log_2(1+N\chi\ln 2)`$. In either unit $`C_E\le 2N\chi\le 2NC`$. For $`C=0`$ all three rates vanish.
 
-For $`b\ge2`$, the [spectral examples](spectral-optimum.md) and this bound put the supremum of $`C_E/C`$ with unrestricted finite sender and output support dimension at most $`b`$ between $`2b^2-b-1`$ and $`2b^2-2`$. The [rate corollary](quadratic-output.md#the-rate-cost-of-approaching-two) forces $`C=o(b^{-2})`$ and $`C_E=o(1)`$ along any sequence approaching the leading coefficient. For [commuting outputs](sharp_examples.md#commuting-outputs-give-a-linear-law) the supremum lies between $`b-1`$ and $`b`$.
+For $`b\ge2`$, define $`G_b`$ as the supremum of $`C_E/C`$ over $`C\gt0`$, arbitrary finite sender dimension and effective output support dimension at most $`b`$. Put $`W_b=2b^2-b-1`$. The [spectral construction](spectral-optimum.md) and [positive entropy test](gain-remainder.md) give, for an absolute constant $`K_0`$,
+
+```math
+ W_b\le G_b\le W_b+\min\{9(b-1)/16,K_0\}.
+```
+
+The [exact qubit optimum](qubit-optimum.md) is $`G_2=\ln(4/3)/[(5/3)\ln2-\ln3]`$. For [commuting outputs](sharp_examples.md#commuting-outputs-give-a-linear-law) the supremum is between $`b-1`$ and $`b`$.
+
+The [rate corollary](quadratic-output.md#the-rate-cost-of-approaching-two) and [matching construction](attainable-rates.md) characterize positive ordinary rates for approaching the leading coefficient. The condition is $`C=o(b^{-2})`$ and then $`C_E=o(1)`$. Within the class defining $`G_b`$, requiring $`C_E/C\ge W_b-D`$ with fixed $`D\gt0`$ gives the [smaller rate scale](gain-remainder.md#rates-within-a-fixed-additive-window) $`\exp[-\Theta_D(b^2\ln^2 b)]`$ for the supremum of each rate.
 
 ## Joint-dimension and weak-signal results
 

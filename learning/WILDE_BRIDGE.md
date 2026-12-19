@@ -1,6 +1,6 @@
 # From Wilde to the input and output dimension laws
 
-[Learning route](README.md) · [30-milestone map](MILESTONES.md) · [Dimension laws](../science/dimension-laws.md) · [Output coefficient](../science/quadratic-output.md)
+[Learning route](README.md) · [34-milestone map](MILESTONES.md) · [Dimension laws](../science/dimension-laws.md) · [Output coefficient](../science/quadratic-output.md)
 
 Alice sends classical messages through a noisy quantum channel. Bob tries to recover them from the received systems. Sharing entanglement before transmission changes the correlations available to the encoder and decoder, and can increase the reliable rate even when the transmitted system is a single qubit.
 
@@ -138,7 +138,7 @@ An absolute bound such as $`C_E\le2`$ loses control of the multiplier as $`C`$ v
 
 ## What must be added to the textbook foundations
 
-The capacity formulas reduce the problem to comparing correlations created by entangled inputs with information carried by ordinary ensembles. Steps 1–6 derive the output bound and its consequences for absolute rates. Step 7 counts input and image dimensions. Steps 8–9 test the bounds and ask how much entanglement the examples cost.
+The capacity formulas reduce the problem to comparing correlations created by entangled inputs with information carried by ordinary ensembles. Steps 1–6 derive the output bound and its consequences for absolute rates. Step 7 counts input and image dimensions. Steps 8–9 test the bounds and ask how much entanglement the examples cost. Step 10 returns to the qubit and compares two ways of approaching the optimum.
 
 ### 1. Resolve relative entropy into a quadratic form
 
@@ -324,7 +324,7 @@ For general $`b\ge2`$, let $`G_b`$ denote the supremum over all signal strengths
 2b^2-b-1\le G_b\le2b^2-2 .
 ```
 
-Thus $`G_b/b^2\to2`$. The exact value at fixed $`b`$ remains open. The [shared-vector construction](../science/spectral-optimum.md#reaching-the-leading-coefficient-two) needs only $`1+\binom b2`$ input dimensions to reach the leading coefficient.
+Thus $`G_b/b^2\to2`$. Step 10 sharpens the upper estimate. The [shared-vector construction](../science/spectral-optimum.md#reaching-the-leading-coefficient-two) needs only $`1+\binom b2`$ input dimensions to reach the leading coefficient.
 
 ### 9. Charge the shared Schmidt entropy
 
@@ -341,6 +341,23 @@ Achieving the full limiting gain $`r\ge2`$ costs at least $`\lfloor r/2\rfloor`$
 
 The baseline matters. With a changing, strongly nonuniform spectrum, [finite signals](../science/spectral-optimum.md#finite-signals-with-vanishing-entanglement-cost) can reach the leading coefficient two while the shared entropy per use tends to zero. Step 6 shows why any channel sequence approaching that coefficient must have vanishing absolute rates.
 
+### 10. Return to the qubit and compare rate targets
+
+**Try the other endpoint.** The full physical range of the qubit depolarizing parameter extends down to $`q=-1/3`$. To realize this endpoint, choose a Pauli axis uniformly, measure it and prepare the opposite eigenstate. In the ordinary scheme the bit flips with probability $`2/3`$. In the Bell scheme the intended label never occurs and the other three are equally likely. Using the same capacity formulas as before, in bits per use,
+
+```math
+C=1-h_2(1/3),\qquad C_E=2-\log_2 3 .
+```
+
+The ratio is $`5.079759\ldots`$. The [qubit proof](../science/qubit-optimum.md) shows that even an arbitrarily large finite sender cannot improve it. A key step is to measure the output in the Holevo center’s eigenbasis. The classical information left is at most $`\chi`$. Bounding the loss from discarding the off-diagonal block gives the converse, with [certified intervals](../science/qubit-certificates.md) for biased centers.
+
+**How close to optimal?** For larger outputs set $`W_b=2b^2-b-1`$. The [sharper proof](../science/gain-remainder.md) keeps the positive matrix in a spectral integral for the entropy comparison of step 4. It shows that $`G_b-W_b`$ stays bounded by an absolute constant. The exact values remain open for $`b\ge3`$.
+
+For positive ordinary capacity and output support of dimension at most $`b`$, compare two targets as $`b`$ grows. Here the rates are in nats per use.
+
+- A gain of at least $`W_b-1`$ forces $`\ln(1/C)=\Omega(b^2(\ln b)^2)`$. A [measure-and-prepare construction](../science/gain-remainder.md#rates-within-a-fixed-additive-window) matches this order.
+- For $`C_E/(b^2 C)\to2`$, the necessary condition from step 6 is [also sufficient](../science/attainable-rates.md) with unrestricted finite input dimension. For example, one can prescribe $`C=1/(b^2\ln b)`$ for all large $`b`$ and get $`C_E\sim2/\ln b`$. The proof bounds the ordinary rate even when the sender entangles signals across channel uses.
+
 ## Connect this bridge to the project map
 
-[Milestones M01–M14](MILESTONES.md#background-preliminaries) cover the underlying textbook concepts and the BKM comparison. [M15–M23](MILESTONES.md#m15) follow the channel geometry to the three upper estimates. [M24–M30](MILESTONES.md#m24) compare channel examples, spectra and resource budgets. For the full proofs, use the [scientific account](../science/README.md) and [primary references](../references/RELATED_WORK.md).
+[Milestones M01–M14](MILESTONES.md#background-preliminaries) cover the underlying textbook concepts and the BKM comparison. [M15–M23](MILESTONES.md#m15) follow the channel geometry to the three upper estimates. [M24–M30](MILESTONES.md#m24) compare channel examples, spectra and resource budgets. [M31–M34](MILESTONES.md#m31) develop the sharper bounds and rate targets of step 10. For the full proofs, use the [scientific account](../science/README.md) and [primary references](../references/RELATED_WORK.md).

@@ -25,10 +25,13 @@ A constant channel has $`r=0`$ and all three rates vanish. For prescribed $`a,b\
 Optimizing over $`r`$ gives order $`\min\{a,b^2-1\}`$ at every aspect ratio. For $`b\ge2`$, let $`G_b`$ be the supremum over unrestricted finite sender dimension, effective output dimension at most $`b`$ and $`C>0`$. Then
 
 ```math
-2b^2-b-1\le G_b\le 2b^2-2 .
+\begin{aligned}
+ W_b&=2b^2-b-1,\\
+ W_b&\le G_b\le W_b+\min\{9(b-1)/16,K_0\}.
+\end{aligned}
 ```
 
-Thus $`G_b/b^2\to2`$. The same limit holds among entanglement-breaking channels. The [output proof](quadratic-output.md) gives the upper endpoint. The [fixed-spectrum construction](spectral-optimum.md#optimizing-over-the-spectrum) and [extension to any feasible affine dimension](spectral-optimum.md#prescribing-the-affine-dimension) give the lower bounds at exact output dimension. The lower endpoint for $`G_b`$ is the exact weak-signal supremum over full-rank baselines. The interval has width $`b-1`$ and the exact global value remains open.
+The [positive entropy test](gain-remainder.md) gives this upper bound for an absolute constant $`K_0`$. Its coefficient can also replace $`2(b^2-1)`$ in $`B`$ above, since the proof bounds $`C_E/\chi`$. The [fixed-spectrum construction](spectral-optimum.md#optimizing-over-the-spectrum) and [extension to prescribed affine dimension](spectral-optimum.md#prescribing-the-affine-dimension) give the lower bounds at exact output dimension. Thus $`G_b=2b^2-b+O(1)`$ even within the entanglement-breaking class. The weak-signal optimum is $`W_b`$. The [qubit value](qubit-optimum.md) strictly exceeds $`W_2=5`$. The exact value for each $`b\ge3`$ remains open.
 
 The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) also gives a necessary condition for approaching the leading coefficient. For any sequence with $`C>0`$,
 
@@ -38,7 +41,7 @@ The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) also give
 b^2 C\to0,\quad C_E\to0,\quad \chi/C\to1 .
 ```
 
-This holds even when the sender dimension and the output spectrum vary with $`b`$.
+This holds even when the sender dimension and the output spectrum vary with $`b`$. Conversely, every prescribed positive sequence $`r_b=o(b^{-2})`$ is [achievable](attainable-rates.md) as the ordinary rate along such a sequence for all sufficiently large $`b`$.
 
 ## A linear bound from Schmidt pairs
 

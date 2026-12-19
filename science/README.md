@@ -2,11 +2,11 @@
 
 ## Main paper — Sharp Dimension Bounds on the Power of Entanglement Assistance
 
-The [model](model.md) defines ordinary capacity $`C`$, assisted capacity $`C_E`$, the single-use Holevo quantity $`\chi`$ and the three dimensions. The argument answers three questions.
+The [model](model.md) defines ordinary capacity $`C`$, assisted capacity $`C_E`$, the single-use Holevo quantity $`\chi`$ and the three dimensions. The main results have three entry points.
 
-1. **How large can the gain be?** The [main theorem](dimension-laws.md) counts input dimensions and independent output directions. The [output theorem](quadratic-output.md) bounds the gain by $`2(b^2-1)`$ for any sender and any output spectrum.
-2. **Which channels approach it?** The [weak-signal formula](joint-dimensions.md) reduces the ratio to two quadratic optimizations. [Optimizing by spectrum](spectral-optimum.md) gives the lower bound $`2b^2-b-1`$. A [smaller sender](spectral-optimum.md#a-smaller-input-using-a-shared-vector) already suffices for the leading coefficient.
-3. **What rate is possible near the limit?** [Normalizing the joint reference](quadratic-output.md#normalize-before-taking-the-logarithm) gives a logarithmic bound. The [rate consequence](quadratic-output.md#the-rate-cost-of-approaching-two) applies even to channels far outside the examples. The [interpretation](interpretation.md) separates necessary rate decay from the faster decay of the construction.
+1. **A qubit output.** The [exact qubit theorem](qubit-optimum.md) gives the optimal channel and the analytic reduction to two parameters. The [certificate proof](qubit-certificates.md) handles biased centers. Its [executable checks](../verification/README.md#qubit-proof-certificates) cover the full remaining domain.
+2. **Any output dimension.** The [joint dimension law](dimension-laws.md) counts sender dimensions and output directions. The [logarithmic bound](quadratic-output.md) controls the rate at every signal strength. A [positive entropy test](gain-remainder.md) determines the linear term in $`G_b=2b^2-b+O(1)`$. The [weak-signal formula](joint-dimensions.md) and [spectral optimization](spectral-optimum.md) give the lower bound and a smaller sender that suffices for the leading coefficient.
+3. **Rates near the limit.** The [fixed-window theorem](gain-remainder.md#rates-within-a-fixed-additive-window) determines the rate scale at bounded additive loss from $`2b^2-b-1`$. With only $`C_E/(b^2 C)\to2`$ required, the [rate converse](quadratic-output.md#the-rate-cost-of-approaching-two) and [achievability proof](attainable-rates.md) give an exact condition on the ordinary rate. The [interpretation](interpretation.md) compares the two targets.
 
 ### Proof tools and comparisons
 

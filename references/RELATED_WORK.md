@@ -21,11 +21,15 @@ The coding theorems give $`\chi(T)\le C(T)`$.
 | [Belzig (2023), Theorem 4.4.2](#belzig2023) | $`4\ln(2)b^5/\lambda_{\min}(\sigma_*)`$ | Near the associated replacer. The smallest eigenvalue of the divergence center enters the estimate. |
 | [Wolff et al. (2025)](#wolff2025) | Asymptotic to $`8a^2/\ln a`$ | Uniform in the output dimension and spectrum. |
 | [Input and affine bounds](../science/dimension-laws.md) | $`O(\min\{a,r\})`$ | Matching order at all admissible dimensions with $`r\ge1`$. |
-| [Quadratic output bound](../science/quadratic-output.md) | $`2(b^2-1)`$ | Uniform at every signal strength, with sharp leading constant as $`b\to\infty`$. |
+| [Quadratic output bound](../science/quadratic-output.md) | $`2(b^2-1)`$ | Follows from a logarithmic rate comparison valid at every signal strength. |
+| [Sharper output bound](../science/gain-remainder.md) | $`W_b+\min\{9(b-1)/16,K_0\}`$ | $`W_b=2b^2-b-1`$, with $`K_0`$ an absolute constant. |
+| [Qubit optimum](../science/qubit-optimum.md) | $`5.0797593302\ldots`$ | Exact for $`b=2`$. The converse includes [interval certificates](../science/qubit-certificates.md). |
 
-For $`a,b\ge2`$, the supremum of $`C_E/C`$ at fixed dimensions, allowing all output images, has order $`\min\{a,b^2-1\}`$ at every aspect ratio. With unrestricted finite input dimension and effective output dimension at most $`b`$, the [spectral examples](../science/spectral-optimum.md) give a lower bound of $`2b^2-b-1`$. This is the exact supremum in the weak-signal problem over full-rank baselines. The global upper bound leaves an additive gap of $`b-1`$. Ratios exclude replacers, for which all three information quantities vanish.
+For $`a,b\ge2`$, the supremum of $`C_E/C`$ at fixed dimensions, allowing all output images, has order $`\min\{a,b^2-1\}`$ at every aspect ratio. With unrestricted finite input dimension and effective output dimension at most $`b`$, the [spectral examples](../science/spectral-optimum.md) give the lower bound $`G_b\ge2b^2-b-1`$ on the supremum. The right side is the exact supremum in the weak-signal problem over full-rank baselines. The global upper estimate fixes the linear term in $`G_b=2b^2-b+O(1)`$. The exact value remains open for each $`b\ge3`$. Ratios exclude replacers, for which all three information quantities vanish.
 
-The [rate theorem](../science/quadratic-output.md#the-rate-cost-of-approaching-two) retains a logarithm in the comparison. In nats per use, $`C_E\le 2\ln(1+(b^2-1)\chi)`$. This forces $`b^2C\to0`$ and $`C_E\to0`$ whenever $`C_E/(b^2C)\to2`$.
+The [rate theorem](../science/quadratic-output.md#the-rate-cost-of-approaching-two) retains a logarithm in the comparison. In nats per use, $`C_E\le 2\ln(1+(b^2-1)\chi)`$. This forces $`b^2C\to0`$ and $`C_E\to0`$ whenever $`C_E/(b^2C)\to2`$. With unrestricted finite input, the [attainable-rate construction](../science/attainable-rates.md) realizes every prescribed positive ordinary rate sequence $`o(b^{-2})`$ at this leading coefficient.
+
+A [fixed additive window](../science/gain-remainder.md#rates-within-a-fixed-additive-window) imposes a stronger requirement. For fixed $`D\gt0`$, output support dimension at most $`b`$, $`C\gt0`$ and $`C_E/C\ge W_b-D`$, the supremum of each rate is $`\exp[-\Theta_D(b^2(\ln b)^2)]`$. Measure-and-prepare channels suffice for the lower estimate.
 
 Section 4.5 of [Belzig's thesis](#belzig2023), printed page 132, discusses a proposed upper bound $`2(b+1)`$ in terms of the output dimension. With unrestricted sender dimension this cannot hold for $`b\ge3`$, since $`2b^2-b-1>2(b+1)`$. The construction uses a larger sender, so this observation makes no claim for square channels.
 
@@ -33,11 +37,11 @@ Section 4.5 of [Belzig's thesis](#belzig2023), printed page 132, discusses a pro
 
 ## Inherited tools and the uniform step
 
-The [Bennett–Shor–Smolin–Thapliyal theorem](#bsst2002) expresses $`C_E`$ through reference–output mutual information. The coding theorems of [Schumacher–Westmoreland](#schumacher1997) and [Holevo](#holevo1998) imply $`\chi\le C`$. [Shor's additivity theorem](#shor2002) gives equality for measure-and-prepare channels.
+The [Bennett–Shor–Smolin–Thapliyal theorem](#bsst2002) expresses $`C_E`$ through reference–output mutual information. The coding theorems of [Schumacher–Westmoreland](#schumacher1997) and [Holevo](#holevo1998) imply $`\chi\le C`$. [Shor's additivity theorem](#shor2002) gives equality for measure-and-prepare channels. The [prescribed-rate construction](../science/attainable-rates.md) uses $`C(T)=\sup_{n\ge1}\chi(T^{\otimes n})/n`$. Applying the coding theorem to blocks gives achievability, and the Holevo bound with Fano’s inequality gives the converse.
 
 **Entropy comparison.** [Gao–Rouzé](#gaorouze2022) compare relative entropy with the Bogoliubov–Kubo–Mori (BKM) quadratic form. [Frenkel](#frenkel2023), [Hirche–Tomamichel](#hirche2024) and [Beigi–Hirche–Tomamichel](#beigi2025) give integral representations and related bounds. [Flammia–O'Donnell](#flammia2024) describe the measured chi-squared divergence, whose weights are those of the symmetric logarithmic derivative (SLD). The [comparison proved here](../science/entropy-comparison.md) bounds the trace-corrected relative entropy by the arithmetic mean of the BKM and SLD forms at a common reference.
 
-**Dimension estimates.** The [input argument](../science/dimension-laws.md) combines the phase-superposition estimates of [Wolff et al.](#wolff2025) with the [two-block coherence bound](#nasreddine2026). The normalized Schmidt pairs have total weight $`k-1`$ at Schmidt rank $`k`$. For the affine bound a semidefinite optimization controls the trace added to the [Holevo center](../science/output_bound.md) in terms of $`r`$. The [quadratic bound](../science/quadratic-output.md) estimates diagonal and off-diagonal coordinates separately at a common shifted center.
+**Dimension estimates.** The [input argument](../science/dimension-laws.md) combines the phase-superposition estimates of [Wolff et al.](#wolff2025) with the [two-block coherence bound](#nasreddine2026). The normalized Schmidt pairs have total weight $`k-1`$ at Schmidt rank $`k`$. For the affine bound a semidefinite optimization controls the trace added to the [Holevo center](../science/output_bound.md) in terms of $`r`$. The [quadratic bound](../science/quadratic-output.md) estimates diagonal and off-diagonal coordinates separately at a common shifted center. The [linear term](../science/gain-remainder.md) follows by retaining a positive matrix in the spectral integral and grouping levels of comparable size.
 
 **Examples.** The [spectral optimization](../science/spectral-optimum.md) treats each pair of output eigenvalues and realizes the pairwise maxima simultaneously using [spin unitaries](#farenick2021). The [Gaussian construction](../science/joint-dimensions.md) uses concentration and finite nets. [Aubrun–Szarek–Werner](#aubrun2011) develop related random-subspace geometry for minimum-output-entropy additivity.
 
@@ -49,7 +53,7 @@ The [equal-endpoint construction](../science/equal-endpoints.md) uses two ideas 
 
 ## Established benchmark channels
 
-[Holevo](#holevo2002) and [King](#king2003) give the depolarizing capacity formulas. At fixed dimension, the gain tends to $`b+1`$ as the signal vanishes. At the negative complete-positivity boundary, the gain grows as $`2b(1+o(1))`$. These families give useful exact benchmarks at comparable input and output dimensions.
+[Holevo](#holevo2002) and [King](#king2003) give the depolarizing capacity formulas. At fixed dimension, the gain tends to $`b+1`$ as the signal vanishes. At the negative complete-positivity boundary, the gain grows as $`2b(1+o(1))`$. For $`b=2`$ the negative boundary attains the [qubit optimum](../science/qubit-optimum.md). Proving optimality over all qubit-output channels also requires bounding the loss under output dephasing. The proof applies the [Araki–Lieb–Thirring inequality](#araki1990) to a unitary dilation and then uses two constraints on the same coherence entries.
 
 The worked trine example uses [Shor's additivity theorem](#shor2002) and [Holevo's measurement-channel formula](#holevo2012). A rank-one trine measurement has $`C_E=1`$ and $`C=\log_2 3-1`$.
 
@@ -110,6 +114,14 @@ Corollary 4.3, equation (4.33), gives the BKM upper bound. Monotonicity in Theor
 Steven T. Flammia and Ryan O'Donnell, “Quantum chi-squared tomography and mutual information testing,” *Quantum* **8**, 1381 (2024). [DOI](https://doi.org/10.22331/q-2024-06-20-1381). [arXiv:2305.18519](https://arxiv.org/abs/2305.18519).
 
 Definition 2.26, equation (33), gives the Bures or measured chi-squared divergence with weights $`2/(q_i+q_j)`$ in the reference eigenbasis. This fixes the normalization of the SLD term. Page 3 discusses why this term alone cannot give a universal constant upper bound on Umegaki relative entropy.
+
+<a id="araki1990"></a>
+
+### Araki — Trace comparison for products of positive matrices
+
+Huzihiro Araki, “On an inequality of Lieb and Thirring,” *Letters in Mathematical Physics* **19**(2), 167–170 (1990). [DOI](https://doi.org/10.1007/BF01045887).
+
+The [qubit proof](../science/qubit-optimum.md) uses the case of positive matrices $`U,V`$ and integer powers $`n\ge1`$. The inequality $`\mathrm{Tr}[(U^{1/2}VU^{1/2})^n]\le\mathrm{Tr}(U^nV^n)`$ allows each term in the logarithm series to be bounded using the two individual spectra.
 
 <a id="nasreddine2026"></a>
 
@@ -189,7 +201,7 @@ Igor Devetak, Aram W. Harrow, and Andreas Winter, “A Resource Framework for Qu
 
 Andreas Winter, “Tight Uniform Continuity Bounds for Quantum Entropies: Conditional Entropy, Relative Entropy Distance and Energy Constraints,” *Communications in Mathematical Physics* **347**(1), 291–313 (2016). [DOI](https://doi.org/10.1007/s00220-016-2609-8). [arXiv:1507.07775](https://arxiv.org/abs/1507.07775).
 
-Lemma 2 controls the change in $`S(A\mid B)`$ using the trace distance and the dimension of $`A`$. Here $`A`$ is a single input sector, so the estimate is uniform in the size of the rest of the block.
+Lemma 2 controls the change in $`S(A\mid B)`$ using the trace distance and the dimension of $`A`$. In the limited-budget argument $`A`$ is a single input sector. The [rate-matching argument](../science/attainable-rates.md) derives the same modulus directly for one output at a time to control ordinary capacity uniformly in block length.
 
 <a id="zhu2017"></a>
 

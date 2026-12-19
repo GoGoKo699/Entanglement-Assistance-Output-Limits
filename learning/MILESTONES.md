@@ -1,14 +1,14 @@
-# Thirty milestones for the input and output dimension laws
+# Thirty-four milestones for the input and output dimension laws
 
 [Learning route](README.md) · [Wilde bridge](WILDE_BRIDGE.md) · [Scientific account](../science/README.md) · [Output bound](../science/quadratic-output.md) · [Dimension laws](../science/dimension-laws.md)
 
-How much can preshared entanglement improve the rate of classical communication? The input dimension $`a`$ and the real affine dimension $`r`$ of the output image control the worst gain jointly. The effective output dimension $`b`$ alone gives a sharp leading coefficient. A separate question asks how many ebits per use a chosen fraction of the gain requires.
+How much can preshared entanglement improve the rate of classical communication? The input dimension $`a`$ and the real affine dimension $`r`$ of the output image control the worst gain jointly. The effective output dimension $`b`$ alone fixes the quadratic and linear terms of the largest gain. A separate question asks how many ebits per use a chosen fraction of the gain requires.
 
-The map has **14 background/preliminaries milestones, M01–M14, and 16 narrative/innovation milestones, M15–M30**. The first phase connects channel coding to matrix geometry. The second builds a uniform capacity comparison, tests the dimension dependence with examples and prices the shared resource.
+The map has **14 background/preliminaries milestones, M01–M14, and 20 narrative/innovation milestones, M15–M34**. The first phase connects channel coding to matrix geometry. The second builds a uniform capacity comparison, tests the dimension dependence with examples and tracks the costs in entanglement and communication rate.
 
 The single educational anchor is **Wilde2017**, Mark M. Wilde, *Quantum Information Theory*, second edition (2017). The [source bridge](WILDE_BRIDGE.md) gives access links, notation and the route through §§11.6, 11.8, 13.3–13.4, 19.4, 20.3 and 21.3. The book supplies the information-theoretic foundations. The linked scientific pages give the additional arguments and cite the original research.
 
-Each milestone records an understanding target, its dependencies and its place in the proof. To start from the main question, read [M14](#m14), then follow the estimates to [M23](#m23) and the examples to [M30](#m30).
+Each milestone records an understanding target, its dependencies and its place in the proof. To start from the main question, read [M14](#m14), then follow the estimates to [M23](#m23), the examples to [M30](#m30) and the sharper bounds to [M34](#m34).
 
 <a id="background-preliminaries"></a>
 
@@ -140,7 +140,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Dependencies and story role** · M01, M07. This connects the local ensemble quantity to the global operational task.
 
-**Conceptual connection** · The main argument only needs the achievable lower bound on ordinary capacity, so it does not require Holevo additivity for a general channel.
+**Conceptual connection** · The dimension upper bounds use the achievable lower bound on ordinary capacity. To prescribe the ordinary rate in [M34](#m34), one must also bound $`\chi(T^{\otimes n})/n`$ for every block length $`n`$.
 
 **Source pointers** · Wilde2017 §20.3, [Capacity facts](../science/model.md#two-standard-capacity-facts), primary coding theorems of [Holevo](../references/RELATED_WORK.md#holevo1998) and [Schumacher–Westmoreland](../references/RELATED_WORK.md#schumacher1997).
 
@@ -244,7 +244,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 ## Phase 2 — Narrative/innovation
 
-Begin with a center of the output image. Use two quadratic forms to count correlations with the reference. Then compare three ways to bound the gain and test them with weak signals at different spectra. Finally, charge for the shared entropy even when inputs can be correlated across arbitrarily many uses.
+Begin with a center of the output image. Use two quadratic forms to count correlations with the reference. Then compare three ways to bound the gain and test them with weak signals at different spectra. Charge for the shared entropy even when inputs can be correlated across arbitrarily many uses. Then sharpen the dimension estimate and compare the absolute rates allowed by different gain targets.
 
 <a id="m15"></a>
 
@@ -478,7 +478,7 @@ C_E\le2\ln(1+N\chi)\le2\ln(1+NC)
 
 **Dependencies and story role** · M07, M09, M12, M20, M21, M24, M26. This identifies the exact weak-signal optimum and supplies a lower bound for arbitrary channels.
 
-**Conceptual connection** · A uniform baseline gives $`b^2-1`$. Separating the levels gives the weak-signal supremum. Together with M21 this yields $`2b^2-b-1\le G_b\le2b^2-2`$ at output dimension at most $`b`$. The gap is $`b-1`$, so $`G_b/b^2\to2`$.
+**Conceptual connection** · A uniform baseline gives $`b^2-1`$. Separating the levels gives the weak-signal supremum. Together with M21 this yields $`2b^2-b-1\le G_b\le2b^2-2`$ at output dimension at most $`b`$. These estimates fix the leading coefficient $`G_b/b^2\to2`$. [M31](#m31) determines the linear term.
 
 **Source pointers** · [Weak-signal limit](../science/joint-dimensions.md#the-weak-signal-capacity-ratio), [spectral formula](../science/spectral-optimum.md#the-spectral-formula), [Clifford construction](../science/sharp_examples.md), [Shor’s additivity theorem](../references/RELATED_WORK.md#shor2002).
 
@@ -535,3 +535,67 @@ If $`2m\lt r`$, add independent perturbations of arbitrarily small nonzero size.
 **Conceptual connection** · Full limiting gain $`r\ge2`$ requires at least $`\lfloor r/2\rfloor`$ ebits per use and a minimal Clifford sector attains this cost. Two channel families with $`r=b^2-1`$ have identical output images and endpoint capacities for sufficiently small nonzero signal. Achieving limiting gain $`r/1000`$ costs $`\Theta(b^2)`$ ebits per use in one family and $`\Theta(\log b)`$ in the other. Take the signal limit before increasing $`b`$.
 
 **Source pointers** · [One-use analysis](../science/finite-entanglement.md), [arbitrary blocks](../science/regularized-assistance.md), [equal endpoint capacities](../science/equal-endpoints.md), [Wilde §19.4 bridge](WILDE_BRIDGE.md#9-charge-the-shared-schmidt-entropy).
+
+<a id="m31"></a>
+
+### M31 — Determine the linear term in the output bound
+
+**ID and phase** · M31 · narrative/innovation.
+
+**Central question** · How far above the weak-signal benchmark can a channel of arbitrary signal strength go?
+
+**Understanding target** · Set $`W_b=2b^2-b-1`$. Keep the positive test matrix in the entropy remainder and derive $`G_b-W_b\le9(b-1)/16`$ by bounding the diagonal terms. Group the shifted eigenvalues into intervals $`[u,2u)`$. Explain why near equality on a large group would force an approximate sign reversal that contradicts positivity. For isolated levels, identify the savings on widely separated pairs that cover the derivative terms.
+
+**Dependencies and story role** · M13, M16–M21, M27. Here the constraints on several coordinates at once improve the estimate obtained by counting each separately.
+
+**Conceptual connection** · The combined estimate gives $`0\le G_b-W_b\le K_0`$ for an absolute constant. The proof determines the coefficient of $`b`$ without a useful numerical estimate for $`K_0`$.
+
+**Source pointers** · [Positive entropy test and dimension bound](../science/gain-remainder.md), [spectral integral](../science/appendix-entropy.md).
+
+<a id="m32"></a>
+
+### M32 — Stay within a fixed additive window
+
+**ID and phase** · M32 · narrative/innovation.
+
+**Central question** · How much information can get through if the gain must be at least $`W_b-1`$?
+
+**Understanding target** · Allow any finite sender, cap the effective output dimension at $`b`$ and require $`C\gt0`$. For fixed $`D\gt0`$, impose $`C_E/C\ge W_b-D`$. Sort the logarithms of the shifted eigenvalues. Use the savings in M31 to bound the number in a short interval. Sum distances between levels $`k`$ positions apart to show how $`\sum_{k\le b/2}(\ln k)/k`$ enters the estimate.
+
+**Dependencies and story role** · M21, M27, M29, M31. The geometry of a nearly optimal spectrum now constrains the absolute rates.
+
+**Conceptual connection** · The supremum of each rate is $`\exp[-\Theta_D(b^2(\ln b)^2)]`$. Check the matching lower estimate using a geometric spectrum and measure-and-prepare signals at positive strength. Explain why grouping many channel uses would defeat an estimate that omitted the output cap.
+
+**Source pointers** · [Fixed additive window](../science/gain-remainder.md#rates-within-a-fixed-additive-window), [spectral construction](../science/spectral-optimum.md).
+
+<a id="m33"></a>
+
+### M33 — Find the exact gain for a qubit output
+
+**ID and phase** · M33 · narrative/innovation.
+
+**Central question** · Can a biased qubit output or a larger input improve on the negative depolarizing boundary?
+
+**Understanding target** · Evaluate both capacities at depolarizing parameter $`-1/3`$. For the converse, dephase the output in the Holevo center’s eigenbasis. Explain why this leaves at most $`\chi`$ mutual information. Follow the bounds on the lost coherence and verify how the analytic tails, rational rectangles and neighborhood of equality cover all centers and radii.
+
+**Dependencies and story role** · M07, M09, M19–M21, M26, M27. A solvable example becomes a global optimum through a separate upper bound.
+
+**Conceptual connection** · The weak-signal supremum is five. At finite strength $`G_2=\ln(4/3)/[(5/3)\ln2-\ln3]=5.079759\ldots`$. Distinguish the interval inequalities needed in the proof from tests on individual sample channels.
+
+**Source pointers** · [Exact qubit optimum](../science/qubit-optimum.md), [interval certificates](../science/qubit-certificates.md), [verification](../verification/README.md).
+
+<a id="m34"></a>
+
+### M34 — Prescribe the ordinary rate at leading coefficient two
+
+**ID and phase** · M34 · narrative/innovation.
+
+**Central question** · Could an ordinary rate of $`1/(b^2\ln b)`$ nats per use still allow $`C_E/(b^2 C)\to2`$?
+
+**Understanding target** · Take any positive sequence $`r_b=o(b^{-2})`$. Explain how a bound on a matrix of annihilation operators ensures complete positivity. Trace the induction that bounds the Holevo information per use uniformly over entangled block inputs. Use continuity along the channel family to choose $`C=r_b`$ exactly for all sufficiently large $`b`$.
+
+**Dependencies and story role** · M08, M09, M12, M21, M27, M30, M32. This matches the necessary rate condition in M21 while allowing the finite sender to grow without a dimension cap.
+
+**Conceptual connection** · For the proposed example $`C_E\sim2/\ln b`$. This is compatible with M32 because an asymptotically optimal leading coefficient allows an unbounded additive loss. The construction uses $`2^{b^2-1}`$ input dimensions.
+
+**Source pointers** · [Attainable rates](../science/attainable-rates.md), [necessary decay](../science/quadratic-output.md#the-rate-cost-of-approaching-two).

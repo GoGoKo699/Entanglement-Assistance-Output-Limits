@@ -11,13 +11,7 @@ C_E(T)&\le 2\ln(1+N\chi(T))\\
 \end{aligned}
 ```
 
-In particular $`C_E\le 2N\chi`$. Together with the [optimized weak signals](spectral-optimum.md#optimizing-over-the-spectrum), this puts the supremum $`G_b`$ of $`C_E/C`$ over positive-capacity channels with output dimension at most $`b`$ and arbitrary finite input dimension in the interval
-
-```math
-2b^2-b-1\le G_b\le2b^2-2\qquad (b\ge2).
-```
-
-The interval has width $`b-1`$. Its endpoints agree to leading order. The logarithm also forces both rates to vanish along **every** sequence approaching the leading coefficient two, as shown [below](#the-rate-cost-of-approaching-two).
+In particular $`C_E\le 2N\chi`$. This estimate controls both the gain and the absolute rates. It already recovers the leading coefficient two with the [spectral construction](spectral-optimum.md#optimizing-over-the-spectrum). Keeping an additional positivity constraint [sharpens the gain bound](gain-remainder.md) to $`2b^2-b+O(1)`$. The logarithm here gives the [necessary rate condition](#the-rate-cost-of-approaching-two) for reaching the leading coefficient.
 
 ## One reference for all output coordinates
 
@@ -226,4 +220,4 @@ C_E\le\frac{(2-\delta)\delta}{1-\delta}.
 
 **Corollary.** If $`C_E/(b^2 C)\to2`$, then $`b\to\infty`$, $`C=o(b^{-2})`$ and $`C_E\to0`$. Also $`\chi/C\to1`$ since $`1-\delta/2\le\chi/C\le1`$. This applies regardless of how the channels are constructed.
 
-The [geometric spectra](spectral-optimum.md#reaching-the-leading-coefficient-two) realize the limiting coefficient with even smaller rates. The proof leaves open how slowly the rates can vanish. The [finite checks](../verification/check_rate.py) test normalization, the signal regimes and the deficit estimate.
+The [geometric spectra](spectral-optimum.md#reaching-the-leading-coefficient-two) realize the limiting coefficient with even smaller rates. The [prescribed-rate construction](attainable-rates.md) attains every positive sequence $`C=o(b^{-2})`$ when the sender dimension is unrestricted. The [finite checks](../verification/check_rate.py) test normalization, the signal regimes and the deficit estimate.

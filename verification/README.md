@@ -4,14 +4,14 @@
 
 ## Run the finite checks
 
-The checked environment uses Python 3 with NumPy 2.3.5 and mpmath 1.3.0. Install the pinned packages if necessary, then run from the repository root:
+The checked environment uses Python 3.12 with NumPy 2.3.5 and mpmath 1.3.0. Run these commands from the repository root.
 
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner executes twelve checks. The first two compare regenerated values with the files in [expected/](expected/). The rest test individual inequalities, matrix identities and channel constructions directly. Run Python with assertions enabled. A failed check stops the runner.
+Run with assertions enabled. The runner stops on the first failure. It runs 15 numerical checks followed by the [qubit proof certificates](#qubit-proof-certificates). The first two programs compare regenerated values with [expected/](expected/).
 
 | Check | Purpose | Scope |
 |---|---|---|
@@ -27,6 +27,38 @@ The runner executes twelve checks. The first two compare regenerated values with
 | [Rate bound](check_rate.py) | Check the normalization, product-reference identity, large-signal bound and gain deficit | 36 noncommuting cases, 12 depolarizing optima, one rank-one replacer and 48 scalar tests at 120 digits |
 | [Spectral optimum](check_spectra.py) | Reconstruct joint curvatures and evaluate a finite-rate example at high precision | Four Clifford examples and five shared-vector examples |
 | [Arbitrary blocks](check_blocks.py) | Enumerate the random measurement records and check entropy estimates | 12 conditioning tests on two or three uses, plus 18 Clifford tests |
+| [Positive entropy test](check_entropy_test.py) | Test the integral, directional derivative and block commutator | 54 noncommuting instances and 12 block identities |
+| [Gain and fixed loss](check_gain.py) | Test separated pairs, pinching and the geometric construction | 143 derivative tests, 200 binary examples and six output dimensions |
+| [Attainable rates](check_attainable.py) | Check the annihilator norm, assisted signal, flag residuals and complex Gram bound | Two output dimensions, four assisted scores and 24 three-use tests |
+
+## Qubit proof certificates
+
+The [qubit upper bound](../science/qubit-optimum.md) depends on the [interval argument](../science/qubit-certificates.md). Each rational inequality applies to a continuum of parameters. To verify this part alone, use Python 3.11 or newer with the standard library.
+
+```bash
+python3 -B -OO verification/qubit/replay.py
+python3 -B -OO verification/qubit/local_log.py
+python3 -B -OO verification/qubit/local/local_certificate.py
+```
+
+| Domain | Check | Expected result |
+|---|---|---|
+| Small centers | [Rectangle replay](qubit/replay.py) in the smaller center eigenvalue and scaled Holevo radius | 3,227 rectangles |
+| Middle region | Same verifier in the smaller eigenvalue and unscaled radius | 2,500 rectangles |
+| Neighborhood of equality | [Logarithmic bounds](qubit/local_log.py) and [rational series](qubit/local/local_certificate.py) | 130 intervals, each coefficient above $`1/2000`$ |
+
+The [compressed JSON table](qubit/witness.json.gz) supplies rational proposals. Each row records the region, test, two bounds on each coordinate, the two population ratios and any trial parameters. The verifier recomputes all inequalities using fractions and directed integer bounds. Signed corner sums certify the tiling. Tests also reject a missing row, a duplicated row and a zero tangent parameter. The local checks agree on the smallest lower bound to nine decimals, $`0.000544157`$ on $`[0.330,0.331]`$.
+
+### Rebuilding the witnesses
+
+The [small-center](qubit/tiny/certify.py) and [middle](qubit/middle/check.py) routines use floating point only to propose parameters. They test the proposals with [outward decimal bounds](qubit/primitives.py). The [integer recheck](qubit/integer_recheck.py) repeats the searches with different transcendental enclosures. The [exporter](qubit/extract.py) also checks the resulting rows using the standalone verifier and compares them to the published table.
+
+```bash
+python3 -B -OO verification/qubit/extract.py
+python3 -B -OO verification/qubit/integer_recheck.py
+```
+
+The trial parameters can vary with the platform. To inspect a different verified candidate, run the exporter with `--output candidate.json.gz`. It requires a new path and leaves the published file in place.
 
 ## Sharp dimension bounds
 
@@ -97,4 +129,4 @@ Regeneration is appropriate after a reviewed change to the calculation, not a su
 
 ## Analytical scope
 
-The [dimension proofs](../science/dimension-laws.md), [output estimate](../science/quadratic-output.md) and [capacity theorems](../references/RELATED_WORK.md) establish the bounds for every channel in the model. The finite calculations test algebraic contractions, numerical conventions and representative limiting formulas. Sampling alone cannot establish optimal scaling or a universal theorem.
+The [dimension proofs](../science/dimension-laws.md), [output estimate](../science/quadratic-output.md) and [capacity theorems](../references/RELATED_WORK.md) establish the bounds for every channel in the model. The finite calculations test algebraic contractions, numerical conventions and representative limiting formulas. The [qubit proof certificates](#qubit-proof-certificates) verify inequalities on entire parameter intervals. The general dimension and rate theorems use analytic arguments.

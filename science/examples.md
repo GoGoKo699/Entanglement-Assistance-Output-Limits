@@ -253,4 +253,4 @@ python3 verification/check_depolarizing_limits.py \
 
 Use `--output PATH` to write a fresh report instead of comparing the saved one.
 
-At $`b=2`$, the negative-boundary ratio is $`5.0797593302113559\ldots`$. At $`b=10^6`$, the same calculation gives $`R_b-2b=1.3333328888888370\ldots`$, consistent with the derived $`4/3`$ constant. The checked formulas and asymptotic statements are proved above; the numerical calculation supplies a reproducible endpoint check.
+At $`b=2`$, the negative-boundary ratio $`5.0797593302113559\ldots`$ is the [exact global optimum](qubit-optimum.md) over all qubit-output channels. At $`b=10^6`$, the same calculation gives $`R_b-2b=1.3333328888888370\ldots`$, consistent with the derived $`4/3`$ constant. The checked formulas and asymptotic statements are proved above; the numerical calculation supplies a reproducible endpoint check.
