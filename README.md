@@ -1,42 +1,34 @@
 # Sharp Dimension Bounds on the Power of Entanglement Assistance
 
-How much faster can two parties send classical messages through the same noisy quantum channel if they share entanglement in advance?
+**Shared entanglement can multiply a channel’s classical capacity by nearly $`2b^2`$ when the output has dimension $`b`$. Approaching this limit forces both the assisted and ordinary rates to vanish.**
 
-**For a channel delivering a system of dimension $`b`$, the largest possible gain is asymptotic to $`2b^2`$.** The sender can be arbitrarily large. Even a channel that measures its input and prepares a fresh output can approach this limit.
+## How large can the gain be?
 
-Let $`C_E`$ and $`C`$ be the assisted and ordinary classical capacities. Let $`G_b`$ be the supremum of $`C_E/C`$ over finite-dimensional memoryless channels with $`C>0`$ and effective output dimension at most $`b`$. For every $`b\ge2`$,
-
-```math
-\boxed{2b^2-b-1\le G_b\le2b^2.}
-```
-
-The [upper bound](science/quadratic-output.md) holds at every signal strength, even with very small output eigenvalues. [Optimizing the spectrum](science/spectral-optimum.md#optimizing-over-the-spectrum) gives the displayed lower bound. A [second construction](science/spectral-optimum.md#reaching-the-leading-coefficient-two) reaches the leading coefficient two using $`1+\binom b2`$ input dimensions and a shared entanglement cost tending to zero per use. Its absolute communication rates also tend to zero.
-
-## What limits the gain?
-
-Write $`a`$ for input dimension and $`r`$ for the real affine dimension of the set of possible output states. The [main theorem](science/dimension-laws.md) bounds the assisted capacity by the single-use Holevo quantity $`\chi`$ times the smallest of three factors.
+Write $`C_E`$ and $`C`$ for the classical capacities of the same [memoryless quantum channel](science/model.md) with and without preshared entanglement. Let $`G_b`$ be the supremum of $`C_E/C`$ over channels with $`C>0`$, effective output dimension at most $`b`$ and arbitrary finite input dimension. For every $`b\ge2`$,
 
 ```math
-\begin{aligned}
- C_E &\le \min\{12a-11,\ \kappa r,\ 2b^2\}\,\chi,\\
- \kappa &= (2\ln2-1)^{-1}+4/5\lt3.39,\qquad \chi\le C .
-\end{aligned}
+2b^2-b-1\le G_b\le 2b^2-2 .
 ```
 
-At fixed $`a,b\ge2`$, the largest gain has order $`\min\{a,b^2-1\}`$ for **every** input-to-output dimension ratio. At fixed feasible $`r\ge1`$ it has order $`\min\{a,r\}`$. Commuting outputs have at most $`b-1`$ independent directions, and their worst-case gain for unrestricted input lies between $`b-1`$ and $`b`$.
+The [upper bound](science/quadratic-output.md) holds at every signal strength. The [joint dimension laws](science/dimension-laws.md) also give the sharp order $`\min\{a,b^2-1\}`$ at any input dimension $`a\ge2`$. If the output image has prescribed real affine dimension $`r\ge1`$, the order is $`\min\{a,r\}`$ at every feasible triple.
 
 [Wolff et al., Physical Review Letters (2025)](https://arxiv.org/html/2408.17290v3#S4) asked whether a bound linear in input dimension is possible and whether an output-only bound exists. The [source comparison](references/RELATED_WORK.md) explains how the two answers here build on earlier work.
 
-## Main paper
+## Which channels approach the limit?
 
-| Question | Proof |
-|---|---|
-| What do the capacities measure? | [Communication model and exact statements](science/model.md) |
-| Why does the input bound grow only linearly? | [Pairing the Schmidt vectors](science/dimension-laws.md#a-linear-bound-from-schmidt-pairs) |
-| How can the bound depend only on the active directions? | [Optimizing a correction to the Holevo center](science/dimension-laws.md#the-affine-bound-by-an-optimized-correction) |
-| Where does the leading constant two come from? | [Entropy comparison](science/entropy-comparison.md) and [two-level output estimates](science/quadratic-output.md) |
-| Which channels approach it? | [Exact weak-signal optimization by spectrum](science/spectral-optimum.md) |
-| How do classical outputs and familiar channels compare? | [Commuting outputs](science/sharp_examples.md#commuting-outputs-give-a-linear-law) and [worked examples](science/examples.md) |
+Even channels that measure their input and prepare a fresh output suffice. [Optimizing the spectrum](science/spectral-optimum.md#optimizing-over-the-spectrum) of a nearly constant output gives the displayed lower bound. A [second construction](science/spectral-optimum.md#reaching-the-leading-coefficient-two) reaches the leading coefficient two with just $`1+\binom b2`$ input dimensions and a shared entanglement cost tending to zero per use.
+
+## What happens to the communication rate?
+
+The [rate theorem](science/quadratic-output.md#the-rate-cost-of-approaching-two) bounds the assisted capacity in nats per use by
+
+```math
+C_E\le 2\ln\!\left(1+(b^2-1)C\right).
+```
+
+Consequently **every** sequence with $`C_E/(b^2 C)\to2`$ satisfies $`b^2 C\to0`$ and $`C_E\to0`$. A very large ratio can occur even when very little information gets through. The [interpretation](science/interpretation.md) gives a numerical example and explains what remains open at fixed $`b`$.
+
+[Read the main paper](science/README.md) · [Proof tools](science/entropy-comparison.md) · [Worked examples](science/examples.md)
 
 ## Companion study on entanglement costs
 

@@ -1,6 +1,6 @@
 # The exact weak-signal gain at a fixed output spectrum
 
-[Scientific account](README.md) · [Joint dimension bounds](joint-dimensions.md) · [BKM geometry](bkm_geometry.md)
+[Scientific account](README.md) · [Weak-signal geometry](joint-dimensions.md) · [BKM geometry](bkm_geometry.md)
 
 How much can the spectrum of a constant output change the gain from entanglement assistance? At a uniform output the largest weak-signal gain is $`b^2-1`$. By separating the output eigenvalues one can increase the supremum to $`(b-1)(2b+1)`$. A construction with $`1+\binom b2`$ input dimensions already reaches the leading term and can do so with vanishing entanglement cost per use.
 
@@ -276,3 +276,5 @@ Use all $`m=\binom b2`$ pairs and $`a=m+1`$ with a normalized geometric spectrum
 ```
 
 Thus a sequence of finite channels reaches the leading coefficient with vanishing shared entropy per use. The smallest output eigenvalue, and hence the ordinary rate in this example, decreases faster than any inverse polynomial.
+
+The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) shows which part of this decay is unavoidable. Every sequence reaching the leading coefficient has $`C=o(b^{-2})`$ and $`C_E=o(1)`$. The faster decay above is a feature of this construction.

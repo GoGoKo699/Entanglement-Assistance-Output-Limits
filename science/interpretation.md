@@ -6,10 +6,10 @@
 
 A receiver with a $`b`$-dimensional output can observe changes in level populations and in coherences between levels. Each unordered pair of levels has two real coherence coordinates. If all outputs commute, one common basis diagonalizes every output, leaving only the $`b-1`$ independent population coordinates.
 
-For unrestricted finite input dimension, write $`G_b`$ for the largest ratio in supremum at effective output dimension at most $`b`$, excluding constant channels. The [universal bound](quadratic-output.md) and the [spectral construction](spectral-optimum.md#optimizing-over-the-spectrum) give
+For unrestricted finite input dimension, write $`G_b`$ for the supremum of the ratio at effective output dimension at most $`b`$, excluding constant channels. The [universal bound](quadratic-output.md) and the [spectral construction](spectral-optimum.md#optimizing-over-the-spectrum) give
 
 ```math
- 2b^2-b-1\le G_b\le 2b^2 .
+ 2b^2-b-1\le G_b\le 2b^2-2 .
 ```
 
 The same two bounds hold for the supremum restricted to measure-and-prepare channels. These channels destroy entanglement between the transmitted system and any reference. Their prepared states can still be noncommuting. The receiver can decode correlations between those states and the retained share of a preshared state.
@@ -30,12 +30,22 @@ The [finite-signal examples](spectral-optimum.md#finite-signals-with-vanishing-e
 
 At a maximally mixed baseline, [product signals](finite-entanglement.md) require a logarithmic budget for order-optimal gain over the channel families studied there. For arbitrary block lengths [exact saturation](regularized-assistance.md) at $`r\ge2`$ costs at least $`\lfloor r/2\rfloor`$ ebits per use. Even if the two endpoint capacities and the output image agree, [two channels](equal-endpoints.md) can require logarithmic and quadratic budgets in $`b`$ to reach the same fraction of the limiting gain.
 
-## Relation to earlier bounds
+## The price in absolute rate
 
-[Wolff et al.](../references/RELATED_WORK.md#wolff2025) posed the linear input and output-only questions. The [entropy comparison](entropy-comparison.md) enables both a sum over Schmidt pairs and a sum over output coordinates. The former has total pair weight $`k-1`$ at Schmidt rank $`k`$. The latter controls each coordinate with a shifted Holevo center.
+Take a channel whose gain is at least $`1.99b^2`$. Its deficit from the leading coefficient satisfies $`\delta=2-C_E/(b^2 C)\le0.01`$. The [rate theorem](quadratic-output.md#the-rate-cost-of-approaching-two) then forces
+
+```math
+C\le\frac{1}{99b^2},
+\qquad C_E\le\frac{1.99}{99}\lt0.02011
+```
+
+in nats per use. These estimates use only the gain and the dimension. As the deficit tends to zero, even the assisted rate tends to zero.
+
+The [finite example at dimension 64](spectral-optimum.md#a-polynomial-ordinary-rate) illustrates a different point. Its certified gain exceeds 2233 while its ordinary rate is about $`3.8\times10^{-37}`$ nats per use. A large factor alone gives no lower bound on the number of bits delivered per use.
 
 ## Open questions
 
-- What is the exact global $`G_b`$ at fixed $`b`$? The difference between the bounds is $`b+1`$. The [negative-boundary depolarizing example](examples.md#the-negative-complete-positivity-boundary-as-dimension-grows) at $`b=2`$ already gives about $`5.07976`$, exceeding the optimized weak-signal value $`5`$.
+- What is the exact global $`G_b`$ at fixed $`b`$? The difference between the bounds is $`b-1`$. The [negative-boundary depolarizing example](examples.md#the-negative-complete-positivity-boundary-as-dimension-grows) at $`b=2`$ already gives about $`5.07976`$, exceeding the optimized weak-signal value $`5`$.
+- How slowly can the rates vanish as the normalized gain approaches two? The upper bound forces $`C=o(b^{-2})`$. The known geometric construction here has a rate smaller than every inverse polynomial.
 - What are the best global numerical coefficients for the input dimension and affine dimension?
 - Which channel directions admit a one-letter formula for the entire regularized finite-budget curve? The uniform weak-signal calculation still contains a supremum over block lengths.

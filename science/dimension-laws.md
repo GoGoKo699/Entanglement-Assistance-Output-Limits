@@ -11,7 +11,7 @@ Write $`\chi`$ for the one-use Holevo quantity, $`C`$ for the ordinary classical
 ```math
 \begin{aligned}
  C_E&\le B\chi\le BC,\\
- B&=\min\{12a-11,\ \kappa r,\ 2b^2\},\\
+ B&=\min\{12a-11,\ \kappa r,\ 2(b^2-1)\},\\
  \kappa&=\frac{1}{2\ln2-1}+\frac45\lt3.39 .
 \end{aligned}
 ```
@@ -25,10 +25,20 @@ A constant channel has $`r=0`$ and all three rates vanish. For prescribed $`a,b\
 Optimizing over $`r`$ gives order $`\min\{a,b^2-1\}`$ at every aspect ratio. For $`b\ge2`$, let $`G_b`$ be the supremum over unrestricted finite sender dimension, effective output dimension at most $`b`$ and $`C>0`$. Then
 
 ```math
-2b^2-b-1\le G_b\le 2b^2 .
+2b^2-b-1\le G_b\le 2b^2-2 .
 ```
 
-Thus $`G_b/b^2\to2`$. The same limit holds among entanglement-breaking channels. The [output proof](quadratic-output.md) gives the upper endpoint. The [fixed-spectrum construction](spectral-optimum.md#optimizing-over-the-spectrum) and [extension to any feasible affine dimension](spectral-optimum.md#prescribing-the-affine-dimension) give the lower bounds at exact output dimension. The lower endpoint for $`G_b`$ is the exact weak-signal supremum over full-rank baselines. The best global finite-dimensional constant remains open.
+Thus $`G_b/b^2\to2`$. The same limit holds among entanglement-breaking channels. The [output proof](quadratic-output.md) gives the upper endpoint. The [fixed-spectrum construction](spectral-optimum.md#optimizing-over-the-spectrum) and [extension to any feasible affine dimension](spectral-optimum.md#prescribing-the-affine-dimension) give the lower bounds at exact output dimension. The lower endpoint for $`G_b`$ is the exact weak-signal supremum over full-rank baselines. The interval has width $`b-1`$ and the exact global value remains open.
+
+The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) also gives a necessary condition for approaching the leading coefficient. For any sequence with $`C>0`$,
+
+```math
+\frac{C_E}{b^2C}\to 2
+\quad\Longrightarrow\quad
+b^2 C\to0,\quad C_E\to0,\quad \chi/C\to1 .
+```
+
+This holds even when the sender dimension and the output spectrum vary with $`b`$.
 
 ## A linear bound from Schmidt pairs
 

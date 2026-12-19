@@ -1,53 +1,64 @@
-# The leading constant in the output-dimension bound
+# How the output dimension limits both gain and rate
 
-[Model and notation](model.md) · [Entropy comparison](entropy-comparison.md) · [Optimal weak signals](spectral-optimum.md)
+[Model and notation](model.md) · [Entropy comparison](entropy-comparison.md) · [Matching channels](spectral-optimum.md)
 
-**Theorem.** For any finite-dimensional channel $`T`$ with effective output dimension $`b=\mathrm{rank}\,T(I)`$,
-
-```math
-C_E(T)\le 2b^2\chi(T)\le 2b^2 C(T).
-```
-
-Let $`G_b`$ be the supremum of $`C_E(T)/C(T)`$ over channels with $`C(T)>0`$, effective output dimension at most $`b`$ and arbitrary finite input dimension. The [weak-signal construction](spectral-optimum.md) gives the lower bound in
-
-```math
-2b^2-b-1\le G_b\le 2b^2
-\qquad (b\ge 2).
-```
-
-Thus $`G_b/b^2\to 2`$. The upper bound holds at every signal strength. The gap of $`b+1`$ leaves the exact finite-dimensional supremum open.
-
-## One reference for all output coordinates
-
-Use natural logarithms and write $`\eta=\chi(T)`$. If $`\eta=0`$, the channel is a replacer and the result follows. Otherwise the [Holevo center argument](output_bound.md#the-regularized-holevo-center) gives a state $`\sigma`$, positive definite on the effective output space, with $`D(x\Vert\sigma)\le\eta`$ for every output state $`x`$. Work in its eigenbasis and put
-
-```math
-\sigma=\mathrm{diag}(u_s),\qquad
-\tau=\sigma+\frac{\eta}{3}I,\qquad
-\tau_s=u_s+\frac{\eta}{3}.
-```
-
-We will bound each real coordinate of $`x-\tau`$ in a [BKM-orthonormal basis](bkm_geometry.md#the-quadratic-form) by $`\sqrt{2\eta}`$. The shift $`\eta/3`$ comes from the diagonal estimate. It also suffices for the off-diagonal estimate, even when the two eigenvalues differ greatly.
-
-## Diagonal entries
-
-Fix $`s`$ and write $`p=x_{ss}`$, $`u=u_s`$. Measuring in the eigenbasis and using data processing bounds the sum of the nonnegative scalar divergences $`d(p,u)=p\ln(p/u)-p+u`$ by $`\eta`$. In particular,
+**Theorem.** For a finite-dimensional memoryless channel $`T`$, write $`b=\mathrm{rank}\,T(I)`$ and $`N=b^2-1`$. In **nats per use**,
 
 ```math
 \begin{aligned}
-\eta\ge d(p,u)
-&=(p-u)^2\int_0^1\frac{1-t}{u+t(p-u)}\,dt\\
-&\ge\frac{(p-u)^2}{2(u+(p-u)/3)}.
+C_E(T)&\le 2\ln(1+N\chi(T))\\
+      &\le 2\ln(1+N C(T))\le 2N C(T).
 \end{aligned}
 ```
 
-The last step applies Jensen's inequality to the reciprocal with probability density $`2(1-t)`$ of mean $`1/3`$. Continuity covers $`p=0`$. Completing the square gives
+In particular $`C_E\le 2N\chi`$. Together with the [optimized weak signals](spectral-optimum.md#optimizing-over-the-spectrum), this puts the supremum $`G_b`$ of $`C_E/C`$ over positive-capacity channels with output dimension at most $`b`$ and arbitrary finite input dimension in the interval
 
 ```math
-(p-\tau_s)^2
-\le 2u\eta+\frac{\eta^2}{9}
-\le 2\eta\tau_s.
+2b^2-b-1\le G_b\le2b^2-2\qquad (b\ge2).
 ```
+
+The interval has width $`b-1`$. Its endpoints agree to leading order. The logarithm also forces both rates to vanish along **every** sequence approaching the leading coefficient two, as shown [below](#the-rate-cost-of-approaching-two).
+
+## One reference for all output coordinates
+
+Set $`\eta=\chi(T)`$. At $`\eta=0`$ the channel is a replacer, which includes $`b=1`$. Otherwise $`b\ge2`$. Purify a reference–output state $`\omega_{RB}`$ by $`E`$. Subadditivity gives $`S(R)=S(BE)\le S(B)+S(E)`$ and $`S(E)=S(RB)`$. Hence $`I(R:B)\le2S(B)\le2\ln b`$. If $`\eta\ge1/(b+1)`$, then $`1+N\eta\ge b`$, proving the theorem by the [assisted capacity formula](model.md#two-standard-capacity-facts).
+
+Assume henceforth $`0\lt\eta\lt1/(b+1)`$. The [Holevo center](output_bound.md#the-regularized-holevo-center) is a state $`\sigma`$, faithful on the effective output space, with $`D(x\Vert\sigma)\le\eta`$ for every output $`x`$. In its eigenbasis put
+
+```math
+\begin{aligned}
+\sigma&=\mathrm{diag}(u_s), & k&=\eta/3,\qquad c=1-2k,\\
+\tau&=c\sigma+kI, & \tau_s&=u_s+k(1-2u_s),\\
+\mathrm{Tr}\,\tau&=1+d, & d&=(b-2)k.
+\end{aligned}
+```
+
+The diagonal estimate below explains this shift. Each $`u_s`$ lies in $`(0,1)`$, and $`0\lt k\lt1/9`$. We keep $`\tau`$ unnormalized until we have bounded the joint quadratic form.
+
+## Diagonal entries
+
+Fix $`s`$ and write $`p=x_{ss}`$, $`u=u_s`$ and $`\Delta=p-u`$. Measure the projector onto level $`s`$ and its complement. By data processing and Taylor integration for both outcomes,
+
+```math
+\begin{aligned}
+\eta&\ge D_{\mathrm{Ber}}(p\Vert u)\\
+&=\Delta^2\int_0^1(1-t)
+ \left(\frac{1}{u+t\Delta}+\frac{1}{1-u-t\Delta}\right)dt\\
+&\ge\frac{\Delta^2}{2(u+\Delta/3)(1-u-\Delta/3)} .
+\end{aligned}
+```
+
+For the last step apply Jensen's inequality to each reciprocal with density $`2(1-t)`$, whose mean is $`1/3`$. Continuity covers $`p=0,1`$. Multiply through and complete the square about $`\tau_s`$.
+
+```math
+\begin{aligned}
+(p-\tau_s)^2
+&\le 2\eta u(1-u)+k^2(1-2u)^2-\tfrac{2\eta}{9}\Delta^2\\
+&\le 2\eta\tau_s(1-\tau_s).
+\end{aligned}
+```
+
+Indeed, $`\tau_s(1-\tau_s)=u(1-u)+k(1-k)(1-2u)^2`$ and $`k^2\le2\eta k(1-k)`$. Keeping the complementary outcome produces the factor $`1-\tau_s`$. After summation it saves one diagonal direction.
 
 ## Off-diagonal entries
 
@@ -116,15 +127,16 @@ Write $`L=L(u,v)`$ temporarily. Take $`y=z/L`$ and $`\lambda=\mathrm{arsinh}(y)`
 
 For the second step, $`y\,\mathrm{arsinh}(y)-2(\sqrt{1+y^2}-1)`$ vanishes at zero and has derivative $`\mathrm{arsinh}(y)-y/\sqrt{1+y^2}\ge0`$, by integrating the decreasing function $`1/\sqrt{1+t^2}`$ from zero to $`y`$. Squaring $`\sqrt{1+y^2}\le1+\eta/(2L)`$ proves the desired estimate.
 
-Each weighted geometric mean $`u^\theta v^{1-\theta}`$ is jointly concave, as the perspective $`v(u/v)^\theta`$ of a concave power. Its integral $`L`$ is therefore concave and homogeneous of degree one. Applying concavity at the midpoint and rescaling gives $`L(u+d,v+d)\ge L(u,v)+d`$ for $`d>0`$. In particular,
+The weighted geometric mean $`u^\theta v^{1-\theta}`$ is jointly concave for $`0\le\theta\le1`$, as the perspective $`v(u/v)^\theta`$ of a concave power. Its integral $`L`$ is concave and homogeneous of degree one, hence superadditive by applying concavity at the midpoint. Since $`k=\eta/3\ge c\eta/4`$,
 
 ```math
-|x_{st}|^2
-\le\eta L(u,v)+\frac{\eta^2}{4}
-\le\eta L(\tau_s,\tau_t).
+\begin{aligned}
+L(\tau_s,\tau_t)&\ge cL(u,v)+k\ge c(L(u,v)+\eta/4),\\
+|x_{st}|^2&\le(\eta/c)L(\tau_s,\tau_t).
+\end{aligned}
 ```
 
-## Contraction and capacity
+## Sum the coordinate bounds
 
 Let $`E_{st}=|s\rangle\langle t|`$. A real $`K_\tau`$-orthonormal basis of all Hermitian output matrices consists of
 
@@ -137,27 +149,81 @@ Let $`E_{st}=|s\rangle\langle t|`$. A real $`K_\tau`$-orthonormal basis of all H
 \quad(s\lt t).
 ```
 
-The diagonal coordinates of $`x-\tau`$ are $`(x_{ss}-\tau_s)/\sqrt{\tau_s}`$. The two coordinates for $`s\lt t`$ are $`\sqrt{2h(\tau_s,\tau_t)}`$ times the real and imaginary parts of $`x_{st}`$. Both estimates above bound the square of every coordinate by $`2\eta`$.
+The diagonal coordinates of $`x-\tau`$ are $`(x_{ss}-\tau_s)/\sqrt{\tau_s}`$. The two coordinates for $`s\lt t`$ are $`\sqrt{2h(\tau_s,\tau_t)}`$ times the real and imaginary parts of $`x_{st}`$. Thus the squared bounds are $`2\eta(1-\tau_s)`$ for each diagonal coordinate and $`2\eta/c`$ for each off-diagonal coordinate.
 
-Denote the basis by $`F_\ell`$ and expand the complex-linear map
+Denote the basis by $`F_\ell`$ and write the [coordinate expansion](output_bound.md#complete-amplification-through-output-coordinates)
 
 ```math
-\Delta(X)=T(X)-\mathrm{Tr}(X)\tau
-=\sum_{\ell=1}^{b^2}\mathrm{Tr}(A_\ell X)F_\ell.
+T(X)-\mathrm{Tr}(X)\tau
+=\sum_{\ell=1}^{b^2}\mathrm{Tr}(A_\ell X)F_\ell .
 ```
 
-The coefficient operators $`A_\ell=\Delta^*(D\log_\tau(F_\ell))`$ are Hermitian. Testing on pure inputs gives $`|\langle v|A_\ell|v\rangle|\le\sqrt{2\eta}`$ for every unit vector $`v`$. Hence every $`A_\ell/\sqrt{2\eta}`$ is a contraction. We count all $`b^2`$ coordinates because $`\mathrm{Tr}(\tau)=1+b\eta/3`$ makes $`x-\tau`$ have nonzero trace.
+Each $`A_\ell`$ is Hermitian. Testing the corresponding coordinate on pure inputs bounds $`\Vert A_\ell\Vert_\infty^2`$ by its squared bound above. There are $`b`$ diagonal coordinates and $`b(b-1)`$ off-diagonal coordinates, so
 
-Take any pure input $`\psi_{RA}`$ with marginals $`\rho_R,\rho_A`$ and set $`\omega=(\mathrm{id}_R\otimes T)(\psi)`$. Restrict $`R`$ to the support of $`\rho_R`$. The product-reference chain rule, [entropy comparison and output-coordinate estimate](entropy-comparison.md#output-coordinates) for the half-sum $`J`$ of the BKM and SLD forms yield
+```math
+\begin{aligned}
+\sum_\ell\Vert A_\ell\Vert_\infty^2
+&\le 2\eta(b-1-d)+\frac{2\eta}{c}b(b-1)\\
+&\le \frac{2N\eta}{c}.
+\end{aligned}
+```
+
+Here $`\sum_s(1-\tau_s)=b-1-d`$ and $`0\lt c\le1`$. For any input purification $`\psi_{RA}`$, set $`\omega=(\mathrm{id}_R\otimes T)(\psi)`$ and $`Q=\rho_R\otimes\tau`$ on the reference Schmidt support. The [averaged metric estimate](entropy-comparison.md#output-coordinates) now gives
+
+```math
+J_Q(\omega-Q)\le\sum_\ell\Vert A_\ell\Vert_\infty^2
+\le 2N\eta/c .
+```
+
+## Normalize before taking the logarithm
+
+Write $`\widehat Q=Q/(1+d)`$. The inner product for $`J_Q`$ pairs $`Q`$ with a Hermitian matrix by taking its trace. Thus $`J_Q(Q)=1+d`$ and the pairing with $`\omega`$ is one. By inverse scaling of the metric,
+
+```math
+\begin{aligned}
+J_{\widehat Q}(\omega-\widehat Q)
+&=(1+d)J_Q(\omega)-1\\
+&=(1+d)J_Q(\omega-Q)-d^2 .
+\end{aligned}
+```
+
+The [product-reference identity](output_bound.md#from-the-quadratic-bound-to-capacities) and the [logarithmic entropy bound](entropy-comparison.md#normalized-states-and-the-logarithmic-bound) give
 
 ```math
 \begin{aligned}
 I(R:B)_\omega
-&\le D_{\mathrm{ext}}(\omega\Vert\rho_R\otimes\tau)\\
-&\le J_{\rho_R\otimes\tau}\bigl((\mathrm{id}_R\otimes\Delta)(\psi)\bigr)\\
-&\le \sum_{\ell=1}^{b^2}\mathrm{Tr}(\rho_A A_\ell^2)
-\le 2b^2\eta.
+&\le D(\omega\Vert\widehat Q)\\
+&\le\ln\!\left(1+J_{\widehat Q}(\omega-\widehat Q)\right)\\
+&\le\ln\!\left(1+2N\eta\frac{1+d}{c}-d^2\right)\\
+&\le 2\ln(1+N\eta).
 \end{aligned}
 ```
 
-The first step drops $`D_{\mathrm{ext}}(\omega_B\Vert\tau)\ge0`$. The [capacity theorems](model.md#two-standard-capacity-facts) maximize the left side over purifications and give $`\chi(T)\le C(T)`$. This proves the theorem.
+For the last inequality, $`(1+d)/c=1+b\eta/(3-2\eta)\le1+N\eta/2`$ since $`\eta\lt1/(b+1)`$ and $`b\le N`$. Maximizing over purifications gives the claim. The passage to ordinary capacity uses only $`\chi\le C`$. $`\square`$
+
+## The rate cost of approaching two
+
+Consider any sequence of channels with $`C>0`$, and write $`b`$ for the output support dimension at each step. Define
+
+```math
+y=b^2 C,\qquad \delta=2-\frac{C_E}{b^2 C}.
+```
+
+The theorem gives $`\delta\ge2/b^2`$. It also implies
+
+```math
+\frac{C_E}{b^2C}\le\frac{2\ln(1+y)}{y}
+\le 2-\frac{y}{1+y},
+```
+
+because $`y-\ln(1+y)=\int_0^y t/(1+t)\,dt\ge y^2/[2(1+y)]`$. Thus whenever $`\delta\lt1`$,
+
+```math
+b^2 C\le\frac{\delta}{1-\delta},
+\qquad
+C_E\le\frac{(2-\delta)\delta}{1-\delta}.
+```
+
+**Corollary.** If $`C_E/(b^2 C)\to2`$, then $`b\to\infty`$, $`C=o(b^{-2})`$ and $`C_E\to0`$. Also $`\chi/C\to1`$ since $`1-\delta/2\le\chi/C\le1`$. This applies regardless of how the channels are constructed.
+
+The [geometric spectra](spectral-optimum.md#reaching-the-leading-coefficient-two) realize the limiting coefficient with even smaller rates. The proof leaves open how slowly the rates can vanish. The [finite checks](../verification/check_rate.py) test normalization, the signal regimes and the deficit estimate.

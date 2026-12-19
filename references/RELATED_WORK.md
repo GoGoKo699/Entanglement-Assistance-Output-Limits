@@ -10,19 +10,22 @@ For a finite-dimensional memoryless quantum channel, write $`C`$ for the ordinar
 
 ```math
 C_E(T)\le\min\left\{
-12a-11,\ \left(\frac{1}{2\ln 2-1}+\frac45\right)r,\ 2b^2
-\right\}\chi(T),\qquad \chi(T)\le C(T).
+12a-11,\ \left(\frac{1}{2\ln 2-1}+\frac45\right)r,\ 2(b^2-1)
+\right\}\chi(T).
 ```
+
+The coding theorems give $`\chi(T)\le C(T)`$.
 
 | Result | Upper bound on $`C_E/\chi`$ | Scope |
 |---|---|---|
 | [Belzig (2023), Theorem 4.4.2](#belzig2023) | $`4\ln(2)b^5/\lambda_{\min}(\sigma_*)`$ | Near the associated replacer. The smallest eigenvalue of the divergence center enters the estimate. |
 | [Wolff et al. (2025)](#wolff2025) | Asymptotic to $`8a^2/\ln a`$ | Uniform in the output dimension and spectrum. |
-| [Earlier output and joint estimates](../science/joint-dimensions.md) | $`O(\min\{a+b,b^2\})`$ | The order matches the lower examples for $`2\le b\le a`$. |
 | [Input and affine bounds](../science/dimension-laws.md) | $`O(\min\{a,r\})`$ | Matching order at all admissible dimensions with $`r\ge1`$. |
-| [Quadratic output bound](../science/quadratic-output.md) | $`2b^2`$ | Uniform at every signal strength, with sharp leading constant as $`b\to\infty`$. |
+| [Quadratic output bound](../science/quadratic-output.md) | $`2(b^2-1)`$ | Uniform at every signal strength, with sharp leading constant as $`b\to\infty`$. |
 
-For $`a,b\ge2`$, the supremum of $`C_E/C`$ at fixed dimensions, allowing all output images, has order $`\min\{a,b^2-1\}`$ at every aspect ratio. With unrestricted finite input dimension and effective output dimension at most $`b`$, the [spectral examples](../science/spectral-optimum.md) give a lower bound of $`2b^2-b-1`$. This is the exact supremum in the weak-signal problem over full-rank baselines. The global upper bound leaves an additive gap of $`b+1`$. Ratios exclude replacers, for which all three information quantities vanish.
+For $`a,b\ge2`$, the supremum of $`C_E/C`$ at fixed dimensions, allowing all output images, has order $`\min\{a,b^2-1\}`$ at every aspect ratio. With unrestricted finite input dimension and effective output dimension at most $`b`$, the [spectral examples](../science/spectral-optimum.md) give a lower bound of $`2b^2-b-1`$. This is the exact supremum in the weak-signal problem over full-rank baselines. The global upper bound leaves an additive gap of $`b-1`$. Ratios exclude replacers, for which all three information quantities vanish.
+
+The [rate theorem](../science/quadratic-output.md#the-rate-cost-of-approaching-two) retains a logarithm in the comparison. In nats per use, $`C_E\le 2\ln(1+(b^2-1)\chi)`$. This forces $`b^2C\to0`$ and $`C_E\to0`$ whenever $`C_E/(b^2C)\to2`$.
 
 Section 4.5 of [Belzig's thesis](#belzig2023), printed page 132, discusses a proposed upper bound $`2(b+1)`$ in terms of the output dimension. With unrestricted sender dimension this cannot hold for $`b\ge3`$, since $`2b^2-b-1>2(b+1)`$. The construction uses a larger sender, so this observation makes no claim for square channels.
 

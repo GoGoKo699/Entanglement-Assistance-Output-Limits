@@ -4,7 +4,9 @@
 
 ## Scientific question and result
 
-For a channel with input dimension a, output support dimension b and real affine output dimension r, C_E ≤ min{12a−11, κr, 2b²} χ ≤ min{12a−11, κr, 2b²} C, where κ=1/(2 ln 2−1)+4/5. The largest ratio at fixed feasible a,b,r has order min{a,r} for r≥1. For unrestricted finite input the supremum at output dimension b≥2 lies between 2b²−b−1 and 2b². The lower endpoint is exact for the weak-signal supremum over full-rank baselines.
+For a channel with input dimension a, output support dimension b and real affine output dimension r, C_E ≤ min{12a−11, κr, 2(b²−1)} χ ≤ min{12a−11, κr, 2(b²−1)} C, where κ=1/(2 ln 2−1)+4/5. The largest ratio at fixed feasible a,b,r has order min{a,r} for r≥1. For unrestricted finite input the supremum at output dimension b≥2 lies between 2b²−b−1 and 2b²−2. The lower endpoint is exact for the weak-signal supremum over full-rank baselines.
+
+In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For any positive-capacity sequence with C_E/(b² C)→2, both b² C and C_E tend to zero and χ/C tends to one. The amount of shared entanglement per use is a separate resource.
 
 ## Authoritative scientific routes
 
@@ -12,14 +14,14 @@ For a channel with input dimension a, output support dimension b and real affine
 - [Scientific account](science/README.md): connected reading order for the full argument.
 - [Model and exact claims](science/model.md): capacities, effective support, affine image dimension, allowed resources, logarithm conventions, and quantified theorem.
 - [Main theorem](science/dimension-laws.md) proves the input and affine bounds and states the joint law.
-- [Entropy comparison](science/entropy-comparison.md) gives two proofs of the averaged metric inequality and the sharp Schmidt comparison.
-- [Output constant](science/quadratic-output.md) proves the universal factor 2b².
+- [Entropy comparison](science/entropy-comparison.md) proves the averaged metric inequality and Schmidt comparison. An [appendix](science/appendix-entropy.md) gives a second proof by spectral integration.
+- [Output constant](science/quadratic-output.md) proves the logarithmic rate bound, the factor 2(b²−1) and the rate cost of approaching two.
 - [Spectral optimum](science/spectral-optimum.md) gives fixed-spectrum optimization, matching constructions and a family approaching the leading constant with vanishing entanglement costs and rates.
 - [Arbitrary blocks](science/regularized-assistance.md) proves the uniform limit and exact saturation cost at the maximally mixed baseline.
 - [Equal endpoints](science/equal-endpoints.md) gives two families with different costs of reaching one thousandth of the limiting gain.
 - [BKM geometry](science/bkm_geometry.md): the quadratic form on positive definite operators, order/scaling properties, and relative-entropy comparisons.
-- [Preliminary BKM proof](science/output_bound.md): the regularized Holevo information-radius center, binary Holevo bound, output-basis amplification estimate, and capacity consequence.
-- [Joint dimension laws](science/joint-dimensions.md): arbitrary-channel input and output bound, matching finite-dimensional witness, full-rank weak-signal law, and exact local saturation at a maximally mixed replacer.
+- [Output coordinates](science/output_bound.md) constructs the Holevo center, Hermitian coefficients and product reference.
+- [Weak-signal geometry](science/joint-dimensions.md) gives the fixed-baseline formulas, Gaussian examples and exact local saturation at a maximally mixed replacer.
 - [Matching examples](science/sharp_examples.md): Clifford measure-and-prepare family, exact weak-signal ratio and commuting-output case.
 - [Finite entanglement budget](science/finite-entanglement.md): one-letter weak-signal rate, order-sharp average entropy cost, exact saturation, rank-two endpoint comparison, and the fixed-block boundary.
 - [Worked channel comparisons](science/examples.md): identity, genuine classical stochastic channels, trine measurement, depolarizing limits, and discarded input padding.
@@ -49,6 +51,6 @@ The single educational anchor is Wilde's second edition. Primary research refere
 - The BKM metric is evaluated on the effective support and, for Schmidt decompositions, on the support of the input marginal. The compressed square (PHP)² and the compression PH²P need not coincide.
 - A genuine fixed-input-basis classical stochastic channel has no entanglement-assisted gain. Classical output alone does not imply this; the trine measurement example has a gain.
 - Fixed output dimension with weak depolarizing signal and growing output dimension at the negative complete-positivity boundary are different limits. The latter has ratio 2b+4/3−4/(9b)+O(b⁻²).
-- Quadratic order in b is optimal even for entanglement-breaking channels with a proportional to b². Linear order is optimal for commuting output images. The weak-signal witnesses have vanishing absolute rates in the limit.
+- Quadratic order in b is optimal even for entanglement-breaking channels with a proportional to b². Linear order is optimal for commuting output images. All sequences approaching the leading coefficient two have vanishing rates. A gain of quadratic order alone is a weaker condition.
 - At a maximally mixed replacer, the local coefficient is at most min{r,k+1} for a Schmidt-rank-k input. Exact saturation at r≥2 forces Clifford observables and Schmidt rank at least 2^floor(r/2). This rank concerns a single-use optimizing purification.
 - Finite computations check calculations and conventions. The analytical proof establishes the general result.

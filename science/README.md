@@ -2,14 +2,17 @@
 
 ## Main paper — Sharp Dimension Bounds on the Power of Entanglement Assistance
 
-Read the [main theorem](dimension-laws.md#main-theorem) for the joint bounds and [interpretation](interpretation.md) for their operational meaning. The full argument has four parts.
+The [model](model.md) defines ordinary capacity $`C`$, assisted capacity $`C_E`$, the single-use Holevo quantity $`\chi`$ and the three dimensions. The argument answers three questions.
 
-1. **Definitions and proof tools.** The [model](model.md) defines both capacities and all three dimensions. [BKM geometry](bkm_geometry.md) gives the entropy Hessian. The [averaged metric](entropy-comparison.md) upper-bounds relative entropy and controls reference correlations.
-2. **Three upper bounds.** The [output estimate](quadratic-output.md) gives the leading constant two. The [Schmidt-pair and affine arguments](dimension-laws.md) give linear dependence on the sender dimension and on the affine dimension of the output image.
-3. **Matching examples.** The [weak-signal formula](joint-dimensions.md#the-weak-signal-capacity-ratio) compares two optimized quadratic coefficients. The [spectral optimum](spectral-optimum.md) gives the exact answer at each fixed full-rank output spectrum with unrestricted sender, a smaller construction for prescribed dimensions and a sequence reaching the leading constant.
-4. **Comparisons.** [Clifford channels and commuting outputs](sharp_examples.md) separate the quantum and classical output orders. [Worked examples](examples.md) cover identity, classical, trine and depolarizing channels.
+1. **How large can the gain be?** The [main theorem](dimension-laws.md) counts input dimensions and independent output directions. The [output theorem](quadratic-output.md) bounds the gain by $`2(b^2-1)`$ for any sender and any output spectrum.
+2. **Which channels approach it?** The [weak-signal formula](joint-dimensions.md) reduces the ratio to two quadratic optimizations. [Optimizing by spectrum](spectral-optimum.md) gives the lower bound $`2b^2-b-1`$. A [smaller sender](spectral-optimum.md#a-smaller-input-using-a-shared-vector) already suffices for the leading coefficient.
+3. **What rate is possible near the limit?** [Normalizing the joint reference](quadratic-output.md#normalize-before-taking-the-logarithm) gives a logarithmic bound. The [rate consequence](quadratic-output.md#the-rate-cost-of-approaching-two) applies even to channels far outside the examples. The [interpretation](interpretation.md) separates necessary rate decay from the faster decay of the construction.
 
-The [BKM-only output proof](output_bound.md) and [common-reference joint estimate](joint-dimensions.md#a-joint-bound-for-arbitrary-channels) give a second route to the earlier bounds. Their Holevo center, compression arguments, Gaussian examples and equality conditions enter the sharper analysis.
+### Proof tools and comparisons
+
+- [BKM geometry](bkm_geometry.md) gives the entropy Hessian. The [Holevo center](output_bound.md) and [averaged metric](entropy-comparison.md) convert control over ordinary outputs into a bound on reference correlations.
+- [Clifford channels and commuting outputs](sharp_examples.md) explain the role of coherence. [Worked comparisons](examples.md) cover identity, classical, trine and depolarizing channels.
+- The [appendix](appendix-entropy.md) gives an independent integral proof of the entropy comparison.
 
 ## Companion study — Entanglement costs near a maximally mixed replacer
 

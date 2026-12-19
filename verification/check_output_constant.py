@@ -12,14 +12,10 @@ def check_le(left, right, label):
 
 
 def check_state(sigma, eigenvalues, vectors):
-    """Work in the center's eigenbasis. Set the radius equal to D(x||sigma)."""
+    """Check the Gibbs test at D(x||sigma) and the new shift at weak signal."""
     x = (vectors * eigenvalues) @ vectors.conj().T
     p = x.diagonal().real
     eta = eigenvalues @ np.log(eigenvalues) - p @ np.log(sigma)
-    tau = sigma + eta / 3
-    check_le((p - tau)**2, 2 * sigma * eta + eta**2 / 9, "diagonal")
-    check_le((p - tau)**2, 2 * tau * eta, "shifted diagonal")
-
     i, j = np.triu_indices(len(sigma), 1)
     u, v, z = sigma[i], sigma[j], np.abs(x[i, j])
     mean = 1 / kernel(u, v)
@@ -31,8 +27,24 @@ def check_state(sigma, eigenvalues, vectors):
     check_le(2 * (lam*z - delta), eta, "Gibbs test")
     check_le(2 * mean * (np.hypot(1, y) - 1), eta, "inverse estimate")
     check_le(z**2, eta * mean + eta**2 / 4, "off-diagonal")
+
+    # Convexity certifies radius t*eta for the mixture. Use a sufficiently
+    # small t to test both binary outcomes even with very skewed references.
+    t = min(.5, .8 / ((len(sigma) + 1) * eta))
+    radius = t * eta
+    k = radius / 3
+    c = 1 - 2*k
+    tau = c*sigma + k
+    delta = t * (p - sigma)
+    midpoint = sigma + delta/3
+    check_le(delta**2, 2*radius*midpoint*(1-midpoint), "binary Jensen")
+    square = (sigma + delta - tau)**2
+    first = 2*radius*sigma*(1-sigma) + k*k*(1-2*sigma)**2
+    check_le(square, first - 2*radius*delta**2/9, "diagonal")
+    check_le(first, 2*radius*tau*(1-tau), "both diagonal outcomes")
     shifted = 1 / kernel(tau[i], tau[j])
-    check_le(eta * mean + eta**2 / 4, eta * shifted, "shifted mean")
+    check_le((t*z)**2, radius * (mean + radius/4), "mixed output")
+    check_le(c*(mean+radius/4), shifted, "shifted mean")
 
     # J_sigma(x) = 1 + J_sigma(x - sigma), for normalized states.
     a, b = sigma[:, None], sigma[None, :]

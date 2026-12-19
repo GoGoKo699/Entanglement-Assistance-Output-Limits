@@ -3,7 +3,7 @@
 These examples explain what an output-only bound on entanglement assistance controls. We use memoryless, finite-dimensional channels, ordinary unassisted classical capacity $`C`$, the single-use Holevo quantity $`\chi`$, and unlimited-entanglement-assisted classical capacity $`C_E`$. All capacities here are in bits per channel use. The main proof uses natural logarithms; converting every capacity from nats to bits leaves all ratios and multiplicative bounds unchanged. Write $`b`$ for the dimension of the common output support and $`r`$ for the real affine dimension of the state image. The [dimension bounds](dimension-laws.md) give
 
 ```math
-C_E(T)\le\min\{3.39r,2b^2\}\,\chi(T).
+C_E(T)\le\min\{3.39r,2(b^2-1)\}\,\chi(T).
 ```
 
 The factor is uniform over input dimension and over nonzero output eigenvalues. The quadratic term is sharp to leading order. The capacity formulas used below are established benchmarks; the calculations make their implications for this bound explicit.

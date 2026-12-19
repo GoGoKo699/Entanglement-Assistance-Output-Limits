@@ -14,7 +14,7 @@ for script, reference in checks:
 for script in (
     'check_sharp_output.py', 'check_joint_dimensions.py', 'check_finite_entanglement.py',
     'check_sharp_metric.py', 'check_pairs.py', 'check_affine.py', 'check_output_constant.py',
-    'check_spectra.py', 'check_blocks.py',
+    'check_rate.py', 'check_spectra.py', 'check_blocks.py',
 ):
     subprocess.run([sys.executable, '-B', str(root / script)], check=True)
 print('PASS: all finite scientific checks completed.')

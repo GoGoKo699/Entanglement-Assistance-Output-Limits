@@ -1,6 +1,6 @@
 # Sharp output-dimension scaling
 
-[Output-dimension bound](output_bound.md) · [BKM geometry](bkm_geometry.md) · [Worked comparisons](examples.md)
+[Output-dimension bound](quadratic-output.md) · [BKM geometry](bkm_geometry.md) · [Worked comparisons](examples.md)
 
 The [uniform upper bound](quadratic-output.md) is quadratic in the effective output dimension $`b`$. Here an explicit entanglement-breaking channel attains the same order. For every $`b\ge 2`$, the supremum of $`C_E/C`$ over channels with that output dimension is at least $`b^2-1`$. For channels with commuting outputs, the supremum lies between $`b-1`$ and $`b`$. The [spectral construction](spectral-optimum.md) raises the unrestricted lower bound to $`2b^2-b-1`$ by varying the baseline. The uniform baseline on this page is optimal at its own spectrum. All capacities below use natural logarithms.
 

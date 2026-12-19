@@ -1,48 +1,8 @@
-# Joint input and output limits on the capacity gain
+# Weak signals at a fixed output state
 
-[Scientific account](README.md) · [Output-only proof](output_bound.md) · [Source comparison](../references/RELATED_WORK.md)
+[Dimension laws](dimension-laws.md) · [Optimal spectrum](spectral-optimum.md) · [Entanglement costs](finite-entanglement.md)
 
-Let $`a`$ be the input dimension, $`b`$ the effective output dimension, and $`r`$ the affine dimension of the output-state image. The gain is the ratio $`C_E/C`$ of the entanglement-assisted and ordinary asymptotic classical capacities of the same memoryless channel. An input purification in the assisted-capacity formula can have any Schmidt rank up to $`a`$.
-
-The [main theorem](dimension-laws.md) gives the sharp order $`\Theta(\min\{a,b^2-1\})`$ at all aspect ratios. Here a common BKM reference gives a preliminary global estimate and a formula for weak signals at every full-rank replacer. The [spectral optimization](spectral-optimum.md) evaluates that formula with unrestricted sender dimension.
-
-## A joint bound for arbitrary channels
-
-Every finite-dimensional channel satisfies
-
-```math
-\begin{aligned}
-B_{a,b,r}&=\left(\sqrt{2(e-1)\min\{2r,\,4a-3\}}+\sqrt b\right)^2,\\
-C_E&\le B_{a,b,r}\chi\le B_{a,b,r}C .
-\end{aligned}
-```
-
-where $`\chi`$ is the one-use Holevo quantity. A constant-output channel has $`C_E=C=\chi=0`$.
-
-Take the [Holevo center and regularized reference](output_bound.md) $`\sigma`$ and $`\tau=\sigma+\chi I`$ on the effective output support. The output-only proof gives
-
-```math
-M=\sup_{\rho_A}K_\tau(T(\rho_A)-\sigma)\le 2(e-1)\chi .
-```
-
-Write $`\Delta=T-R_\sigma`$, where $`R_\sigma(X)=\mathrm{Tr}(X)\sigma`$. For orthonormal input vectors $`i,j`$, let $`X_{ij}=\Delta(|i\rangle\langle j|)`$. Apply $`\Delta`$ to the pure state with vector $`(|i\rangle+e^{\mathrm{i}\theta}|j\rangle)/\sqrt 2`$ and average its squared BKM norm over $`\theta`$. Since $`X_{ji}=X_{ij}^{\dagger}`$ has the same norm, this gives
-
-```math
-\frac14 K_\tau(X_{ii}+X_{jj})+\frac12 K_\tau(X_{ij})\le M
-\qquad(i\ne j).
-```
-
-For a pure input-reference state $`\psi`$ with positive Schmidt weights $`p_i`$ and rank $`k`$, set $`Y=(\mathrm{id}\otimes\Delta)(\psi)`$. The [Schmidt-weight inequality](bkm_geometry.md#the-schmidt-weight-inequality) gives
-
-```math
-K_{\rho_R\otimes\tau}(Y)
-\le \sum_{i,j}\max(p_i,p_j)K_\tau(X_{ij})
-\le (4k-3)M .
-```
-
-The diagonal weights sum to one. The off-diagonal weights sum to at most $`2(k-1)`$, since each is at most $`p_i+p_j`$, and their blocks contribute at most $`2M`$ each. The [output-coordinate estimate](output_bound.md#complete-amplification-through-output-coordinates) bounds the same form by $`2rM`$. The two estimates use the same reference $`\rho_R\otimes\tau`$. The [extended relative-entropy argument](output_bound.md#from-the-quadratic-bound-to-capacities) adds a floor correction of BKM norm at most $`\sqrt{b\chi}`$. Taking $`k\le a`$ gives the bound. The phase-superposition step follows [Wolff et al.](../references/RELATED_WORK.md#wolff2025). The regularized output reference lets it be used together with the output-rank estimate.
-
-For $`b\le a`$, this gives $`C_E/C=O(\min\{a,b^2-1\})`$ when $`C>0`$. The same order holds for $`b\le Ka`$ for any fixed numerical $`K`$, with a constant that can depend on $`K`$. The [Schmidt-pair argument](dimension-laws.md#a-linear-bound-from-schmidt-pairs) removes this dependence on the aspect ratio at every signal strength.
+The [global bounds](dimension-laws.md#main-theorem) hold at every signal strength. Here we compute the limiting gain near a constant channel. Its ordinary capacity is governed by an enclosing radius, while its assisted capacity depends on a joint quadratic form. The distinction is what makes the [spectral construction](spectral-optimum.md#the-spectral-formula) possible.
 
 ## The weak-signal capacity ratio
 
@@ -52,7 +12,7 @@ Fix a positive definite state $`\sigma`$ on $`b`$ dimensions and a fixed Hermiti
 T_t(X)=\mathrm{Tr}(X)\sigma+tL(X).
 ```
 
-The limit is $`t\to0`$ with dimensions, $`\sigma`$ and $`L`$ fixed. In the output BKM metric $`K_\sigma`$, let $`c`$ and $`R>0`$ be the center and radius of the minimum ball enclosing $`L(\rho_A)`$. Choose a real orthonormal basis $`F_1,\ldots,F_r`$ of its affine directions in this metric. Then
+Write $`a`$ for the input dimension and $`r`$ for the real affine dimension of $`L(\mathcal S(A))`$. The limit is $`t\to0`$ with dimensions, $`\sigma`$ and $`L`$ fixed. In the output BKM metric $`K_\sigma`$, let $`c`$ and $`R>0`$ be the center and radius of the minimum ball enclosing $`L(\rho_A)`$. Choose a real orthonormal basis $`F_1,\ldots,F_r`$ of its affine directions in this metric. Then
 
 ```math
 L(X)=\mathrm{Tr}(X)c+
@@ -79,17 +39,17 @@ All joint forms use the Schmidt support. Conjugating the joint perturbation by $
 
 For ordinary capacity, the quadratic optimization is the maximum ensemble variance of $`L(\rho_A)`$. This is at most $`R^2`$ by expanding about $`c`$, and is attained by a mixture of contact points with mean $`c`$. Such a mixture exists since a separating direction from the convex hull of contact points would allow the center to move and decrease the radius. For assisted capacity the quadratic optimization gives the displayed joint form. Its maximum exists even across rank changes. With fixed positive output eigenvalues $`u,v`$, the weights $`pq\,h(pu,qv)`$ extend continuously by zero when either Schmidt weight is zero. At one zero weight this follows from logarithmic growth of the BKM kernel $`h`$. At two zeros it follows from the Schmidt-weight inequality. Compactness of eigenbases gives continuity of the quadratic form.
 
-At nonzero signal the capacity ratio is between $`G_\sigma(L)(1-\alpha)/(1+\alpha)`$ and $`G_\sigma(L)(1+\alpha)/(1-\alpha)`$. Both rates are of order $`t^2`$ for a fixed nonconstant direction.
+For sufficiently small nonzero $`|t|`$ with $`\alpha\lt1`$, the capacity ratio is between $`G_\sigma(L)(1-\alpha)/(1+\alpha)`$ and $`G_\sigma(L)(1+\alpha)/(1-\alpha)`$. Both rates are of order $`t^2`$ for a fixed nonconstant direction.
 
 ### Bound at a full-rank baseline
 
-The squared norm of $`D_\psi`$ is the squared joint perturbation centered at $`c`$ less $`K_\sigma(L(\rho_A)-c)`$. The cross term of a joint matrix with $`\rho_R\otimes Z`$ is the BKM inner product of its marginal with $`Z`$, because $`p\,h(pu,pv)=h(u,v)`$. The phase-superposition and output-coordinate estimates therefore apply with $`\tau=\sigma`$ and $`M=R^2`$, giving
+The squared norm of $`D_\psi`$ is the squared joint perturbation centered at $`c`$ less $`K_\sigma(L(\rho_A)-c)`$. The cross term of a joint matrix with $`\rho_R\otimes Z`$ is the BKM inner product of its marginal with $`Z`$, because $`p\,h(pu,pv)=h(u,v)`$. Apply the [coordinate estimate](output_bound.md#complete-amplification-through-output-coordinates) to the map $`L(X)-\mathrm{Tr}(X)c`$ with $`n=r`$ and $`M=R^2`$. This gives the first bound below. The [variance argument](spectral-optimum.md#sharp-input-coefficient-for-weak-signals) gives the second by pairing the Schmidt indices.
 
 ```math
-G_\sigma(L)\le\min\{2r,\,4a-3\}.
+G_\sigma(L)\le\min\{2r,\,4(a-1)\}.
 ```
 
-The [variance refinement](spectral-optimum.md#sharp-input-coefficient-for-weak-signals) improves the input term to $`4(a-1)`$. This coefficient is independent of the spectrum of $`\sigma`$. The signal range for the comparison can depend on $`\sigma`$ and $`L`$.
+The bound is independent of the spectrum. The signal range for the comparison can depend on $`\sigma`$ and $`L`$.
 
 ## Order-optimal examples with smaller inputs
 
