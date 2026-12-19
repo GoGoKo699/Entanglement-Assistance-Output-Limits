@@ -1,8 +1,8 @@
 # A quadratic comparison for relative entropy
 
-[BKM geometry](bkm_geometry.md) · [Output-dimension bound](output_bound.md)
+[BKM geometry](bkm_geometry.md) · [Output and rate bound](quadratic-output.md)
 
-Averaging the Bogoliubov–Kubo–Mori (BKM) and symmetric logarithmic derivative (SLD) metrics gives an upper bound on relative entropy. This average changes how the Schmidt coefficients enter the channel estimate. For a squared output radius $`M`$ in the BKM metric and $`r`$ independent Hermitian output directions, the resulting joint quadratic bound is $`rM`$. The [BKM-only calculation](output_bound.md#complete-amplification-through-output-coordinates) gives $`2rM`$.
+Averaging the Bogoliubov–Kubo–Mori (BKM) and symmetric logarithmic derivative (SLD) metrics gives an upper bound on relative entropy. This average changes how the Schmidt coefficients enter the channel estimate. For a squared output radius $`M`$ in the BKM metric and $`r`$ independent Hermitian output directions, the resulting joint quadratic bound is $`rM`$. The [BKM-only estimate](output_bound.md#complete-amplification-through-output-coordinates) gives $`2rM`$.
 
 All spaces are finite dimensional and logarithms are natural. We use the [BKM Hessian formula](bkm_geometry.md#relative-entropy-and-its-quadratic-upper-bound) as in [Gao–Rouzé](../references/RELATED_WORK.md#gaorouze2022) and [Wolff et al.](../references/RELATED_WORK.md#wolff2025). We prove the comparison and the corresponding Schmidt-weight inequality below.
 
@@ -30,18 +30,7 @@ J_\tau(X)&=\frac{K_\tau(X)+S_\tau(X)}{2}\\
 
 The subscripts distinguish the SLD form $`S_\tau`$ and the average $`J_\tau`$ from entropy and binary Holevo information. For a difference of states, the SLD weights also appear in the measured chi-squared divergence of [Flammia–O'Donnell](../references/RELATED_WORK.md#flammia2024). Convexity of the reciprocal in the integral for $`h`$ gives $`S_\tau\le J_\tau\le K_\tau`$.
 
-Let $`\Phi_\tau(Y)=(\tau Y+Y\tau)/2`$. The map associated to $`S_\tau`$ is $`\Phi_\tau^{-1}`$. For Hermitian $`X`$, completing a square gives
-
-```math
-\begin{aligned}
-S_\tau(X)
-&=\mathrm{Tr}\bigl[X\Phi_\tau^{-1}(X)\bigr]\\
-&=\max_{Y=Y^\dagger}
- \bigl\{-2\mathrm{Tr}(XY)-\mathrm{Tr}(\tau Y^2)\bigr\}.
-\end{aligned}
-```
-
-Indeed $`\mathrm{Tr}[Y\Phi_\tau(Y)]=\mathrm{Tr}(\tau Y^2)`$, and the maximum occurs at $`Y=-\Phi_\tau^{-1}(X)`$.
+We write $`\Phi_\tau(Y)=(\tau Y+Y\tau)/2`$. Its inverse acts entrywise with the SLD weights.
 
 ## Relative entropy comparison
 
@@ -55,7 +44,7 @@ D_{\mathrm{ext}}(P\Vert\tau)
 \end{aligned}
 ```
 
-We use $`0\ln0=0`$. The bound is exact at $`P=0`$. We give two proofs. The first uses only the scalar kernel. The second controls the excess over $`K_\tau(X)/2`$ using the variational formula for $`S_\tau(X)/2`$.
+We use $`0\ln0=0`$. The bound is exact at $`P=0`$. The proof below uses a scalar kernel. An [alternative proof](appendix-entropy.md) integrates spectral projections.
 
 ### Short proof by a Gram representation
 
@@ -86,121 +75,6 @@ The scalar step holds for every $`u>0`$, since
 ```
 
 Summing over positive eigenvalues gives $`J_\tau(P)\ge\mathrm{Tr}[P(I+\ln P-\ln\tau)]`$. In the quadratic expansion of $`J_\tau(P-\tau)`$, the cross term equals $`-2\mathrm{Tr}\,P`$ and $`J_\tau(\tau)=\mathrm{Tr}\,\tau`$. This proves Theorem 1, including singular $`P`$. $`\square`$
-
-### Second proof by integrating spectral projections
-
-#### A scalar remainder inside a trace
-
-For $`0\le u\lt 1`$ put $`P_u=\tau+uX`$. The second derivative of $`\mathrm{Tr}(P_u\ln P_u)`$ is $`K_{P_u}(X)`$, by differentiation of the logarithm using its resolvent integral. Taylor's formula gives
-
-```math
-D_{\mathrm{ext}}(P\Vert\tau)
-=\int_0^1(1-u)K_{P_u}(X)\,du.
-```
-
-For singular $`P`$, apply Taylor's formula up to $`v\lt 1`$ with weight $`(v-u)_+`$ and let $`v\uparrow1`$. The entropy is continuous at the endpoint and the nonnegative integrands increase to the displayed integrand.
-
-For $`s>0`$ define $`W_s=(\tau+sI)^{-1/2}X(\tau+sI)^{-1/2}`$. Since $`P+sI>0`$, every eigenvalue $`w`$ of $`W_s`$ exceeds $`-1`$. The factorization
-
-```math
-P_u+sI=(\tau+sI)^{1/2}(I+uW_s)(\tau+sI)^{1/2}
-```
-
-and cyclicity of trace give
-
-```math
-\begin{aligned}
-K_{P_u}(X)
-&=\int_0^\infty
-  \mathrm{Tr}\bigl[((P_u+sI)^{-1}X)^2\bigr]\,ds\\
-&=\int_0^\infty \sum_{w\in\mathrm{spec}(W_s)}
-  \frac{w^2}{(1+uw)^2}\,ds .
-\end{aligned}
-```
-
-Eigenvalues are counted with multiplicity. Integrate first in $`u`$ by Tonelli's theorem. The integral of $`(1-u)w^2/(1+uw)^2`$ on $`[0,1]`$ is $`w-\ln(1+w)`$. At $`u=0`$, the metric formula also gives $`K_\tau(X)=\int_0^\infty\mathrm{Tr}(W_s^2)\,ds`$. Both integrals are finite. Subtracting half the latter leaves the scalar remainder
-
-```math
-\begin{aligned}
-g(w)&=w-\ln(1+w)-w^2/2,\\
-g'(w)&=-w^2/(1+w).
-\end{aligned}
-```
-
-Thus $`g(w)\le0`$ for $`w\ge0`$, while $`g(-v)=\int_0^v t^2/(1-t)\,dt`$ for $`0\lt v\lt 1`$.
-
-#### Integrating the negative eigenvalues
-
-For $`0\lt t\lt 1`$, Sylvester's law of inertia gives
-
-```math
-\#\{w\in\mathrm{spec}(W_s):w\lt -t\}
-=\#\{\lambda\in\mathrm{spec}(-X-t\tau):\lambda>ts\}.
-```
-
-Indeed $`-W_s-tI`$ is congruent to $`-X-t\tau-tsI`$. The integral of this count over $`s>0`$ is $`\mathrm{Tr}[(-X-t\tau)_+]/t`$, where $`H_+`$ denotes the positive part of a Hermitian matrix. Discarding the nonpositive terms and applying Tonelli's theorem to the remaining terms gives
-
-```math
-\begin{aligned}
-&D_{\mathrm{ext}}(P\Vert\tau)-\tfrac12 K_\tau(X)\\
-&\qquad\le\int_0^1\frac{t}{1-t}
-  \mathrm{Tr}\bigl[(-X-t\tau)_+\bigr]\,dt.
-\end{aligned}
-```
-
-For related integral representations and bounds involving positive parts, see [Frenkel](../references/RELATED_WORK.md#frenkel2023), [Hirche–Tomamichel](../references/RELATED_WORK.md#hirche2024) and [Beigi–Hirche–Tomamichel](../references/RELATED_WORK.md#beigi2025).
-
-#### A single test matrix for the integral
-
-Let $`E_t`$ be the spectral projection of $`-X-t\tau`$ onto its strictly positive eigenvalues. Fix $`0\lt c\lt 1`$ and define
-
-```math
-A=2\int_0^c t E_t\,dt,
-\qquad
-B=\int_0^c\frac{t}{1-t}E_t\,dt .
-```
-
-The cutoff keeps both matrix integrals finite even if $`P`$ is singular. Since $`-X-t\tau=(1-t)\tau-P`$, the truncated scalar integral is
-
-```math
-\begin{aligned}
-R_c&=\int_0^c\frac{t}{1-t}
-  \mathrm{Tr}\bigl[(-X-t\tau)_+\bigr]\,dt\\
-&=\tfrac12\mathrm{Tr}(\tau A)-\mathrm{Tr}(PB).
-\end{aligned}
-```
-
-We have $`0\le A\le c^2I`$. For every vector $`v`$, Cauchy–Schwarz gives
-
-```math
-\begin{aligned}
-\Vert Av\Vert^2
-&\le 4\int_0^c(1-t)\,dt
-        \int_0^c\frac{t^2}{1-t}\Vert E_tv\Vert^2\,dt\\
-&\le \langle v,(2B-A)v\rangle .
-\end{aligned}
-```
-
-The last step uses $`E_t^2=E_t`$ and $`\int_0^c(1-t)\,dt\le1/2`$. Thus $`B\ge(A+A^2)/2`$, with no commutativity assumption on the projections.
-
-Take $`Y=I-\sqrt{I-A}`$. Functional calculus gives $`0\le Y\le A`$, $`Y^2\le A^2`$ and $`A=2Y-Y^2`$. It follows that
-
-```math
-Y=(A+Y^2)/2\le(A+A^2)/2\le B .
-```
-
-By positivity of $`P`$ and the SLD variational formula,
-
-```math
-\begin{aligned}
-R_c
-&\le\tfrac12\mathrm{Tr}(\tau A)-\mathrm{Tr}(PY)\\
-&=-\mathrm{Tr}(XY)-\tfrac12\mathrm{Tr}(\tau Y^2)\\
-&\le\tfrac12 S_\tau(X).
-\end{aligned}
-```
-
-Only the nonnegative scalar integral $`R_c`$ needs to converge as $`c\uparrow1`$. Monotone convergence gives the same bound on the full integral, proving Theorem 1. $`\square`$
 
 ### Normalized states and the logarithmic bound
 

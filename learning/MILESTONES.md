@@ -1,6 +1,6 @@
 # Thirty milestones for the input and output dimension laws
 
-[Learning route](README.md) · [Wilde bridge](WILDE_BRIDGE.md) · [Scientific account](../science/README.md) · [Output bound](../science/model.md#uniform-output-bound) · [Dimension laws](../science/dimension-laws.md)
+[Learning route](README.md) · [Wilde bridge](WILDE_BRIDGE.md) · [Scientific account](../science/README.md) · [Output bound](../science/quadratic-output.md) · [Dimension laws](../science/dimension-laws.md)
 
 How much can preshared entanglement improve the rate of classical communication? The input dimension $`a`$ and the real affine dimension $`r`$ of the output image control the worst gain jointly. The effective output dimension $`b`$ alone gives a sharp leading coefficient. A separate question asks how many ebits per use a chosen fraction of the gain requires.
 
@@ -78,7 +78,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Conceptual connection** · Bounding every purified input covers every mixed channel input in the entanglement-assisted capacity formula.
 
-**Source pointers** · Wilde2017 §13.4 for the purified-input role in channel mutual information, [Two standard capacity facts](../science/model.md#two-standard-capacity-facts), [Schmidt expansion in the proof](../science/output_bound.md#complete-amplification-through-output-coordinates).
+**Source pointers** · Wilde2017 §13.4 for the purified-input role in channel mutual information, [Two standard capacity facts](../science/model.md#two-standard-capacity-facts), [Schmidt expansion in the proof](../science/entropy-comparison.md#output-coordinates).
 
 <a id="m05"></a>
 
@@ -92,7 +92,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Dependencies and story role** · M02. This introduces the state functionals from which the communication quantities and the geometric comparison are built.
 
-**Conceptual connection** · The proof uses natural logarithms and the qubit example uses bits. A common rescaling preserves every capacity ratio and multiplicative constant.
+**Conceptual connection** · The proof uses natural logarithms and the qubit example uses bits. Rescaling both rates preserves the ratio. In the nonlinear bound, a rate in bits must first be multiplied by $`\ln2`$ inside the logarithm.
 
 **Source pointers** · Wilde2017 §11.8, [Entropy and divergence conventions](../science/model.md#communication-task), [Relative entropy in the geometry page](../science/bkm_geometry.md#relative-entropy-and-its-quadratic-upper-bound).
 
@@ -126,7 +126,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Conceptual connection** · The optimized ensemble quantity also has a radius formulation. It bounds the relative entropy from each achievable output to a common achievable center.
 
-**Source pointers** · Wilde2017 §13.3, [Definition of the Holevo quantity](../science/model.md#two-standard-capacity-facts), [Binary Holevo information](../science/bkm_geometry.md#a-segment-bound-for-binary-holevo-information).
+**Source pointers** · Wilde2017 §13.3, [Definition of the Holevo quantity](../science/model.md#two-standard-capacity-facts), [Binary ensembles in the proof](../science/dimension-laws.md#the-midpoint-estimate).
 
 <a id="m08"></a>
 
@@ -174,7 +174,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Conceptual connection** · The output count can remain small even when the occupied input and reference spaces are large.
 
-**Source pointers** · [Effective output dimension and affine span](../science/model.md#effective-output-dimension), [joint dimension laws](../science/joint-dimensions.md).
+**Source pointers** · [Effective output dimension and affine span](../science/model.md#effective-output-dimension), [joint dimension laws](../science/dimension-laws.md).
 
 <a id="m11"></a>
 
@@ -186,11 +186,11 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Understanding target** · Interpret $`X\le Y`$ as positivity of $`Y-X`$. Test this condition on a matrix with nonzero off-diagonal entries. Relate a Hermitian operator's spectral norm to its largest absolute expectation over unit vectors. Distinguish control over all unit vectors from bounds on a few entries in one chosen basis.
 
-**Dependencies and story role** · M02, M10. This supplies the matrix reasoning used for both the dominating center and the Hermitian coefficient operators.
+**Dependencies and story role** · M02, M10. This supplies the matrix reasoning used for the affine correction and the Hermitian coefficient operators.
 
 **Conceptual connection** · Operator domination controls all output directions, while Hermiticity later turns pure-input expectation bounds into norm bounds independent of input dimension.
 
-**Source pointers** · [Domination proof](../science/output_bound.md), [Hermitian coefficient bounds](../science/output_bound.md#complete-amplification-through-output-coordinates).
+**Source pointers** · [Affine correction](../science/dimension-laws.md#the-affine-bound-by-an-optimized-correction), [Hermitian coefficient bounds](../science/output_bound.md#complete-amplification-through-output-coordinates).
 
 <a id="m12"></a>
 
@@ -238,7 +238,7 @@ The route moves from a single transmitted state to joint systems, information me
 
 **Conceptual connection** · A small capacity can be divided out only after bounding the assisted capacity proportionally to it.
 
-**Source pointers** · [Why the spectrum and the budget matter](../science/interpretation.md#why-the-spectrum-and-the-budget-matter), [prior bounds](../references/RELATED_WORK.md#position-of-the-result), [joint dimension laws](../science/joint-dimensions.md).
+**Source pointers** · [Why the spectrum and the budget matter](../science/interpretation.md#why-the-spectrum-and-the-budget-matter), [prior bounds](../references/RELATED_WORK.md#position-of-the-result), [joint dimension laws](../science/dimension-laws.md).
 
 <a id="narrative-innovation"></a>
 
@@ -248,97 +248,98 @@ Begin with a center of the output image. Use two quadratic forms to count correl
 
 <a id="m15"></a>
 
-### M15 — A Holevo-radius center with a spectral floor
+### M15 — Find a common center and split the signal range
 
 **ID and phase** · M15 · narrative/innovation.
 
-**Central question** · How can a single reference operator control every achievable output at small ordinary capacity?
+**Central question** · When does the dimension of the delivered system already control the rate?
 
-**Understanding target** · Set $`\eta=\chi(T)`$ in nats and explain why the Holevo information radius supplies an achievable center $`\sigma`$ with $`D(x\Vert\sigma)\le\eta`$ for every output $`x`$. Apply the binary measurement of a unit-vector projector, then apply the classical variational inequality to get $`p\le(e-1)q+\eta`$, where $`p,q`$ are the measured probabilities for $`x,\sigma`$. Convert the bound over all unit vectors to $`x\le(e-1)\tau`$ for $`\tau=\sigma+\eta I_B`$.
+**Understanding target** · Set $`N=b^2-1`$ and $`\eta=\chi(T)`$ in nats. Handle a replacer separately. For $`b\ge2`$ and $`\eta\ge1/(b+1)`$, use $`I(R:B)\le2S(B)\le2\ln b`$ and $`1+N\eta\ge b`$ to prove $`C_E\le2\ln(1+N\eta)`$. For $`0\lt\eta\lt1/(b+1)`$, find an achievable Holevo center $`\sigma`$ with $`D(x\Vert\sigma)\le\eta`$ for every output $`x`$.
 
-**Dependencies and story role** · M05, M07, M10, M11, M14. This turns attainable communication information into a matrix-order estimate.
+**Dependencies and story role** · M05, M06, M07, M09, M10, M14. The remaining proof uses the ordinary information budget of the channel.
 
-**Conceptual connection** · The floor depends on the channel’s own Holevo quantity. The domination constant is independent of output dimension and of the smallest output eigenvalue.
+**Conceptual connection** · One output is positive on the effective output support. Its finite divergence from the center forces $`\sigma`$ to be positive there too.
 
-**Source pointers** · [Holevo-radius center and domination](../science/output_bound.md), [Entropy units](WILDE_BRIDGE.md#translating-notation-and-assumptions).
+**Source pointers** · [Holevo center](../science/output_bound.md#the-regularized-holevo-center), [signal range](../science/quadratic-output.md#one-reference-for-all-output-coordinates).
 
 <a id="m16"></a>
 
-### M16 — Relative entropy bounds the regularized radius
+### M16 — Keep both outcomes of a population measurement
 
 **ID and phase** · M16 · narrative/innovation.
 
-**Central question** · How does the entropy radius around $`\sigma`$ control output deviations in the geometry defined by $`\tau`$?
+**Central question** · Why do the diagonal coordinates together cost at most $`2\eta(b-1)`$?
 
-**Understanding target** · Apply the relative-entropy Taylor integral along the segment from $`\sigma`$ to $`x`$. The whole segment lies below $`(e-1)\tau`$, so its BKM curvature is at least $`K_\tau(x-\sigma)/(e-1)`$. Integrate with weight $`1-s`$ and use $`D(x\Vert\sigma)\le\chi(T)`$ to obtain
+**Understanding target** · Measure one eigenvector of $`\sigma`$ and its complement. With $`u=\sigma_{ss}`$ and $`p=x_{ss}`$, apply Jensen’s inequality to both terms of the binary divergence integral. Explain the mean $`1/3`$ of the density $`2(1-t)`$. Complete the square with $`k=\eta/3`$, $`c=1-2k`$ and $`\tau=c\sigma+k I`$ to obtain
 
 ```math
-M:=\sup_{x\in\mathcal S_T}K_\tau(x-\sigma)
-\le 2(e-1)\chi(T).
+\frac{(p-\tau_s)^2}{\tau_s}\le 2\eta(1-\tau_s),
+\qquad \mathrm{Tr}\,\tau=1+d,\quad d=(b-2)k.
 ```
 
-**Dependencies and story role** · M07, M12, M13, M15. This gives a bound on all achievable output deviations.
+**Dependencies and story role** · M05, M12, M13, M15. This identifies the reference for all coordinates. Here $`k`$ denotes the shift. In M23 and later it denotes Schmidt rank.
 
-**Conceptual connection** · The reference state $`\sigma`$ determines the displacement and the achievable entropy radius. The larger positive operator $`\tau`$ sets the curvature used to measure that displacement.
+**Conceptual connection** · The right sides sum to $`2\eta(b-1-d)`$ even if a different input maximizes each population deviation.
 
-**Source pointers** · [BKM order](../science/bkm_geometry.md#monotonicity-in-the-reference-operator), [Bound on the regularized output radius](../science/output_bound.md).
+**Source pointers** · [Diagonal entries](../science/quadratic-output.md#diagonal-entries), [qubit check](WILDE_BRIDGE.md#2-measure-one-output-level-and-its-complement).
 
 <a id="m17"></a>
 
-### M17 — Remove the replacer and keep the output directions
+### M17 — Bound a coherence with a two-level test
 
 **ID and phase** · M17 · narrative/innovation.
 
-**Central question** · Which part of the channel carries variations away from the chosen center?
+**Central question** · How does a small entropy radius constrain a complex off-diagonal entry?
 
-**Understanding target** · Define the replacement map $`R_\sigma(X)=\mathrm{Tr}(X)\sigma`$ and the difference $`\Delta=T-R_\sigma`$. Explain why Hermitian inputs map into the real translated image span $`V`$, while arbitrary complex inputs map into $`V+iV`$, whose Hermitian basis has $`r`$ elements.
+**Understanding target** · For $`s\lt t`$, choose a Hermitian test supported on the two off-diagonal entries and match the phase of $`x_{st}`$. Compare $`x`$ to the Gibbs state proportional to $`\exp(\ln\sigma+H)`$. With $`L=1/h`$ the logarithmic mean and $`u,v`$ the corresponding eigenvalues of $`\sigma`$, derive
 
-**Dependencies and story role** · M03, M10, M15. The output geometry is rewritten as a linear map suited to tensoring with a reference.
+```math
+|x_{st}|^2\le\eta\bigl(L(u,v)+\eta/4\bigr)
+\le\frac{\eta}{c}L(\tau_s,\tau_t).
+```
 
-**Conceptual connection** · The channel may have many input coordinates, but every output variation is expressible through the same finite collection of Hermitian output directions.
+**Dependencies and story role** · M05, M12, M15, M16. The same reference controls both populations and coherences.
 
-**Source pointers** · [Affine image dimension](../science/model.md#effective-output-dimension), [Replacement map and image span](../science/output_bound.md#complete-amplification-through-output-coordinates).
+**Conceptual connection** · Each real and imaginary part is multiplied by $`\sqrt{2h(\tau_s,\tau_t)}`$ in BKM coordinates. Each squared coordinate costs at most $`2\eta/c`$, even when $`u/v`$ is tiny.
+
+**Source pointers** · [Off-diagonal entries](../science/quadratic-output.md#off-diagonal-entries), [BKM weights](../science/bkm_geometry.md#the-quadratic-form).
 
 <a id="m18"></a>
 
-### M18 — Hermitian coordinates transfer the radius to the input
+### M18 — Transfer coordinate bounds to input observables
 
 **ID and phase** · M18 · narrative/innovation.
 
-**Central question** · Why can each output coordinate be controlled without counting input basis states?
+**Central question** · Why can we bound the response of an observable without counting input basis states?
 
-**Understanding target** · Explain how a Hermitian output basis orthonormal in the BKM form at $`\tau`$ defines the dual Hermitian input operators $`H_j`$. Relate Parseval's identity to the sum of squared coefficient expectations. Use the full set of pure input states and Hermiticity to obtain $`\Vert H_j\Vert_\infty^2\le M`$.
+**Understanding target** · In a Hermitian basis $`F_j`$ orthonormal for $`K_\tau`$, expand $`T(X)-\mathrm{Tr}(X)\tau=\sum_j\mathrm{Tr}(H_jX)F_j`$. Show that each $`H_j`$ is Hermitian and test an eigenvector of largest absolute eigenvalue. Sum the bounds from M16 and M17 to get
 
-**Dependencies and story role** · M11, M12, M16, M17. The ordinary-output radius becomes a dimension-independent norm certificate for each coordinate.
+```math
+\sum_j\Vert H_j\Vert_\infty^2
+\le2\eta(b-1)+2\eta b(b-1)/c\le 2N\eta/c .
+```
 
-**Conceptual connection** · The Hilbert–Schmidt adjoint transfers a metric coefficient to an input observable. A Hermitian spectral bound then replaces entry-by-entry input counting.
+**Dependencies and story role** · M03, M10, M11, M12, M16, M17. Pure-input tests now give norm bounds for the observables.
 
-**Source pointers** · [Output basis, adjoint and coefficient operators](../science/output_bound.md#complete-amplification-through-output-coordinates), [Complex BKM inner product](../science/bkm_geometry.md#the-quadratic-form).
+**Conceptual connection** · Use all $`b^2`$ basis elements since $`x-\tau`$ can have nonzero trace. The improved diagonal estimate gives the factor $`N=b^2-1`$. Translating by an achievable center instead allows a basis of the $`r`$ image directions in M22.
+
+**Source pointers** · [Coefficient expansion](../science/output_bound.md#complete-amplification-through-output-coordinates), [output proof](../science/quadratic-output.md).
 
 <a id="m19"></a>
 
-### M19 — Two quadratic forms for one relative entropy
+### M19 — Prove the entropy comparison using a Gram matrix
 
 **ID and phase** · M19 · narrative/innovation.
 
-**Central question** · How do the Schmidt weights change when the joint estimate uses a second metric?
+**Central question** · Why does averaging two quadratic forms still give an upper bound on relative entropy?
 
-**Understanding target** · In a reference eigenbasis, compare the BKM weight $`h(u,v)`$ with the symmetric logarithmic derivative weight $`2/(u+v)`$. Their average $`j`$ defines $`J=(K+S)/2`$. Explain the two steps
+**Understanding target** · Average the BKM and symmetric logarithmic derivative forms to get $`J=(K+S)/2`$ with weight $`j(u,v)=(h(u,v)+2/(u+v))/2`$. Verify its Gram representation. Use positivity of the cross terms between positive summands, then the rank-one estimate, to obtain $`D_{\mathrm{ext}}(P\Vert Q)\le J_Q(P-Q)`$ on the support of $`Q`$.
 
-```math
-\begin{aligned}
-D_{\rm ext}(P\Vert Q)&\le J_Q(P-Q),\\
-pq\,j(pu,qv)&\le\frac{p+q}{2}h(u,v).
-\end{aligned}
-```
+**Dependencies and story role** · M02, M05, M12, M13. The comparison applies to singular inputs and references of arbitrary positive trace.
 
-Here $`p,q`$ are positive Schmidt probabilities and $`u,v`$ are output eigenvalues. Work on the support of the reference. Contrast this with the inherited factor $`\max(p,q)`$ for BKM alone.
+**Conceptual connection** · For density matrices $`P,Q`$ with $`\mathrm{supp}(P)\subseteq\mathrm{supp}(Q)`$, apply the comparison to $`sP,Q`$ and optimize over $`s\gt0`$. Recover $`D(P\Vert Q)\le\ln(1+J_Q(P-Q))`$.
 
-**Dependencies and story role** · M04, M12, M13, M18. This brings the estimate for ordinary outputs into the calculation with a quantum reference.
-
-**Conceptual connection** · The averaged metric still bounds full relative entropy. Its scalar inequality gives precisely the weight of one Hermitian second moment.
-
-**Source pointers** · [Metric comparison and Schmidt weights](../science/entropy-comparison.md), [BKM weight alone](../science/bkm_geometry.md#the-schmidt-weight-inequality), [Wolff et al.](../references/RELATED_WORK.md#wolff2025), equation (13).
+**Source pointers** · [Gram proof](../science/entropy-comparison.md#short-proof-by-a-gram-representation), [normalization](../science/entropy-comparison.md#normalized-states-and-the-logarithmic-bound).
 
 <a id="m20"></a>
 
@@ -346,41 +347,44 @@ Here $`p,q`$ are positive Schmidt probabilities and $`u,v`$ are output eigenvalu
 
 **ID and phase** · M20 · narrative/innovation.
 
-**Central question** · Why must the sum over Schmidt indices use the compressed coefficient operator?
+**Central question** · How does a joint quantity reduce to one second moment per observable?
 
-**Understanding target** · Let $`P`$ project onto the input Schmidt support and let $`H_j`$ represent one output coordinate as in M18. Derive
+**Understanding target** · For positive Schmidt probabilities $`p,q`$ and output eigenvalues $`u,v`$, prove $`pq\,j(pu,qv)\le(p+q)h(u,v)/2`$. Apply Parseval’s identity in the output basis. With $`P`$ the input Schmidt support projection, show that
 
 ```math
 \begin{aligned}
-\sum_{k,l}\frac{p_k+p_l}{2}|(H_j)_{lk}|^2
+\sum_{i,l}\frac{p_i+p_l}{2}|(H_j)_{li}|^2
 &=\mathrm{Tr}[\rho_A(PH_jP)^2]\\
 &\le\mathrm{Tr}(\rho_A H_j^2).
 \end{aligned}
 ```
 
-Show that the difference comes from the positive operator $`PH_j(I-P)H_jP`$.
+**Dependencies and story role** · M04, M11, M18, M19. The sum includes only occupied Schmidt indices. The difference in the last line comes from $`PH_j(I-P)H_jP\ge0`$.
 
-**Dependencies and story role** · M11, M18, M19. This handles rank-deficient marginals without a lower bound on the positive Schmidt weights.
+**Conceptual connection** · For the joint output $`\omega`$ from a pure input and $`Q=\rho_R\otimes\tau`$, summing gives $`J_Q(\omega-Q)\le 2N\eta/c`$. No positive lower bound on the occupied Schmidt weights is required.
 
-**Conceptual connection** · If each squared observable norm is at most $`M`$, summing over $`r`$ directions costs at most $`rM`$ for $`J`$. The BKM-only argument gives $`2rM`$.
-
-**Source pointers** · [Output coordinates](../science/entropy-comparison.md#output-coordinates), [BKM-only calculation](../science/output_bound.md#complete-amplification-through-output-coordinates), [compression regression](../verification/README.md#complete-amplification-audit).
+**Source pointers** · [Schmidt weights](../science/entropy-comparison.md#schmidt-weights), [output coordinates](../science/entropy-comparison.md#output-coordinates), [compression example](WILDE_BRIDGE.md#5-sum-one-second-moment-per-coordinate).
 
 <a id="m21"></a>
 
-### M21 — Bound the gain using the output support alone
+### M21 — Normalize the reference and infer the rate cost
 
 **ID and phase** · M21 · narrative/innovation.
 
-**Central question** · Can each real matrix coordinate receive the same information budget?
+**Central question** · Can a channel sequence reach the leading coefficient two while keeping a positive assisted rate bounded away from zero?
 
-**Understanding target** · First use the uniform shift of M15 and the BKM triangle inequality to recover the [initial bound](../science/output_bound.md#from-the-quadratic-bound-to-capacities). Then take $`\tau=\sigma+\eta I/3`$ and expand $`x-\tau`$ directly in a full Hermitian basis orthonormal for $`K_\tau`$. A scalar divergence controls one diagonal entry. A Gibbs test supported on two levels controls the real and imaginary parts of an off-diagonal entry. Show that each squared coordinate is at most $`2\eta`$.
+**Understanding target** · Set $`\widehat Q=Q/(1+d)`$. Use homogeneity of $`j`$ and $`j(u,u)=1/u`$ to verify $`J_{\widehat Q}(\omega-\widehat Q)=(1+d)J_Q(\omega-Q)-d^2`$. Apply the product-reference chain rule and M19. Check $`(1+d)/c=1+b\eta/(3c)\le1+N\eta/2`$, then combine both cases of M15 with the capacity theorems to get
 
-**Dependencies and story role** · M06, M08, M09, M15, M16, M20. This returns to communication rates through the product-reference comparison, BSST and HSW.
+```math
+C_E\le2\ln(1+N\chi)\le2\ln(1+NC)
+\qquad\text{in nats per use}.
+```
 
-**Conceptual connection** · There are $`b`$ diagonal directions and $`2\binom b2`$ off-diagonal directions. One moment per direction gives $`C_E\le2b^2\chi\le2b^2C`$.
+**Dependencies and story role** · M05, M06, M08, M09, M15, M16, M19, M20. Normalization turns the joint estimate into a nonlinear bound on capacity.
 
-**Source pointers** · [The output coefficient](../science/quadratic-output.md), [shifted reference](../science/entropy-comparison.md#shifting-the-reference), Wilde2017 §§20.3 and 21.3.
+**Conceptual connection** · Set $`y=b^2 C\gt0`$ and $`\delta=2-C_E/y`$. Use $`2\ln(1+y)/y\le 2-y/(1+y)`$ to show $`y\le\delta/(1-\delta)`$ when $`\delta\lt1`$. Conclude that $`\delta\to0`$ forces $`b^2 C\to0`$ and $`C_E\to0`$. Explain why $`C_E\le2N\chi`$ also forces $`b\to\infty`$ and $`\chi/C\to1`$ in this limit.
+
+**Source pointers** · [Product reference](../science/output_bound.md#from-the-quadratic-bound-to-capacities), [rate cost](../science/quadratic-output.md#the-rate-cost-of-approaching-two), [conversion to bits](WILDE_BRIDGE.md#6-what-the-multiplier-costs-in-rate).
 
 <a id="m22"></a>
 
@@ -392,11 +396,11 @@ Show that the difference comes from the positive operator $`PH_j(I-P)H_jP`$.
 
 **Understanding target** · Minimize the trace of $`H\ge0`$ subject to $`H\ge x-2\sigma`$ for all outputs. Interpret the dual of each finite problem as a measurement. Its weighted outcome variations span at most $`r`$ real dimensions. The squared lengths of the projected coordinate axes sum to at most $`r`$. Follow how this gives $`\mathrm{Tr}\,H\le4r\eta/5`$. At $`\tau=\sigma+H/2`$ the integrated curvature factor is $`2\ln2-1`$.
 
-**Dependencies and story role** · M07, M10, M15, M16, M17, M20, M21. The correction is adapted to the output image.
+**Dependencies and story role** · M07, M10, M11, M13, M15, M18, M20. The correction is adapted to the output image.
 
 **Conceptual connection** · After bounding the mixed term in the shifted quadratic form, the added cost is at most $`\mathrm{Tr}\,H`$. The result is $`C_E\le(1/(2\ln2-1)+4/5)r\chi`$, valid even when $`r`$ stays fixed and $`b`$ grows.
 
-**Source pointers** · [Affine dimension proof](../science/dimension-laws.md), [shifting the reference](../science/entropy-comparison.md#shifting-the-reference).
+**Source pointers** · [Affine dimension proof](../science/dimension-laws.md#the-affine-bound-by-an-optimized-correction), [shifting the reference](../science/entropy-comparison.md#shifting-the-reference).
 
 <a id="m23"></a>
 
@@ -410,9 +414,9 @@ Show that the difference comes from the positive operator $`PH_j(I-P)H_jP`$.
 
 **Dependencies and story role** · M04, M07, M09, M13, M19, M20. This completes a bound independent of the output size and complements M21–M22.
 
-**Conceptual connection** · The result is $`C_E\le(12a-11)\chi`$. For a replacer all rates vanish and the inequalities hold directly. For nonconstant channels the ratio is bounded even as capacities or positive output eigenvalues approach zero.
+**Conceptual connection** · Combine $`C_E\le(12a-11)\chi`$ with M21 and M22. The smallest of $`12a-11`$, $`(1/(2\ln2-1)+4/5)r`$ and $`2(b^2-1)`$ bounds the gain for every nonconstant channel. A replacer has zero rates.
 
-**Source pointers** · [Schmidt pairs](../science/dimension-laws.md), [earlier calculation using a common floor](../science/joint-dimensions.md), [communication model](../science/model.md).
+**Source pointers** · [Schmidt pairs](../science/dimension-laws.md#a-linear-bound-from-schmidt-pairs), [midpoint estimate](../science/dimension-laws.md#the-midpoint-estimate), [communication model](../science/model.md).
 
 <a id="m24"></a>
 
@@ -442,9 +446,9 @@ Show that the difference comes from the positive operator $`PH_j(I-P)H_jP`$.
 
 **Dependencies and story role** · M03, M08, M09, M22, M23. A concrete invariance connects the uniform theorem to the communication task.
 
-**Conceptual connection** · The output-image estimate survives input padding. With actual input dimension constrained, the Schmidt-block estimate can supply a smaller upper bound.
+**Conceptual connection** · The output-image estimate survives input padding. With actual input dimension constrained, the Schmidt-pair estimate can supply a smaller upper bound.
 
-**Source pointers** · [Input-padding construction](../science/examples.md#4-input-padding-leaves-the-communication-problem-unchanged), [joint dimension laws](../science/joint-dimensions.md).
+**Source pointers** · [Input-padding construction](../science/examples.md#4-input-padding-leaves-the-communication-problem-unchanged), [joint dimension laws](../science/dimension-laws.md).
 
 <a id="m26"></a>
 
@@ -472,11 +476,11 @@ Show that the difference comes from the positive operator $`PH_j(I-P)H_jP`$.
 
 **Understanding target** · Keep the dimensions, perturbation and positive baseline fixed as the signal vanishes. Normalize by the ordinary enclosing radius. With unrestricted finite input dimension, derive the maximum $`b-1+4\sum_{s\lt d}f(u_s,u_d)`$. Give each pair its own qubit with the optimizing Schmidt weights. Explain why $`f(u,u)=1/2`$ and why $`f(u,v)\to1`$ as $`u/v\to0`$.
 
-**Dependencies and story role** · M07, M09, M12, M20, M24, M26. This identifies the exact weak-signal optimum and supplies a lower bound for arbitrary channels.
+**Dependencies and story role** · M07, M09, M12, M20, M21, M24, M26. This identifies the exact weak-signal optimum and supplies a lower bound for arbitrary channels.
 
-**Conceptual connection** · A uniform baseline gives $`b^2-1`$. Separating the levels gives the supremum $`2b^2-b-1`$. The upper bound from M21 shows that the unrestricted gain $`G_b`$ at output dimension at most $`b`$ satisfies $`G_b/b^2\to2`$. The finite-dimensional gap is at most $`b+1`$.
+**Conceptual connection** · A uniform baseline gives $`b^2-1`$. Separating the levels gives the weak-signal supremum. Together with M21 this yields $`2b^2-b-1\le G_b\le2b^2-2`$ at output dimension at most $`b`$. The gap is $`b-1`$, so $`G_b/b^2\to2`$.
 
-**Source pointers** · [Spectral formula](../science/spectral-optimum.md#the-spectral-formula), [Clifford construction](../science/sharp_examples.md), [Shor’s additivity theorem](../references/RELATED_WORK.md#shor2002).
+**Source pointers** · [Weak-signal limit](../science/joint-dimensions.md#the-weak-signal-capacity-ratio), [spectral formula](../science/spectral-optimum.md#the-spectral-formula), [Clifford construction](../science/sharp_examples.md), [Shor’s additivity theorem](../references/RELATED_WORK.md#shor2002).
 
 <a id="m28"></a>
 
@@ -486,7 +490,7 @@ Show that the difference comes from the positive operator $`PH_j(I-P)H_jP`$.
 
 **Central question** · Can a small input create many independent reference correlations?
 
-**Understanding target** · Connect one common input vector to $`m`$ others and assign each connection a distinct pair of output levels. Balanced superpositions bound the ordinary radius. Unequal Schmidt weights give a joint score approaching $`4m`$ as the spectrum separates. For $`r\ge2`$ use
+**Understanding target** · Connect one common input vector to $`m`$ others and assign each connection a distinct pair of output levels. Balanced superpositions bound the ordinary radius. Give the common vector Schmidt probability $`p`$ and split the rest equally. First separate the spectrum to get a joint score approaching $`4mp`$, then let $`p\uparrow1`$. For $`r\ge2`$ use
 
 ```math
 m=\min\{a-1,\lfloor r/2\rfloor,\tbinom b2\}.
@@ -508,13 +512,13 @@ If $`2m\lt r`$, add independent perturbations of arbitrarily small nonzero size.
 
 **Central question** · What absolute rates and resources underlie a large capacity ratio?
 
-**Understanding target** · In the two-level-group example at $`b=64`$, compute the entropy of the Schmidt weights and the two changed eigenvalues in each affected block. Confirm a cost near 0.2724 ebits per use and a witness rate about 2233.79 times the upper bound on ordinary capacity. The latter capacity is only about $`3.8\times10^{-37}`$ nats per use. Explain why high precision is needed. Compare this concrete calculation with the compression regression and the depolarizing benchmark.
+**Understanding target** · In the example with two groups of output levels at $`b=64`$, compute the entropy of the Schmidt weights and the two changed eigenvalues in each affected block. Confirm a cost near 0.2724 ebits per use and a witness rate about 2233.79 times the upper bound on ordinary capacity. The ordinary rate is about $`3.8\times10^{-37}`$ nats per use. Explain why the calculation needs high precision and why it gives a lower bound on the gain.
 
-**Dependencies and story role** · M05, M20, M26, M27, M28. This connects exact inequalities with reproducible finite calculations.
+**Dependencies and story role** · M05, M20, M21, M26, M27, M28. This connects exact inequalities with reproducible finite calculations.
 
-**Conceptual connection** · The small rate matters for interpretation. Finite computations can expose a normalization or support error. The proofs establish the asymptotic statements, including the example with vanishing entanglement cost at a changing baseline.
+**Conceptual connection** · The separate construction using all pairs and a geometric spectrum approaches coefficient two with vanishing shared entropy. M21 forces the absolute rates to vanish for every sequence approaching two. The entanglement cost depends on the construction.
 
-**Source pointers** · [Finite signals](../science/spectral-optimum.md#finite-signals-with-vanishing-entanglement-cost), [verification route](../verification/README.md), [depolarizing benchmarks](../science/examples.md).
+**Source pointers** · [Two groups of levels](../science/spectral-optimum.md#a-polynomial-ordinary-rate), [geometric spectrum](../science/spectral-optimum.md#reaching-the-leading-coefficient-two), [rate necessity](../science/quadratic-output.md#the-rate-cost-of-approaching-two), [verification route](../verification/README.md).
 
 <a id="m30"></a>
 

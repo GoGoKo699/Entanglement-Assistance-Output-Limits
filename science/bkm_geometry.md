@@ -1,10 +1,10 @@
 # BKM geometry for the capacity comparison
 
-[Model and notation](model.md) · [Output-dimension theorem](output_bound.md)
+[Model and notation](model.md) · [Output-dimension theorem](quadratic-output.md)
 
 The proof uses a quadratic form that adapts to the spectrum of a reference operator. The operator can be an unnormalized state with a small positive floor. The same form controls the relative entropy of the joint output and the Holevo information of binary ensembles.
 
-The identities below are standard Bogoliubov–Kubo–Mori (BKM) tools. We follow the presentation in [Wolff et al.](../references/RELATED_WORK.md#wolff2025), especially equations (6)–(9), (13), and (21)–(22); related relative-entropy comparisons appear in [Gao and Rouzé](../references/RELATED_WORK.md#gaorouze2022). The [next page](output_bound.md) applies these tools to the geometry of a channel's output image.
+The identities below are standard Bogoliubov–Kubo–Mori (BKM) tools. We follow the presentation in [Wolff et al.](../references/RELATED_WORK.md#wolff2025), especially equations (6)–(9), (13), and (21)–(22); related relative-entropy comparisons appear in [Gao and Rouzé](../references/RELATED_WORK.md#gaorouze2022). The [next page](quadratic-output.md) applies these tools to the geometry of a channel's output image.
 
 All logarithms on this page are natural. Dividing all entropies and information quantities by $`\ln 2`$ converts the resulting capacity inequalities to bits.
 
@@ -155,11 +155,11 @@ h(pu,qv)\le h(mu,mv)=\frac1m h(u,v).
 
 Multiplying by $`pq`$ proves the assertion. In the channel proof, zero Schmidt coefficients are removed by restricting to the Schmidt support before applying this inequality. $`\square`$
 
-This is the coefficient comparison used in [Wolff et al., equation (13)](../references/RELATED_WORK.md#wolff2025). It removes inverse powers of small Schmidt coefficients from the complete quadratic form. The [output-dimension proof](output_bound.md#complete-amplification-through-output-coordinates) then sums that form using Hermitian output coordinates.
+This is the coefficient comparison used in [Wolff et al., equation (13)](../references/RELATED_WORK.md#wolff2025). It removes inverse powers of small Schmidt coefficients from the complete quadratic form. The [spectral proof](spectral-optimum.md#sharp-input-coefficient-for-weak-signals) uses this comparison to count input pairs.
 
 ## Continue
 
 - [Model and operational definitions](model.md)
-- [The output-dimension bound](output_bound.md)
+- [The output-dimension bound](quadratic-output.md)
 - [Examples and comparisons](examples.md)
 - [Interpretation and open questions](interpretation.md)

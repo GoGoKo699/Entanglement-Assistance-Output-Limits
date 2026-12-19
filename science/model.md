@@ -89,7 +89,15 @@ This is the affine dimension of the output image and is independent of the choic
 
 ## Uniform output bound
 
-Every channel in the model satisfies $`C_E(T)\le2b^2\chi(T)\le2b^2 C(T)`$. This is uniform over sender dimensions, nonzero output eigenvalues and signal strength. For $`C=0`$ all three rates vanish. For $`b\ge2`$ the [output theorem](quadratic-output.md) and [spectral examples](spectral-optimum.md) put the supremum of $`C_E/C`$ with unrestricted finite sender between $`2b^2-b-1`$ and $`2b^2`$. For commuting outputs the supremum lies between $`b-1`$ and $`b`$ by the [commuting-output proof](sharp_examples.md#commuting-outputs-give-a-linear-law).
+Let $`N=b^2-1`$. For every channel the [output theorem](quadratic-output.md) gives, in nats per use,
+
+```math
+C_E\le2\ln(1+N\chi)\le2\ln(1+NC).
+```
+
+If rates are in bits, the first inequality reads $`C_E\le2\log_2(1+N\chi\ln 2)`$. In either unit $`C_E\le 2N\chi\le 2NC`$. For $`C=0`$ all three rates vanish.
+
+For $`b\ge2`$, the [spectral examples](spectral-optimum.md) and this bound put the supremum of $`C_E/C`$ with unrestricted finite sender and output support dimension at most $`b`$ between $`2b^2-b-1`$ and $`2b^2-2`$. The [rate corollary](quadratic-output.md#the-rate-cost-of-approaching-two) forces $`C=o(b^{-2})`$ and $`C_E=o(1)`$ along any sequence approaching the leading coefficient. For [commuting outputs](sharp_examples.md#commuting-outputs-give-a-linear-law) the supremum lies between $`b-1`$ and $`b`$.
 
 ## Joint-dimension and weak-signal results
 

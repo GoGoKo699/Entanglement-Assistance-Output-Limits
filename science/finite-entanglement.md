@@ -2,7 +2,7 @@
 
 [Scientific account](README.md) · [Weak-signal geometry](joint-dimensions.md#the-weak-signal-capacity-ratio) · [Finite checks](../verification/README.md#finite-entanglement-checks)
 
-Near a maximally mixed replacer with $`r`$ active output directions, retaining a gain of order $`r`$ requires and suffices with order $`\log_2(r+1)`$ ebits per use in the one-letter coding model. Exact gain $`r`$ demands at least $`\lfloor r/2\rfloor`$ ebits per use. These two thresholds price the same entropy budget.
+Near a maximally mixed replacer with $`r\ge2`$ active output directions, a one-letter gain of order $`r`$ requires at least order $`\log_2(r+1)`$ ebits per use. With $`a\ge r`$ input dimensions some channel directions achieve that order at this budget. Other directions can cost more. Exact limiting gain $`r`$ requires at least $`\lfloor r/2\rfloor`$ ebits per use.
 
 For the companion results, the [regularized proof](regularized-assistance.md) extends the exact threshold to arbitrary blocks. The [equal-endpoint construction](equal-endpoints.md) compares two budgets for a smaller common target.
 

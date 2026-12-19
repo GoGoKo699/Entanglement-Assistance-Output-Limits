@@ -11,7 +11,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner executes eleven checks. The first two compare regenerated values with the files in [expected/](expected/). The rest test individual inequalities, matrix identities and channel constructions directly. Run Python with assertions enabled. A failed check stops the runner.
+The runner executes twelve checks. The first two compare regenerated values with the files in [expected/](expected/). The rest test individual inequalities, matrix identities and channel constructions directly. Run Python with assertions enabled. A failed check stops the runner.
 
 | Check | Purpose | Scope |
 |---|---|---|
@@ -24,6 +24,7 @@ The runner executes eleven checks. The first two compare regenerated values with
 | [Schmidt pairs](check_pairs.py) | Compare dephasing with the weighted pair sum and explicit binary ensembles | 33 channel and input cases, 135 normalized pairs |
 | [Affine dimension](check_affine.py) | Check the measurement inequality and both metric corrections | 40 measurement examples and 50 noncommuting corrections |
 | [Output constant](check_output_constant.py) | Check the Gram bound, Gibbs test, shifted coordinates and geometric spectra | 312 states, 12,792 two-level tests and six spectrum sizes |
+| [Rate bound](check_rate.py) | Check the normalization, product-reference identity, large-signal bound and gain deficit | 36 noncommuting cases, 12 depolarizing optima, one rank-one replacer and 48 scalar tests at 120 digits |
 | [Spectral optimum](check_spectra.py) | Reconstruct joint curvatures and evaluate a finite-rate example at high precision | Four Clifford examples and five shared-vector examples |
 | [Arbitrary blocks](check_blocks.py) | Enumerate the random measurement records and check entropy estimates | 12 conditioning tests on two or three uses, plus 18 Clifford tests |
 
@@ -31,7 +32,9 @@ The runner executes eleven checks. The first two compare regenerated values with
 
 The [averaged metric](../science/entropy-comparison.md) tests include singular matrices, unequal traces and a directed qubit transition for which the Schmidt transpose changes the answer. The [dimension proofs](../science/dimension-laws.md) are checked against explicit binary ensembles and feasible measurements. Testing the latter checks the dual inequality without optimizing a semidefinite program.
 
-For the [output bound](../science/quadratic-output.md), the code takes the radius equal to the relative entropy of each sampled state against a fixed reference. It checks the inequalities before and after shifting that reference. The geometric examples group the level pairs by their distance and evaluate log ratios directly, so even the smallest levels need no floating-point representation as probabilities.
+For the [output bound](../science/quadratic-output.md), the code takes the radius equal to the relative entropy of each sampled state against a fixed reference. It then mixes the state with the reference and uses convexity to certify a small radius, testing the two-outcome diagonal estimate and the shifted logarithmic mean. The geometric examples group the level pairs by their distance and evaluate log ratios directly, so even the smallest levels need no floating-point representation as probabilities.
+
+The [rate checks](check_rate.py) use a four-phase measurement channel with analytically known Holevo radius. The two opposite balanced input states achieve that radius. The code computes the joint state independently by summing the prepared states and by applying the channel to a matrix entry. It checks that unused reference and output dimensions drop out before the shift. Depolarizing channels test both branches of the theorem. The high-precision scalar inputs check the threshold and the consequences of a small deficit without assuming the corresponding ratios can all be realized.
 
 The [spectral checks](../science/spectral-optimum.md) use direct joint matrices in small dimensions. For the larger shared-vector examples they diagonalize a representative block at 75-digit precision and use its multiplicity. At output dimension 64 the calculated mutual information divided by the ordinary capacity upper bound is about 2233.79. This is a lower bound on the gain of that channel.
 
@@ -49,7 +52,7 @@ For each case the script evaluates the joint quadratic form directly and checks 
 
 The committed run passes all 120 cases. Its largest ratio of the direct joint form to the final finite radius certificate is approximately 0.256259308. This number is a property of the sampled cases, not an estimated sharp universal constant.
 
-A separate two-dimensional regression uses a rank-one Schmidt support and a Pauli X coefficient operator. Twice the compressed second moment is zero while twice the full second moment is two. It checks the distinction required in the [support-compression step](../science/output_bound.md): equality with the uncompressed operator would be incorrect.
+A separate two-dimensional regression uses a rank-one Schmidt support and a Pauli X coefficient operator. Twice the compressed second moment is zero while twice the full second moment is two. It checks the distinction required in the [support-compression step](../science/entropy-comparison.md#output-coordinates): equality with the uncompressed operator would be incorrect.
 
 The inequality checks use a relative tolerance of 1e-7 and an absolute tolerance of 1e-8. Comparisons with the committed floating-point report use relative tolerance 1e-6 and absolute tolerance 1e-8. Dimension labels, seed, booleans and dependency version must agree exactly.
 
