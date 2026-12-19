@@ -1,29 +1,48 @@
 # Related work and source attribution
 
-The communication model is a finite-dimensional memoryless quantum channel with ordinary asymptotic classical capacity $`C`$, single-use Holevo quantity $`\chi`$, and classical capacity $`C_E`$ assisted by unlimited preshared entanglement. There is no additional communication channel. The dimension $`b`$ is the common support dimension of the channel outputs; it does not bound the receiver's local share of the preshared entanglement.
+For a finite-dimensional memoryless quantum channel, write $`C`$ for the ordinary classical capacity, $`\chi`$ for its single-use Holevo quantity and $`C_E`$ for the classical capacity with unlimited preshared entanglement. No additional communication is available. The input dimension is $`a`$, the effective output dimension is $`b=\mathrm{rank}\,T(I)`$ and the real affine dimension of the output image is $`r`$. The receiver's share of the preshared state lies outside the output space counted by $`b`$.
 
-Machine-readable records for every source below are in [references.bib](references.bib).
+[references.bib](references.bib) contains a record for each source. The comparison below identifies the results used in the proofs. It makes no claim of priority.
 
 ## Position of the result
 
-The [output-dimension proof](../science/output_bound.md) gives a uniform bound in the affine image dimension $`r`$ and effective output dimension $`b`$. The [joint-dimension proof](../science/joint-dimensions.md) includes the input dimension $`a`$ and bounds the ratio by order $`\min\{a+b,b^2\}`$. The Gaussian measure-and-prepare construction matches the order $`\min\{a,b^2-1\}`$ when $`2\le b\le a`$ globally and at every aspect ratio for weak signals around a fixed full-rank replacer.
+[Wolff et al.](#wolff2025) ask whether the gain admits a bound linear in the input dimension and whether a bound depending only on the output dimension exists. The [dimension laws](../science/dimension-laws.md) and the [output estimate](../science/quadratic-output.md) give
 
-| Result | Dependence of the bound | Relation to this project |
+```math
+C_E(T)\le\min\left\{
+12a-11,\ \left(\frac{1}{2\ln 2-1}+\frac45\right)r,\ 2b^2
+\right\}\chi(T),\qquad \chi(T)\le C(T).
+```
+
+| Result | Upper bound on $`C_E/\chi`$ | Scope |
 |---|---|---|
-| [Wolff et al. (2025)](#wolff2025) | Input dimension, asymptotically $`8d_A^2/\ln d_A`$. The proof also bounds $`C_E/\chi`$. | Supplies an input phase-superposition estimate and asks about a linear input bound and an output-only bound. |
-| [Belzig (2023), Theorem 4.4.2](#belzig2023) | Near the associated replacer, $`4\ln(2)d_B^5/\lambda_{\min}(\sigma_*)`$. | Retains the least eigenvalue of the output divergence center. |
-| [Output-dimension bound](../science/output_bound.md) | Effective output support and affine image dimension. | Gives the quadratic output order uniformly over sender dimensions and output spectra. |
-| [Joint-dimension law](../science/joint-dimensions.md) | Input dimension, effective output support, and affine image dimension. | Uses both amplification estimates at the same regularized output reference and matches the joint order in the compressive regime. |
+| [Belzig (2023), Theorem 4.4.2](#belzig2023) | $`4\ln(2)b^5/\lambda_{\min}(\sigma_*)`$ | Near the associated replacer. The smallest eigenvalue of the divergence center enters the estimate. |
+| [Wolff et al. (2025)](#wolff2025) | Asymptotic to $`8a^2/\ln a`$ | Uniform in the output dimension and spectrum. |
+| [Earlier output and joint estimates](../science/joint-dimensions.md) | $`O(\min\{a+b,b^2\})`$ | The order matches the lower examples for $`2\le b\le a`$. |
+| [Input and affine bounds](../science/dimension-laws.md) | $`O(\min\{a,r\})`$ | Matching order at all admissible dimensions with $`r\ge1`$. |
+| [Quadratic output bound](../science/quadratic-output.md) | $`2b^2`$ | Uniform at every signal strength, with sharp leading constant as $`b\to\infty`$. |
 
-[Chitambar et al.](#chitambar2023) study a one-use guessing score called communication value. Its output-dimension bounds pertain to that score. The capacities here concern reliable transmission over arbitrarily many independent uses.
+For $`a,b\ge2`$, the supremum of $`C_E/C`$ at fixed dimensions, allowing all output images, has order $`\min\{a,b^2-1\}`$ at every aspect ratio. With unrestricted finite input dimension and effective output dimension at most $`b`$, the [spectral examples](../science/spectral-optimum.md) give a lower bound of $`2b^2-b-1`$. This is the exact supremum in the weak-signal problem over full-rank baselines. The global upper bound leaves an additive gap of $`b+1`$. Ratios exclude replacers, for which all three information quantities vanish.
+
+Section 4.5 of [Belzig's thesis](#belzig2023), printed page 132, discusses a proposed upper bound $`2(b+1)`$ in terms of the output dimension. With unrestricted sender dimension this cannot hold for $`b\ge3`$, since $`2b^2-b-1>2(b+1)`$. The construction uses a larger sender, so this observation makes no claim for square channels.
+
+[Chitambar et al.](#chitambar2023) study a one-use guessing score called communication value. The capacity ratios here concern reliable transmission over arbitrarily many independent uses.
 
 ## Inherited tools and the uniform step
 
-The [Bennett–Shor–Smolin–Thapliyal theorem](#bsst2002) identifies $`C_E(T)`$ with a maximum over reference–output mutual information. The coding theorems of [Schumacher–Westmoreland](#schumacher1997) and [Holevo](#holevo1998) supply $`\chi(T)\le C(T)`$. [Gao–Rouzé](#gaorouze2022) and [Wolff et al.](#wolff2025) provide the relative-entropy and BKM estimates used in the argument.
+The [Bennett–Shor–Smolin–Thapliyal theorem](#bsst2002) expresses $`C_E`$ through reference–output mutual information. The coding theorems of [Schumacher–Westmoreland](#schumacher1997) and [Holevo](#holevo1998) imply $`\chi\le C`$. [Shor's additivity theorem](#shor2002) gives equality for measure-and-prepare channels.
 
-The global proof starts with the mean of an optimal Holevo ensemble. A binary divergence inequality controls the output image by a constant multiple of that state plus $`\chi(T)I`$. The output-coordinate estimate counts the $`r`$ active directions. The input-coordinate estimate uses the phase-superposition method of [Wolff et al.](#wolff2025) to control off-diagonal Schmidt blocks, applied here in the same regularized output geometry. An explicit trace correction accounts for the added identity. This yields a bound linear in $`a+b`$ alongside the quadratic output bound. The general question of a bound linear in $`a`$ regardless of $`b`$ remains open here.
+**Entropy comparison.** [Gao–Rouzé](#gaorouze2022) compare relative entropy with the Bogoliubov–Kubo–Mori (BKM) quadratic form. [Frenkel](#frenkel2023), [Hirche–Tomamichel](#hirche2024) and [Beigi–Hirche–Tomamichel](#beigi2025) give integral representations and related bounds. [Flammia–O'Donnell](#flammia2024) describe the measured chi-squared divergence, whose weights are those of the symmetric logarithmic derivative (SLD). The [comparison proved here](../science/entropy-comparison.md) bounds the trace-corrected relative entropy by the arithmetic mean of the BKM and SLD forms at a common reference.
 
-At a full-rank replacer the BKM form gives both leading coefficients. The Gaussian witness uses the standard concentration-and-net method for random matrix geometry. [Aubrun–Szarek–Werner](#aubrun2011) develop related random-subspace geometry for the distinct problem of minimum-output-entropy additivity. The Clifford witness uses the [spin-unitary relations](#farenick2021) to attain the exact local affine-dimension factor, and local equality in the maximally mixed case forces those relations on the optimizing Schmidt support. [Shor's theorem](#shor2002) identifies ordinary capacity with the single-use Holevo quantity for both measure-and-prepare witnesses.
+**Dimension estimates.** The [input argument](../science/dimension-laws.md) combines the phase-superposition estimates of [Wolff et al.](#wolff2025) with the [two-block coherence bound](#nasreddine2026). The normalized Schmidt pairs have total weight $`k-1`$ at Schmidt rank $`k`$. For the affine bound a semidefinite optimization controls the trace added to the [Holevo center](../science/output_bound.md) in terms of $`r`$. The [quadratic bound](../science/quadratic-output.md) estimates diagonal and off-diagonal coordinates separately at a common shifted center.
+
+**Examples.** The [spectral optimization](../science/spectral-optimum.md) treats each pair of output eigenvalues and realizes the pairwise maxima simultaneously using [spin unitaries](#farenick2021). The [Gaussian construction](../science/joint-dimensions.md) uses concentration and finite nets. [Aubrun–Szarek–Werner](#aubrun2011) develop related random-subspace geometry for minimum-output-entropy additivity.
+
+## Limited entanglement
+
+[Shor](#shor2004) gives the achievable rate for a single ensemble. [Devetak–Harrow–Winter](#dhw2008) establish the capacity region after regularization. [Zhu, Zhuang and Shor](#zhu2017) show that limited-assistance rates can be superadditive even when the ordinary capacity is additive. The [one-letter analysis](../science/finite-entanglement.md) and the [regularized analysis](../science/regularized-assistance.md) therefore address distinct optimizations. The latter controls the weak-signal limit uniformly in block length. It uses [Winter's continuity bound](#winter2016) to prove the entropy cost of exact saturation.
+
+The [equal-endpoint construction](../science/equal-endpoints.md) uses two ideas with precedents in the literature. [Fukuda, Nechita and Wolf](#fukuda2015) place a second sector's output image inside a first one. [Zhu et al.](#zhu2019) study channels with a switch selecting among input sectors. Here two measure-and-prepare channels have identical output images and identical ordinary and unlimited assisted capacities for each sufficiently small nonzero signal. At $`r=b^2-1`$ the budgets for a limiting gain of at least $`r/1000`$ scale as $`\Theta(b^2)`$ and $`\Theta(\log b)`$ ebits per use. The signal tends to zero at fixed dimensions before $`b`$ grows.
 
 ## Established benchmark channels
 
@@ -32,8 +51,6 @@ At a full-rank replacer the BKM form gives both leading coefficients. The Gaussi
 The worked trine example uses [Shor's additivity theorem](#shor2002) and [Holevo's measurement-channel formula](#holevo2012). A rank-one trine measurement has $`C_E=1`$ and $`C=\log_2 3-1`$.
 
 ## Primary sources
-
-The [finite-budget analysis](../science/finite-entanglement.md) imports Shor's entanglement-cost coding formula and applies the local BKM expansion to its joint and output-mean terms. The new estimates control the curvature by the entropy of an arbitrary Schmidt spectrum and identify the equality cost. Wolff et al. optimize with unlimited entanglement. Superadditivity of limited assistance for some channels separates a one-letter result from a regularized capacity claim.
 
 <a id="wolff2025"></a>
 
@@ -49,7 +66,7 @@ In [version 3](https://arxiv.org/html/2408.17290v3), Section II states the bound
 
 Paula Belzig, *Quantum communication and fault-tolerance*, PhD thesis, University of Copenhagen (2023). [University manuscript](https://noter.math.ku.dk/phd23pb.pdf). [arXiv:2412.20736](https://arxiv.org/abs/2412.20736), posted in 2024.
 
-Relevant locations: Chapter 4, especially Theorem 4.4.2, printed pages 129–130, and Section 4.5, printed pages 131–132. The near-replacer theorem assumes $`\Vert T-R_{\sigma_*}\Vert_{1\to1}\le1/(2d_B)`$ and retains $`\lambda_{\min}(\sigma_*)^{-1}`$. The thesis was submitted and defended in 2023; the later arXiv posting does not change that thesis date.
+Theorem 4.4.2 in Chapter 4, printed pages 129–130, assumes $`\Vert T-R_{\sigma_*}\Vert_{1\to1}\le1/(2d_B)`$ and retains $`\lambda_{\min}(\sigma_*)^{-1}`$. Section 4.5 discusses the remaining spectral dependence.
 
 <a id="gaorouze2022"></a>
 
@@ -57,7 +74,47 @@ Relevant locations: Chapter 4, especially Theorem 4.4.2, printed pages 129–130
 
 Li Gao and Cambyse Rouzé, “Complete Entropic Inequalities for Quantum Markov Chains,” *Archive for Rational Mechanics and Analysis* **245**, 183–238 (2022). [DOI: 10.1007/s00205-022-01785-1](https://doi.org/10.1007/s00205-022-01785-1).
 
-Relevant locations: Lemma 2.1 for weighted quadratic-form order comparison, and Lemma 2.2 for the two-sided comparison with relative entropy and the Hessian argument. These are also credited explicitly by Wolff et al.
+Lemma 2.1 compares weighted quadratic forms under operator order. Lemma 2.2, equation (24), compares relative entropy with the BKM quadratic form on both sides by integrating the Hessian. Wolff et al. explicitly credit these estimates.
+
+<a id="frenkel2023"></a>
+
+### Frenkel — Relative entropy for positive matrices
+
+Péter E. Frenkel, “Integral formula for quantum relative entropy implies data processing inequality,” *Quantum* **7**, 1102 (2023). [DOI](https://doi.org/10.22331/q-2023-09-07-1102). [arXiv:2208.12194](https://arxiv.org/abs/2208.12194).
+
+Theorem 6 applies to positive semidefinite matrices of arbitrary trace. Subtracting $`\mathrm{Tr}(P-Q)`$ from the ordinary logarithmic expression gives the trace-corrected divergence used here. Theorem 7 gives integral formulas for entropy derivatives.
+
+<a id="hirche2024"></a>
+
+### Hirche–Tomamichel — Hockey-stick integrals and the BKM form
+
+Christoph Hirche and Marco Tomamichel, “Quantum Rényi and $`f`$-Divergences from Integral Representations,” *Communications in Mathematical Physics* **405**, 208 (2024). [DOI](https://doi.org/10.1007/s00220-024-05087-3). [arXiv:2306.12343](https://arxiv.org/abs/2306.12343).
+
+In [version 3](https://arxiv.org/pdf/2306.12343v3), Corollary 2.3, equation (2.22), expresses relative entropy through the two orientations of the hockey-stick divergence. Theorem 2.8 and equations (2.61)–(2.63) identify the order-two Hellinger divergence in this framework with the BKM quadratic form.
+
+<a id="beigi2025"></a>
+
+### Beigi–Hirche–Tomamichel — Comparisons between divergences
+
+Salman Beigi, Christoph Hirche, and Marco Tomamichel, “Some properties and applications of the new quantum $`f`$-divergences” (2025). [arXiv:2501.03799](https://arxiv.org/abs/2501.03799).
+
+Corollary 4.3, equation (4.33), gives the BKM upper bound. Monotonicity in Theorem 4.6 gives $`D(\rho\Vert\sigma)\le\ln(1+\chi^2_{\mathrm{BKM}}(\rho\Vert\sigma))`$ for states. The two terms in equation (1.17) reverse the arguments of the same divergence. The arithmetic mean used here combines two different quadratic forms with the same arguments.
+
+<a id="flammia2024"></a>
+
+### Flammia–O'Donnell — Measured chi-squared divergence
+
+Steven T. Flammia and Ryan O'Donnell, “Quantum chi-squared tomography and mutual information testing,” *Quantum* **8**, 1381 (2024). [DOI](https://doi.org/10.22331/q-2024-06-20-1381). [arXiv:2305.18519](https://arxiv.org/abs/2305.18519).
+
+Definition 2.26, equation (33), gives the Bures or measured chi-squared divergence with weights $`2/(q_i+q_j)`$ in the reference eigenbasis. This fixes the normalization of the SLD term. Page 3 discusses why this term alone cannot give a universal constant upper bound on Umegaki relative entropy.
+
+<a id="nasreddine2026"></a>
+
+### Nasreddine — Two-block coherence
+
+Hassan Nasreddine, “Midpoint BKM Estimates and Boundary Coherence” (2026). [arXiv:2605.11024v1](https://arxiv.org/abs/2605.11024v1). The [revised version](https://arxiv.org/abs/2605.11024v3) is titled “Sharp Entropy Cost of Coherent Leakage Across a Block Decomposition.”
+
+For a two-block pinching $`\Delta`$ of a state $`\Omega`$ with positive definite diagonal blocks, [version 1, Theorem 3.5, equation (8)](https://arxiv.org/pdf/2605.11024v1#page=6) gives exactly $`D(\Omega\Vert\Delta)\ge K_\Delta(\Omega-\Delta)/2`$. The factor of two counts both off-diagonal blocks in the full quadratic form. Remark 3.3 leaves the singular limit open. Here positivity forces the off-diagonal terms to vanish on the kernels of the diagonal blocks, so we can restrict to the two supports before applying the estimate.
 
 <a id="bsst2002"></a>
 
@@ -65,7 +122,7 @@ Relevant locations: Lemma 2.1 for weighted quadratic-form order comparison, and 
 
 Charles H. Bennett, Peter W. Shor, John A. Smolin, and Ashish V. Thapliyal, “Entanglement-assisted capacity of a quantum channel and the reverse Shannon theorem,” *IEEE Transactions on Information Theory* **48**(10), 2637–2655 (2002). [DOI: 10.1109/TIT.2002.802612](https://doi.org/10.1109/TIT.2002.802612). [arXiv:quant-ph/0106052](https://arxiv.org/abs/quant-ph/0106052).
 
-Relevant locations: Theorem 1, equation (7), and Section II of [version 2](https://arxiv.org/html/quant-ph/0106052v2). The present proof uses the general entanglement-assisted capacity formula, not the reverse Shannon theorem.
+Theorem 1, equation (7), in Section II of [version 2](https://arxiv.org/html/quant-ph/0106052v2) gives the general entanglement-assisted capacity formula.
 
 <a id="holevo1998"></a>
 
@@ -89,7 +146,7 @@ Together with Holevo's independent theorem, this is the primary coding reference
 
 Christopher King, “The Capacity of the Quantum Depolarizing Channel,” *IEEE Transactions on Information Theory* **49**(1), 221–229 (2003). [DOI: 10.1109/TIT.2002.806153](https://doi.org/10.1109/TIT.2002.806153). [arXiv:quant-ph/0204172](https://arxiv.org/abs/quant-ph/0204172).
 
-Relevant locations: equation (2) for the full complete-positivity range; equations (9)–(11) for the output entropy and Holevo formula; Theorems 1–2 for additivity and equality with the regularized classical capacity.
+Equation (2) gives the full complete-positivity range. Equations (9)–(11) give the output entropy and Holevo formula. Theorems 1–2 establish additivity and equality with the regularized classical capacity.
 
 <a id="holevo2002"></a>
 
@@ -97,7 +154,7 @@ Relevant locations: equation (2) for the full complete-positivity range; equatio
 
 Alexander S. Holevo, “On Entanglement-Assisted Classical Capacity,” *Journal of Mathematical Physics* **43**(9), 4326–4333 (2002). [DOI: 10.1063/1.1495877](https://doi.org/10.1063/1.1495877). [arXiv:quant-ph/0106075](https://arxiv.org/abs/quant-ph/0106075).
 
-Relevant locations: equations (23)–(26) and the subsequent discussion of the two depolarizing limits. The exact endpoint formulas yield the more precise expansion $`2b+4/3-4/(9b)+O(b^{-2})`$. The paper's $`2(b+1)`$ describes the leading multiplicative growth, rather than an additive asymptote.
+Equations (23)–(26) and the subsequent discussion cover the two depolarizing limits. The exact endpoint formulas yield the more precise expansion $`2b+4/3-4/(9b)+O(b^{-2})`$. The paper's $`2(b+1)`$ describes the leading multiplicative growth.
 
 <a id="shor2002"></a>
 
@@ -113,7 +170,23 @@ This supplies $`C=\chi`$ for the trine measurement and the Clifford and Gaussian
 
 Peter W. Shor, “The Classical Capacity Achievable by a Quantum Channel Assisted by Limited Entanglement,” *Quantum Information and Computation* **4**(6–7), 537–545 (2004). [arXiv:quant-ph/0402129](https://arxiv.org/abs/quant-ph/0402129).
 
-Theorem 1 and equation (6) give the rate formula for ensembles of shared purifications with their average marginal entropy as the cost. The regularized form allows block coding.
+Theorem 1, equation (6), gives an achievable rate for an ensemble of shared purifications with average marginal entropy as the cost. Applying it to a block channel gives the corresponding achievable rate per block. Sections 4–5 discuss the converse under a restriction on inputs and the role of regularization.
+
+<a id="dhw2008"></a>
+
+### Devetak–Harrow–Winter — Regularized coding region
+
+Igor Devetak, Aram W. Harrow, and Andreas Winter, “A Resource Framework for Quantum Shannon Theory,” *IEEE Transactions on Information Theory* **54**(10), 4587–4618 (2008). [DOI](https://doi.org/10.1109/TIT.2008.928980). [arXiv:quant-ph/0512015](https://arxiv.org/abs/quant-ph/0512015).
+
+[Theorem 7.8, equations (96)–(98)](https://arxiv.org/pdf/quant-ph/0512015#page=55), gives the regularized entanglement-assisted classical communication region, including the converse. In block notation the total rate is bounded by $`I(XR;B^n)`$ at cost $`S(R\mid X)`$, where $`X`$ labels the ensemble and $`R`$ purifies each input.
+
+<a id="winter2016"></a>
+
+### Winter — Conditional entropy continuity
+
+Andreas Winter, “Tight Uniform Continuity Bounds for Quantum Entropies: Conditional Entropy, Relative Entropy Distance and Energy Constraints,” *Communications in Mathematical Physics* **347**(1), 291–313 (2016). [DOI](https://doi.org/10.1007/s00220-016-2609-8). [arXiv:1507.07775](https://arxiv.org/abs/1507.07775).
+
+Lemma 2 controls the change in $`S(A\mid B)`$ using the trace distance and the dimension of $`A`$. Here $`A`$ is a single input sector, so the estimate is uniform in the size of the rest of the block.
 
 <a id="zhu2017"></a>
 
@@ -121,7 +194,23 @@ Theorem 1 and equation (6) give the rate formula for ensembles of shared purific
 
 Elton Yechao Zhu, Quntao Zhuang, and Peter W. Shor, “Superadditivity of the Classical Capacity with Limited Entanglement Assistance,” *Physical Review Letters* **119**, 040503 (2017). [DOI](https://doi.org/10.1103/PhysRevLett.119.040503). [arXiv:1704.06955](https://arxiv.org/abs/1704.06955).
 
-The example has additive ordinary capacity and a superadditive limited-assistance rate. It leaves the fixed-block curvature calculation here intact, while showing that ordinary additivity alone cannot settle its block-length dependence.
+Page 2 states the regularization of the ensemble formula. Theorem 1 and the switch construction exhibit a channel with additive ordinary capacity and a superadditive limited-assistance rate.
+
+<a id="zhu2019"></a>
+
+### Zhu et al. — Switch channels
+
+Elton Yechao Zhu, Quntao Zhuang, Min-Hsiu Hsieh, and Peter W. Shor, “Superadditivity in Trade-Off Capacities of Quantum Channels,” *IEEE Transactions on Information Theory* **65**(6), 3973–3989 (2019). [DOI](https://doi.org/10.1109/TIT.2018.2889082). [arXiv:1708.04314](https://arxiv.org/abs/1708.04314).
+
+Section IV, Definition 7, gives the switch construction. Lemma 8 concerns a particular class of extended channels. The [equal-endpoint proof](../science/equal-endpoints.md) derives the sector refinement and both capacity equalities directly for its own channels.
+
+<a id="fukuda2015"></a>
+
+### Fukuda–Nechita–Wolf — Channels with nested output images
+
+Motohisa Fukuda, Ion Nechita, and Michael M. Wolf, “Quantum Channels with Polytopic Images and Image Additivity,” *IEEE Transactions on Information Theory* **61**(4), 1851–1859 (2015). [DOI](https://doi.org/10.1109/TIT.2015.2401397). [arXiv:1408.2340](https://arxiv.org/abs/1408.2340).
+
+Theorem 3.5 describes the block structure of channels with polytopic images. The proof of Theorem 4.1 adds a sector whose outputs lie in the original image to study minimum-output-entropy additivity. In the example here the common image is a ball, and a separate argument controls the unlimited assisted capacity.
 
 <a id="holevo2012"></a>
 
@@ -129,7 +218,7 @@ The example has additive ordinary capacity and a superadditive limited-assistanc
 
 Alexander S. Holevo, “Information Capacity of a Quantum Observable,” *Problems of Information Transmission* **48**(1), 1–10 (2012). [DOI: 10.1134/S0032946012010012](https://doi.org/10.1134/S0032946012010012). [arXiv:1103.2615](https://arxiv.org/abs/1103.2615).
 
-Relevant locations: Section 2 for measurement-channel capacities and Section 3, equation (9), for the entanglement-assisted capacity of rank-one measurements.
+Section 2 treats measurement-channel capacities. Section 3, equation (9), gives the entanglement-assisted capacity of rank-one measurements.
 
 <a id="chitambar2023"></a>
 

@@ -1,6 +1,6 @@
 # From Wilde to the input and output dimension laws
 
-[Learning route](README.md) · [30-milestone map](MILESTONES.md) · [Output bound](../science/output_bound.md#the-theorem) · [Joint dimension laws](../science/joint-dimensions.md)
+[Learning route](README.md) · [30-milestone map](MILESTONES.md) · [Dimension laws](../science/dimension-laws.md) · [Output coefficient](../science/quadratic-output.md)
 
 Alice sends classical messages through a noisy quantum channel. Bob tries to recover them from the received systems. Sharing entanglement before transmission changes the correlations available to the encoder and decoder, and can increase the reliable rate even when the transmitted system is a single qubit.
 
@@ -8,9 +8,9 @@ This project determines how the largest multiplicative gain depends on the dimen
 
 ## The selected source
 
-The educational anchor is **Mark M. Wilde, *Quantum Information Theory*, second edition, Cambridge University Press (2017)**. [Publisher and DOI: 10.1017/9781316809976](https://doi.org/10.1017/9781316809976). The print ISBN is 9781107176164.
+The educational anchor is **Mark M. Wilde, *Quantum Information Theory*, second edition, Cambridge University Press (2017)**. [Publisher and DOI 10.1017/9781316809976](https://doi.org/10.1017/9781316809976). The print ISBN is 9781107176164.
 
-Section and page references below refer to this printed edition, as listed in its [publisher contents](https://assets.cambridge.org/97811071/76164/toc/9781107176164_toc.pdf). The [author-hosted notes](https://www.markwilde.com/qit-notes.pdf) and [arXiv manuscript](https://arxiv.org/abs/1106.1445) are accessible versions of the same educational work, updated separately; their page numbers differ. They are not a separate textbook edition used by this project.
+Section and page references below refer to this printed edition, as listed in its [publisher contents](https://assets.cambridge.org/97811071/76164/toc/9781107176164_toc.pdf). The [author-hosted notes](https://www.markwilde.com/qit-notes.pdf) and [arXiv manuscript](https://arxiv.org/abs/1106.1445) are accessible versions of the same educational work, with separate updates and page numbering.
 
 Wilde supplies the operational language and standard capacity theorems. The [primary research references](../references/RELATED_WORK.md) retain their roles in attribution and in the additional BKM and channel-image arguments.
 
@@ -30,7 +30,7 @@ Use these sections for the specific connections below. The [milestone map](MILES
 
 ## Translating notation and assumptions
 
-A quantum state $`\rho`$ is a positive matrix with trace one; its eigenvalues are probability weights. Its support is the span of eigenvectors with nonzero eigenvalues. A pure state has the form $`|v\rangle\langle v|`$ for a unit vector $`v`$. A pure joint state $`\psi_{RA}`$ can have a mixed input marginal $`\rho_A=\mathrm{Tr}_R\psi_{RA}`$, obtained by discarding the reference.
+A quantum state $`\rho`$ is a positive matrix with trace one. Its eigenvalues are probability weights. Its support is the span of eigenvectors with nonzero eigenvalues. A pure state has the form $`|v\rangle\langle v|`$ for a unit vector $`v`$. A pure joint state $`\psi_{RA}`$ can have a mixed input marginal $`\rho_A=\mathrm{Tr}_R\psi_{RA}`$, obtained by discarding the reference.
 
 Register labels identify roles. In Wilde's channel-mutual-information notation, the channel input is often $`A'`$ and its purifying reference is $`A`$. Here the input is $`A`$ and the reference is $`R`$.
 
@@ -42,13 +42,13 @@ Register labels identify roles. In Wilde's channel-mutual-information notation, 
 | $`I(\mathcal N)`$ | $`C_E(T)`$ after the capacity theorem | Maximized reference–output mutual information |
 | $`\chi(\mathcal N)`$ and regularized Holevo information | $`\chi(T)`$ and $`C(T)`$ | The single-use quantity and its regularization |
 
-The [model](../science/model.md#communication-task) uses independent repeated applications $`T^{\otimes n}`$, finite input and output spaces, arbitrary block encoders and decoders, and no extra communication channel. Ordinary coding already allows entangled signal states across different channel uses. Entanglement assistance adds a shared resource between Alice and Bob before communication; its preparation cost is not charged in this capacity model.
+The [model](../science/model.md#communication-task) uses independent repeated applications $`T^{\otimes n}`$, finite input and output spaces, arbitrary block encoders and decoders, and no extra communication channel. Ordinary coding already allows entangled signal states across different channel uses. Entanglement assistance adds a shared resource between Alice and Bob before communication. The unlimited model leaves its preparation cost uncharged. Step 9 imposes a budget.
 
-The worked example below uses bits, as in the textbook. The analytical proof uses natural logarithms and nats. Divide every entropy and capacity in that proof by $`\ln2`$ to obtain bits; the multiplier is unchanged.
+The worked example below uses bits, as in the textbook. The analytical proof uses natural logarithms and nats. Divide every entropy and capacity in that proof by $`\ln2`$ to obtain bits. The multiplier is unchanged.
 
 The proof uses the input dimension $`a=\dim A`$, the common output support dimension $`b=\mathrm{rank}T(I_A)`$, and the real affine dimension $`r\le b^2-1`$ of the output-state image. For a pure joint input, its Schmidt rank $`k\le a`$ counts the occupied input directions. Bob may use an unrestricted preshared entanglement register in the coding problem. The dimension $`b`$ counts only the system delivered by the channel. See [effective output dimension](../science/model.md#effective-output-dimension).
 
-## Worked example: a noisy qubit with two communication schemes
+## A noisy qubit with two communication schemes
 
 Consider the qubit depolarizing channel
 
@@ -57,7 +57,7 @@ D_{2,q}(\rho)=q\rho+(1-q)\frac{I_2}{2},
 \qquad 0\le q\le1.
 ```
 
-With probability $`q`$ it preserves the input; otherwise it replaces it by a completely mixed qubit. This example uses the probabilistic-mixture part of the full depolarizing parameter range. Define the entropy of a probability vector and the binary entropy by
+With probability $`q`$ it preserves the input. Otherwise it replaces it by a completely mixed qubit. This example uses the probabilistic-mixture part of the full depolarizing parameter range. Define the entropy of a probability vector and the binary entropy by
 
 ```math
 H_2(p)=-\sum_jp_j\log_2p_j,
@@ -110,7 +110,7 @@ The Bell measurement returns the intended label with probability $`p_{\rm hit}=(
 C_E(D_{2,q})=2-H_2(p_{\rm hit},u,u,u).
 ```
 
-The general assisted-capacity formula, together with the symmetry of this channel, establishes optimality; the [depolarizing comparison](../science/examples.md#3-depolarizing-channels-two-distinct-limits) supplies the argument and its primary sources. The received channel system is still one qubit, so $`b=2`$ in both schemes. Bob's additional qubit was supplied by the preshared resource.
+The general assisted-capacity formula, together with the symmetry of this channel, establishes optimality. The [depolarizing comparison](../science/examples.md#3-depolarizing-channels-two-distinct-limits) supplies the argument and its primary sources. The received channel system is still one qubit, so $`b=2`$ in both schemes. Bob's additional qubit was supplied by the preshared resource.
 
 At $`q=1/2`$, the ordinary scheme has error probability $`1/4`$. The assisted scheme has output probabilities $`(5/8,1/8,1/8,1/8)`$ relative to the intended label. Thus, in bits per channel use,
 
@@ -120,7 +120,7 @@ At $`q=1/2`$, the ordinary scheme has error probability $`1/4`$. The assisted sc
 | $`C_E`$ | $`0.4512050593\ldots`$ |
 | $`C_E/C`$ | $`2.3908466256\ldots`$ |
 
-The gain already exceeds the noiseless factor of two. Both rates nevertheless describe asymptotically reliable communication, not error-free transmission in one use.
+The gain already exceeds the noiseless factor of two. Both rates describe asymptotically reliable communication. Each single use still carries a positive error probability.
 
 ### Why this leads to a ratio problem
 
@@ -138,7 +138,7 @@ An absolute bound such as $`C_E\le2`$ loses control of the multiplier as $`C`$ v
 
 ## What must be added to the textbook foundations
 
-The capacity formulas reduce the problem to comparing correlations created by entangled inputs with information carried by ordinary ensembles. The following steps supply that comparison. Their full proofs have authoritative homes in `science/`.
+The capacity formulas reduce the problem to comparing correlations created by entangled inputs with information carried by ordinary ensembles. Steps 1–5 derive a first uniform bound. Steps 6–7 sharpen its constants and dimension dependence. Steps 8–9 test what the bound allows and how much entanglement the examples cost.
 
 ### 1. Resolve relative entropy into a quadratic form
 
@@ -159,7 +159,7 @@ For density matrices $`\rho,\tau`$ with $`\mathrm{supp}\rho\subseteq\mathrm{supp
 D(\rho\Vert\tau)\le K_\tau(\rho-\tau).
 ```
 
-The same estimate applies to a positive operator of arbitrary trace if the divergence includes the trace correction $`\mathrm{Tr}(\tau-\rho)`$. This correction is the linear term in the expansion of $`\mathrm{Tr}(\rho\ln\rho)`$. The proof keeps the spectrum-dependent metric throughout. Replacing every spectral weight by an inverse-smallest-eigenvalue estimate would lose the required uniformity. The relevant research ingredients are credited to [Gao–Rouzé](../references/RELATED_WORK.md#gaorouze2022) and [Wolff et al.](../references/RELATED_WORK.md#wolff2025).
+The same estimate applies to a positive operator of arbitrary trace if the divergence includes the trace correction $`\mathrm{Tr}(\tau-\rho)`$. It accounts for the identity term in the derivative of $`\mathrm{Tr}(\rho\ln\rho)`$. The proof keeps the spectrum-dependent metric throughout. Replacing every spectral weight by an inverse-smallest-eigenvalue estimate would lose the required uniformity. The relevant research ingredients are credited to [Gao–Rouzé](../references/RELATED_WORK.md#gaorouze2022) and [Wolff et al.](../references/RELATED_WORK.md#wolff2025).
 
 ### 2. Regularize an achievable Holevo-radius center
 
@@ -193,7 +193,7 @@ The center determines the displacement $`x-\sigma`$. The floor controls the curv
 
 ### 4. Control entangled inputs using output directions
 
-Define the replacer $`R_\sigma(X)=\mathrm{Tr}(X)\sigma`$ and the difference $`\Delta=T-R_\sigma`$. The translated image spans an $`r`$-dimensional real space of Hermitian matrices. Choose a Hermitian basis $`F_1,\ldots,F_r`$ orthonormal in the BKM form at $`\tau`$. Pull its coordinates back to input observables:
+Define the replacer $`R_\sigma(X)=\mathrm{Tr}(X)\sigma`$ and the difference $`\Delta=T-R_\sigma`$. The translated image spans an $`r`$-dimensional real space of Hermitian matrices. Choose a Hermitian basis $`F_1,\ldots,F_r`$ orthonormal in the BKM form at $`\tau`$. The corresponding input observables are
 
 ```math
 H_j=\Delta^*\!\left(D\log_\tau(F_j)\right).
@@ -210,7 +210,7 @@ K_{\rho_R\otimes\tau}
 \le2rM.
 ```
 
-This step requires more than the ordinary state-radius bound. The proof expands the joint state in Schmidt coordinates, applies the [Schmidt-weight inequality](../science/bkm_geometry.md#the-schmidt-weight-inequality), and sums the result through the Hermitian output coordinates. Its compressed-operator identity treats a non-full-rank input marginal correctly. Zero Schmidt coefficients are removed by restricting to their support; no positive lower bound on the remaining coefficients is assumed. These are the steps that remove dependence on input and reference dimension.
+This step requires more than the ordinary state-radius bound. The proof expands the joint state in Schmidt coordinates, applies the [Schmidt-weight inequality](../science/bkm_geometry.md#the-schmidt-weight-inequality), and sums the result through the Hermitian output coordinates. Its compressed-operator identity treats a non-full-rank input marginal correctly. Zero Schmidt coefficients are removed by restricting to their support. The remaining coefficients can be arbitrarily small. These are the steps that remove dependence on input and reference dimension.
 
 ### 5. Account for the floor and return to communication rates
 
@@ -226,32 +226,96 @@ I(R:B)_\omega
 
 Wilde’s assisted-capacity theorem identifies the maximum on the left with $`C_E(T)`$. The ordinary-capacity theorem gives $`\chi(T)\le C(T)`$. Since $`r\le b^2-1`$, the multiplier grows at most quadratically in $`b`$. The [final comparison](../science/output_bound.md#from-the-quadratic-bound-to-capacities) includes the support and zero-capacity cases.
 
-### 6. Test the dimension dependence with a channel family
+### 6. Pay once for each output coordinate
 
-A measure-and-prepare channel can give each of the $`b^2-1`$ traceless Hermitian output directions an independent role. Anticommuting input observables constrain the ordinary output displacements to a Euclidean ball. A maximally entangled input instead puts a distinct reference correlation in each of those directions. In the weak-signal limit the ordinary and assisted quantities are both quadratic in signal size, and their ratio approaches $`b^2-1`$. For commuting outputs there are at most $`b-1`$ independent directions. An argument that resolves one classical event at a time gives $`C_E\le bC`$, and the diagonal version of the family yields a ratio approaching $`b-1`$.
+The first proof produces two copies of a second moment when bounding $`\max(p,q)`$ by $`p+q`$ for two Schmidt weights. A [stronger entropy inequality](../science/entropy-comparison.md) removes this loss. Let $`S_\tau`$ denote the symmetric logarithmic derivative quadratic form, whose weight at eigenvalues $`u,v`$ is $`2/(u+v)`$. The entropy still has the notation $`S(\rho)`$. For distinct positive eigenvalues the BKM weight is $`h(u,v)=(\ln u-\ln v)/(u-v)`$, with $`h(u,u)=1/u`$ by continuity. Set
 
-The [Clifford families](../science/sharp_examples.md) give the construction and entropy calculation. [Shor’s additivity theorem](../references/RELATED_WORK.md#shor2002) ensures that the single-use Holevo quantity equals the full ordinary capacity for these entanglement-breaking channels.
+```math
+\begin{aligned}
+J_\tau&=(K_\tau+S_\tau)/2,\\
+j(u,v)&=\tfrac12\left(h(u,v)+\frac{2}{u+v}\right).
+\end{aligned}
+```
 
-### 7. Count occupied input directions in the same metric
+Two inequalities work together. The first bounds the corrected divergence by $`J`$. The second transfers a joint weight to an ordinary output weight,
 
-Step 4 sums over output coordinates. Another estimate sums over pairs of input Schmidt vectors. Each diagonal input block contributes at most $`M`$ in squared BKM norm. For two distinct Schmidt vectors, average the output squared norms of their equal superpositions over the relative phase. The result gives a bound of $`2M`$ on the squared norm of the off-diagonal block. Combining these block estimates with the Schmidt weights replaces $`2rM`$ by $`\min\{2r,4k-3\}M`$ in step 5.
+```math
+\begin{aligned}
+D_{\rm ext}(P\Vert Q)&\le J_Q(P-Q),\\
+pq\,j(pu,qv)&\le \frac{p+q}{2}h(u,v).
+\end{aligned}
+```
 
-The same regularized reference works for both counts. Substituting $`k\le a`$ yields a uniform gain bound of order $`\min\{a+b,b^2\}`$. When $`2\le b\le a`$, the upper order becomes $`\min\{a,b^2-1\}`$, and the construction below supplies the matching lower order. See the [joint dimension proof](../science/joint-dimensions.md).
+The factor $`1/2`$ in the second line survives summation. For each Hermitian input observable in step 4, the summed weight $`(p_i+p_j)/2`$ gives one second moment of the observable compressed to the Schmidt support. Thus the centered joint $`J`$ form is at most $`rM`$.
+
+For a bound involving only $`b`$, choose $`\tau=\sigma+\eta I/3`$. Here the coordinates represent $`x-\tau`$ directly, and the shift is already included in the displacement. In the eigenbasis of $`\sigma`$, a scalar divergence estimate controls diagonal entries. Off the diagonal, test the divergence against a Gibbs state proportional to $`\exp(\ln\sigma+H)`$ with $`H`$ supported on just one pair of indices. Both estimates bound the square of each real, BKM-normalized coordinate by $`2\eta`$.
+
+There are $`b`$ diagonal coordinates and $`2\binom b2`$ off-diagonal ones. Their sum is $`b^2`$. Counting one second moment per coordinate now gives [the output bound](../science/quadratic-output.md)
+
+```math
+C_E(T)\le 2b^2\chi(T)\le 2b^2 C(T).
+```
+
+### 7. Count only the directions or input vectors that matter
+
+The [joint calculation](../science/joint-dimensions.md) gives a useful first comparison. In the metric of steps 2–5, summing over output directions costs $`2rM`$, while summing over the diagonal and off-diagonal input blocks costs $`(4k-3)M`$ for Schmidt rank $`k`$. Both estimates still pay for adding the floor on all $`b`$ output levels. Two [dimension bounds](../science/dimension-laws.md) remove this cost.
+
+**Few output directions.** Replace the uniform floor by a matrix $`H/2`$, with $`H\ge0`$ and $`H\ge x-2\sigma`$ for every output. Minimizing $`\mathrm{Tr}\,H`$ turns into a measurement problem by semidefinite duality. The measured variation vectors lie in a space of dimension at most $`r`$. The squared projections of the coordinate axes onto this space sum to at most $`r`$. This controls the trace by $`4r\eta/5`$, irrespective of the number of measured outcomes. Applying step 6 at $`\tau=\sigma+H/2`$ and accounting for the added trace gives
+
+```math
+C_E(T)\le
+\left(\frac{1}{2\ln 2-1}+\frac45\right)r\chi(T).
+```
+
+**Few occupied inputs.** Dephase the reference in its Schmidt basis. The information left after dephasing is an ordinary ensemble quantity, at most $`\chi(T)`$. To estimate the lost coherence, group the off-diagonal terms of the BKM form into pairs. For a normalized pair, test the two basis states and their balanced superpositions with real and imaginary relative phases. This bounds the pair’s mutual information by $`6\chi(T)`$. Comparing the pair with its reference sign flip then bounds its BKM cost by $`12\chi(T)`$. The weight of pair $`i,j`$ is $`p_i+p_j`$, where $`p_i`$ denotes a Schmidt probability. For three vectors the sum is two, since each probability occurs twice. In general the sum is $`k-1`$, giving
+
+```math
+C_E(T)\le[1+12(a-1)]\chi(T).
+```
+
+For every feasible $`a,b,r`$ with $`r\ge1`$, the [matching construction](../science/spectral-optimum.md#prescribing-the-affine-dimension) gives a supremum at least $`\min\{a,r\}`$. The two estimates above give an upper bound of $`12\min\{a,r\}`$ on the gain. No comparison between $`a`$ and $`b`$ is needed.
 
 ### 8. Compare weak-signal gain with exact saturation
 
-A fixed full-rank replacer lets both capacities be expanded in the same output metric. The ordinary leading coefficient measures the largest ensemble variance of the output image. The assisted coefficient measures the quadratic size of the joint perturbation after its output marginal is removed. At a maximally mixed replacer, a complex Gaussian average bounds the assisted-to-ordinary coefficient ratio by $`\min\{r,k+1\}`$ for a Schmidt-rank-$`k`$ input. The qubit example has $`r=3`$ and $`k=2`$, and its limiting ratio of three reaches both terms of the bound.
+Perturb a full-rank constant output $`\sigma`$ by a small signal $`tL`$. Keep the dimensions, spectrum and perturbation fixed while $`t\to0`$. The ordinary leading coefficient is half the largest ensemble variance in the output BKM metric. The assisted coefficient measures reference correlations after the output marginal is subtracted. [Shor’s additivity theorem](../references/RELATED_WORK.md#shor2002) gives $`C=\chi`$ for these channels because sufficiently small perturbations admit a measurement and preparation realization.
 
-With a fixed full-rank replacer, traceless Gaussian observables produce $`\min\{a,b^2-1\}`$ directions with a bounded ordinary image radius and accumulated reference correlations. These measure-and-prepare channels reach the matching order with input dimension proportional to $`b^2`$ when the aim is quadratic gain in $`b`$. Exact saturation of the local $`r`$ bound at the maximally mixed replacer, for $`r\ge2`$, forces anticommutation on the occupied input subspace and Schmidt rank at least $`2^{\lfloor r/2\rfloor}`$. Thus the dimension cost of exact saturation can be much larger than the dimension needed for the right order. See the [local law and saturation proof](../science/joint-dimensions.md).
+At $`\sigma=I/b`$ the [local bound](../science/joint-dimensions.md) is $`\min\{r,k+1\}`$ for a rank-$`k`$ witness. The noisy qubit has $`r=3`$ and $`k=2`$, so its limiting ratio of three reaches both terms. For $`r\ge2`$ equality at $`r`$ forces anticommuting observables on the occupied input space and $`k\ge 2^{\lfloor r/2\rfloor}`$. The [Clifford family](../science/sharp_examples.md) realizes this equality. If all outputs commute, their common diagonal basis leaves at most $`b-1`$ directions and a direct argument gives $`C_E\le bC`$.
+
+For general $`\sigma`$ with positive eigenvalues $`u_1,\ldots,u_b`$, the [spectral formula](../science/spectral-optimum.md#the-spectral-formula) optimizes over all finite input dimensions and nonconstant directions. The maximum limiting gain is
+
+```math
+\begin{aligned}
+G_{\max}(\sigma)&=b-1+4\sum_{s\lt d} f(u_s,u_d),\\
+f(u,v)&=\max_{0\lt p\lt1}
+\frac{p(1-p)h(pu,(1-p)v)}{h(u,v)}.
+\end{aligned}
+```
+
+Each pair gets a qubit with its own optimizing Schmidt probability. At equal eigenvalues $`f=1/2`$. When the smaller eigenvalue divided by the larger tends to zero, $`f\to1`$. For a qubit output this changes the weak-signal supremum from three at the uniform spectrum to five over all spectra. No fixed positive spectrum attains five.
+
+For general $`b\ge2`$, let $`G_b`$ denote the supremum over all signal strengths, finite input sizes and effective output dimensions at most $`b`$, excluding zero ordinary capacity. Separating the eigenvalues gives the lower bound and step 6 gives the upper bound,
+
+```math
+2b^2-b-1\le G_b\le2b^2 .
+```
+
+Thus $`G_b/b^2\to2`$. The exact value at fixed $`b`$ remains open. The [shared-vector construction](../science/spectral-optimum.md#a-smaller-input-using-a-shared-vector) needs only $`1+\binom b2`$ input dimensions to reach the leading coefficient.
 
 ### 9. Charge the shared Schmidt entropy
 
-Wilde's entanglement manipulation theorem gives the asymptotic conversion rate of a pure shared state in Bell pairs. Use this entropy as the mean cost of an input letter in [Shor's finite-assistance coding formula](../references/RELATED_WORK.md#shor2004). For a small Schmidt probability, its ability to contribute to the joint curvature is limited by a probability times a logarithm. Splitting the spectrum into its larger entries and its tail controls the total gain by the mean entropy. At exact equality, the Clifford observables preserve each Schmidt eigenspace, so each nonzero eigenvalue must occur with substantial multiplicity.
+Wilde’s entanglement manipulation theorem gives the asymptotic conversion rate of pure shared states into Bell pairs. Use the marginal entropy in bits as a cost in [Shor’s coding formula](../references/RELATED_WORK.md#shor2004). For example, a pair with weights 0.01 and 0.99 costs about 0.081 ebits per use. In the [rank-two example](../science/finite-entanglement.md#a-rank-two-clifford-benchmark), this partially entangled pair already beats time-sharing between the endpoints.
 
-The [rank-two example](../science/finite-entanglement.md#a-rank-two-clifford-benchmark) applies this accounting to a partially entangled pair. A pair with Schmidt weights 0.01 and 0.99 costs about 0.081 ebits per use in the asymptotic accounting. Its small-signal gain already exceeds the endpoint time-share at that cost. The proof accounts for all letters and allows collective decoding.
+For a fixed perturbation around $`I/b`$, the [arbitrary-block proof](../science/regularized-assistance.md) allows correlated inputs across any number of channel uses. The cost of an ensemble of blocks is the average entropy of the entire input block divided by its length, in bits. Expanding one fixed block would leave open the possibility that the best block length grows as the signal weakens. Conditioning on measurements at a sparse random subset of sites controls the expansion error uniformly in block length. The limiting gain is then a supremum of quadratic expressions over all finite blocks.
+
+Achieving the full limiting gain $`r\ge2`$ costs at least $`\lfloor r/2\rfloor`$ ebits per use, with equality for a minimal Clifford sector. For a smaller target, ask whether knowing both capacities fixes the cost. The following [pair of channels](../science/equal-endpoints.md) has identical output images and capacities at both endpoints for every sufficiently small nonzero signal. Set $`r=b^2-1`$, take the signal limit first, then increase $`b`$.
+
+| Input sectors | Cost of limiting gain at least $`r/1000`$ | Cost of full gain $`r`$ |
+|---|---|---|
+| Clifford and inactive | $`\Theta(b^2)`$ | $`\lfloor r/2\rfloor`$ |
+| Clifford and Gaussian | $`\Theta(\log b)`$ | $`\lfloor r/2\rfloor`$ |
+
+The baseline matters. With a changing, strongly nonuniform spectrum, [finite signals](../science/spectral-optimum.md#finite-signals-with-vanishing-entanglement-cost) can reach the leading coefficient two while the shared entropy per use tends to zero. The absolute rates of these examples also tend to zero.
 
 ## Connect this bridge to the project map
 
-The [background milestones M01–M14](MILESTONES.md#background-preliminaries) assemble the channel, entropy, capacity, support, and geometric concepts needed to state the comparison. The [narrative milestones M15–M30](MILESTONES.md#narrative-innovation) connect the regularized Holevo center to both amplification estimates, communication rates, and the different costs of order-sharp gain and exact saturation.
-
-For a direct mathematical route, continue with [BKM geometry](../science/bkm_geometry.md), the [output-dimension proof](../science/output_bound.md), the [joint dimension laws](../science/joint-dimensions.md), and the [comparison with earlier work](../references/RELATED_WORK.md#position-of-the-result).
+[Milestones M01–M14](MILESTONES.md#background-preliminaries) cover the underlying textbook concepts and the BKM comparison. [M15–M23](MILESTONES.md#m15) follow the channel geometry to the three upper estimates. [M24–M30](MILESTONES.md#m24) compare channel examples, spectra and resource budgets. For the full proofs, use the [scientific account](../science/README.md) and [primary references](../references/RELATED_WORK.md).

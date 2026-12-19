@@ -4,7 +4,7 @@
 
 Let $`a`$ be the input dimension, $`b`$ the effective output dimension, and $`r`$ the affine dimension of the output-state image. The gain is the ratio $`C_E/C`$ of the entanglement-assisted and ordinary asymptotic classical capacities of the same memoryless channel. An input purification in the assisted-capacity formula can have any Schmidt rank up to $`a`$.
 
-For $`2\le b\le a`$, the largest gain over channels at those dimensions is $`\Theta(\min\{a,b^2-1\})`$. The upper bound holds for arbitrary channels. Small nonzero signals about a full-rank state give matching examples. In the weak-signal limit the same order holds for every input-to-output dimension ratio.
+The [main theorem](dimension-laws.md) gives the sharp order $`\Theta(\min\{a,b^2-1\})`$ at all aspect ratios. Here a common BKM reference gives a preliminary global estimate and a formula for weak signals at every full-rank replacer. The [spectral optimization](spectral-optimum.md) evaluates that formula with unrestricted sender dimension.
 
 ## A joint bound for arbitrary channels
 
@@ -42,7 +42,7 @@ K_{\rho_R\otimes\tau}(Y)
 
 The diagonal weights sum to one. The off-diagonal weights sum to at most $`2(k-1)`$, since each is at most $`p_i+p_j`$, and their blocks contribute at most $`2M`$ each. The [output-coordinate estimate](output_bound.md#complete-amplification-through-output-coordinates) bounds the same form by $`2rM`$. The two estimates use the same reference $`\rho_R\otimes\tau`$. The [extended relative-entropy argument](output_bound.md#from-the-quadratic-bound-to-capacities) adds a floor correction of BKM norm at most $`\sqrt{b\chi}`$. Taking $`k\le a`$ gives the bound. The phase-superposition step follows [Wolff et al.](../references/RELATED_WORK.md#wolff2025). The regularized output reference lets it be used together with the output-rank estimate.
 
-For $`b\le a`$, this gives $`C_E/C=O(\min\{a,b^2-1\})`$ when $`C>0`$. The same order holds for $`b\le Ka`$ for any fixed numerical $`K`$, with a constant that can depend on $`K`$. With unrestricted aspect ratio and arbitrary signal strength, the general linear-in-$`a`$ bound remains open.
+For $`b\le a`$, this gives $`C_E/C=O(\min\{a,b^2-1\})`$ when $`C>0`$. The same order holds for $`b\le Ka`$ for any fixed numerical $`K`$, with a constant that can depend on $`K`$. The [Schmidt-pair argument](dimension-laws.md#a-linear-bound-from-schmidt-pairs) removes this dependence on the aspect ratio at every signal strength.
 
 ## The weak-signal capacity ratio
 
@@ -89,7 +89,7 @@ The squared norm of $`D_\psi`$ is the squared joint perturbation centered at $`c
 G_\sigma(L)\le\min\{2r,\,4a-3\}.
 ```
 
-This coefficient is independent of the spectrum of $`\sigma`$. The signal range for the comparison can depend on $`\sigma`$ and $`L`$.
+The [variance refinement](spectral-optimum.md#sharp-input-coefficient-for-weak-signals) improves the input term to $`4(a-1)`$. This coefficient is independent of the spectrum of $`\sigma`$. The signal range for the comparison can depend on $`\sigma`$ and $`L`$.
 
 ## Order-optimal examples with smaller inputs
 
@@ -109,7 +109,7 @@ with probability at least $`0.15`$. Both bounds therefore hold simultaneously fo
 
 Take $`L(X)=\sum_j\mathrm{Tr}(A_jX)F_j`$ for such a draw. Its enclosing radius is at most $`12`$. A maximally entangled input gives zero marginal perturbation by tracelessness and joint BKM square $`a^{-1}\sum_j\mathrm{Tr}(A_j^2)`$. This proves $`G_\sigma(L)\ge m/384`$. The measure-and-prepare realization gives channels at sufficiently small nonzero signal with positive ordinary capacity. The probability argument gives existence of the channel observables.
 
-The optimum weak-signal gain is thus $`\Theta(\min\{a,b^2-1\})`$ at every fixed full-rank baseline. The examples also give the arbitrary-channel lower bound when $`b\le a`$. In the large-$`b`$ regime, achieving quadratic order requires $`a=\Omega(b^2)`$ by the arbitrary-channel bound, and it is possible with $`a=O(b^2)`$.
+The optimum weak-signal gain is thus $`\Theta(\min\{a,b^2-1\})`$ at every fixed full-rank baseline. The examples also give the arbitrary-channel lower bound at all aspect ratios. In the large-$`b`$ regime, achieving quadratic order requires $`a=\Omega(b^2)`$ by the arbitrary-channel bound, and it is possible with $`a=O(b^2)`$.
 
 ## Exact coefficients at the maximally mixed baseline
 

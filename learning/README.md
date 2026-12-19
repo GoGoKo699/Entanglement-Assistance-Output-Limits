@@ -1,23 +1,24 @@
 # Learning the input and output dimension bounds
 
-Preshared entanglement can increase the reliable classical rate through a noisy quantum channel. A channel with effective output dimension $`b`$ can have a gain of order $`b^2`$, and an input dimension of order $`b^2`$ already suffices to realize that order. For $`2\le b\le a`$, where $`a`$ is the input dimension, the worst gain has order $`\min\{a,b^2-1\}`$.
+How much faster can Alice send classical messages through a noisy channel if she and Bob share entanglement? Start with a [noisy qubit](WILDE_BRIDGE.md#ordinary-communication). A Bell pair and a joint measurement give a rate multiplier of about 2.39 when the channel keeps its input half the time. The multiplier approaches three as the channel becomes noisier, even as both rates vanish.
 
-The educational anchor is **Mark M. Wilde, *Quantum Information Theory*, second edition (2017)** ([Cambridge University Press](https://doi.org/10.1017/9781316809976)). Its capacity and entropy framework leads into the project's use of BKM geometry and channel-image dimension.
+Three dimensions enter the general answer. The sender controls an input of dimension $`a`$, each use delivers a system of effective dimension $`b`$, and the possible output states vary in $`r`$ independent real directions. For every feasible triple with $`r\ge1`$, the supremum of the gain has order $`\min\{a,r\}`$. If only $`b`$ is restricted, the supremum lies between $`2b^2-b-1`$ and $`2b^2`$ for $`b\ge2`$. The upper bounds apply at every signal strength. The matching examples can have tiny absolute rates.
 
 ## Reading routes
 
 | Goal | Start here |
 |---|---|
-| Connect a familiar communication task to the theorems | [Wilde-to-project bridge](WILDE_BRIDGE.md), including a complete noisy-qubit example |
-| Follow the project's conceptual dependencies | [The 30-milestone map](MILESTONES.md) |
-| Check definitions and assumptions | [Communication model](../science/model.md#communication-task) and [effective output dimension](../science/model.md#effective-output-dimension) |
-| Understand the uniform estimates | [BKM geometry](../science/bkm_geometry.md), [the output bound](../science/output_bound.md#the-theorem), and [joint dimension laws](../science/joint-dimensions.md) |
-| Compare a small sender with exact saturation | [Joint dimension laws](../science/joint-dimensions.md) and [the Clifford family](../science/sharp_examples.md) |
-| Price the shared entanglement | [Entropy-budget proof](../science/finite-entanglement.md) and [M30](MILESTONES.md#m30) |
-| Trace imported theorems and the contribution | [Related work and primary sources](../references/RELATED_WORK.md) |
+| Work through an encoding and decoding example | [From Wilde to the project](WILDE_BRIDGE.md) |
+| Follow the dependencies from states to channel capacities | [The 30 milestones](MILESTONES.md) |
+| Check which dimensions and resources count | [Communication model](../science/model.md#communication-task) and [output support](../science/model.md#effective-output-dimension) |
+| Learn how the comparison works | [BKM geometry](../science/bkm_geometry.md), [the first output bound](../science/output_bound.md), and [joint estimates](../science/joint-dimensions.md) |
+| Derive the strongest uniform bounds | [Entropy comparison](../science/entropy-comparison.md), [input and affine dimension](../science/dimension-laws.md), and [the output coefficient two](../science/quadratic-output.md) |
+| Find channels with large gains | [Clifford examples](../science/sharp_examples.md) and [the exact effect of the output spectrum](../science/spectral-optimum.md) |
+| Price the shared entanglement | [One use](../science/finite-entanglement.md), [arbitrary block lengths](../science/regularized-assistance.md), and [two channels with equal endpoint capacities](../science/equal-endpoints.md) |
+| Trace the imported results | [Related work and primary sources](../references/RELATED_WORK.md) |
 
 ## How the map fits the science
 
-[Milestones M01–M14](MILESTONES.md#background-preliminaries) build from states and channels through correlations, coding rates, and output geometry to the uniform-comparison problem. [Milestones M15–M30](MILESTONES.md#narrative-innovation) derive the regularized Holevo-radius estimate, compare two ways to count the joint perturbation, and follow the constructions from order-sharp gain to exact local saturation.
+The educational anchor is **Mark M. Wilde, *Quantum Information Theory*, second edition (2017)** ([Cambridge University Press](https://doi.org/10.1017/9781316809976)). The [bridge](WILDE_BRIDGE.md#the-selected-source) gives the relevant sections in the printed edition and translates notation and units.
 
-The bridge identifies the relevant sections of the printed 2017 edition and translates notation and units. Wilde supplies the single pedagogical anchor. The primary papers support attribution for imported results, and the [scientific account](../science/README.md) gives the canonical statements and full proofs.
+[Milestones M01–M14](MILESTONES.md#background-preliminaries) build the communication model and the matrix geometry. [M15–M23](MILESTONES.md#m15) explain how an ordinary information budget constrains correlations with a reference. [M24–M30](MILESTONES.md#m24) test the bounds on channels, optimize the spectrum and ask how much entanglement the examples actually consume. The [scientific account](../science/README.md) gives the precise statements and proofs.

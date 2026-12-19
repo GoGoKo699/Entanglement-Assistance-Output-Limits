@@ -1,10 +1,12 @@
-# An output-dimension bound for entanglement assistance
+# The Holevo center and a first output-dimension bound
 
 [Model and notation](model.md) · [BKM geometry](bkm_geometry.md)
 
 An arbitrarily large input space cannot provide an unbounded relative communication gain from preshared entanglement when the channel-output dimension remains fixed. The gain is at most quadratic in the effective output dimension. The proof uses the Holevo information to set a positive floor on the output reference operator and to bound the resulting quadratic form.
 
 The [model page](model.md) defines the memoryless channel $`T`$, its ordinary classical capacity $`C(T)`$, its entanglement-assisted classical capacity $`C_E(T)`$, and its single-use Holevo quantity $`\chi(T)`$. Here $`b=\mathrm{rank}T(I_A)`$ is the effective output dimension, and $`r`$ is the real affine dimension of the output-state image. The receiver's share of the preshared entanglement is unrestricted. Here $`b`$ counts only the system delivered by one channel use.
+
+The [sharper output theorem](quadratic-output.md) uses the center proved below with a different shift and the [averaged entropy comparison](entropy-comparison.md). It gives $`C_E\le2b^2\chi`$. This page develops the BKM argument on its own.
 
 ## The theorem
 
