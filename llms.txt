@@ -4,9 +4,9 @@
 
 ## Scientific question and result
 
-For a channel with input dimension a, output support dimension b and real affine output dimension r, C_E ≤ min{12a−11, κr, 2(b²−1)} χ ≤ min{12a−11, κr, 2(b²−1)} C, where κ=1/(2 ln 2−1)+4/5. The largest ratio at fixed feasible a,b,r has order min{a,r} for r≥1. For unrestricted finite input the supremum at output dimension b≥2 lies between 2b²−b−1 and 2b²−2. The lower endpoint is exact for the weak-signal supremum over full-rank baselines.
+For a channel with input dimension a, output support dimension b and real affine output dimension r, C_E ≤ min{12a−11, κr, 2(b²−1)} χ ≤ min{12a−11, κr, 2(b²−1)} C, where κ=1/(2 ln 2−1)+4/5. The largest ratio at fixed feasible a,b,r has order min{a,r} for r≥1. For unrestricted finite input and effective output dimension at most b≥2, write G_b for the supremum of C_E/C over C>0. With W_b=2b²−b−1, the exact weak-signal supremum over full-rank baselines, W_b ≤ G_b ≤ W_b + min{9(b−1)/16,K₀} for an absolute constant K₀. The qubit optimum is G₂ = ln(4/3)/[(5/3) ln 2−ln 3]. Its upper bound uses interval certificates. Exact values at b≥3 remain open.
 
-In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For any positive-capacity sequence with C_E/(b² C)→2, both b² C and C_E tend to zero and χ/C tends to one. The amount of shared entanglement per use is a separate resource.
+In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For C_E/(b² C)→2, the possible positive ordinary rate sequences are precisely C=o(b⁻²) for unrestricted finite sender dimension. Also C_E→0 and χ/C→1. Within the class defining G_b, at gain ≥ W_b−D for fixed D>0, the supremum of each rate is exp[−Θ_D(b² ln² b)]. The amount of shared entanglement per use is a separate resource.
 
 ## Authoritative scientific routes
 
@@ -16,6 +16,9 @@ In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For any pos
 - [Main theorem](science/dimension-laws.md) proves the input and affine bounds and states the joint law.
 - [Entropy comparison](science/entropy-comparison.md) proves the averaged metric inequality and Schmidt comparison. An [appendix](science/appendix-entropy.md) gives a second proof by spectral integration.
 - [Output constant](science/quadratic-output.md) proves the logarithmic rate bound, the factor 2(b²−1) and the rate cost of approaching two.
+- [Linear term and fixed-window rates](science/gain-remainder.md) proves the bounded additive remainder and the rate scale at fixed loss from the weak-signal benchmark.
+- [Qubit optimum](science/qubit-optimum.md) proves attainment and reduces the converse to a [certificate argument](science/qubit-certificates.md).
+- [Attainable rates](science/attainable-rates.md) proves sufficiency for any positive ordinary rate sequence o(b⁻²) with unrestricted sender dimension.
 - [Spectral optimum](science/spectral-optimum.md) gives fixed-spectrum optimization, matching constructions and a family approaching the leading constant with vanishing entanglement costs and rates.
 - [Arbitrary blocks](science/regularized-assistance.md) proves the uniform limit and exact saturation cost at the maximally mixed baseline.
 - [Equal endpoints](science/equal-endpoints.md) gives two families with different costs of reaching one thousandth of the limiting gain.
@@ -31,7 +34,7 @@ In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For any pos
 
 - [Learning guide](learning/README.md): how the selected source and project account fit together.
 - [Wilde source bridge](learning/WILDE_BRIDGE.md): Mark M. Wilde, Quantum Information Theory, second edition (2017), relevant verified sections, notation, and the additional arguments needed here.
-- [Milestones M01–M30](learning/MILESTONES.md): the project-defined background/preliminaries and narrative/innovation targets, their dependencies, and source pointers.
+- [Milestones M01–M34](learning/MILESTONES.md): the project-defined background/preliminaries and narrative/innovation targets, their dependencies, and source pointers.
 
 The single educational anchor is Wilde's second edition. Primary research references supply attribution and proof dependencies; they are not additional textbook prerequisites. The learning map is independent of any reader's assessment or progress.
 
@@ -53,4 +56,4 @@ The single educational anchor is Wilde's second edition. Primary research refere
 - Fixed output dimension with weak depolarizing signal and growing output dimension at the negative complete-positivity boundary are different limits. The latter has ratio 2b+4/3−4/(9b)+O(b⁻²).
 - Quadratic order in b is optimal even for entanglement-breaking channels with a proportional to b². Linear order is optimal for commuting output images. All sequences approaching the leading coefficient two have vanishing rates. A gain of quadratic order alone is a weaker condition.
 - At a maximally mixed replacer, the local coefficient is at most min{r,k+1} for a Schmidt-rank-k input. Exact saturation at r≥2 forces Clifford observables and Schmidt rank at least 2^floor(r/2). This rank concerns a single-use optimizing purification.
-- Finite computations check calculations and conventions. The analytical proof establishes the general result.
+- The [interval certificates](verification/README.md#qubit-proof-certificates) are essential to the global qubit upper bound. Numerical examples elsewhere are diagnostics. The dimension and rate theorems are analytic.
