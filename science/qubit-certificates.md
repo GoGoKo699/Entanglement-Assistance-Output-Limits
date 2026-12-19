@@ -27,17 +27,17 @@ This expression decreases in each argument by the integral for $`h`$ and the exp
 
 ### Shifted pinching test
 
-Write $`D=\operatorname{diag}(A,B)`$, $`O=\omega-D`$. For $`k\gt 0`$ set $`F=k\eta\rho\oplus 0`$, $`C=D+F`$. When $`q\lt 1`$, $`C`$ is faithful on the reference support tensored with the two output levels. The pinching identity and the [averaged-metric comparison](entropy-comparison.md#relative-entropy-comparison) give
+Write $`D=\mathrm{diag}(A,B)`$, $`O=\omega-D`$. For $`k\gt 0`$ set $`F=k\eta\rho\oplus 0`$, $`C=D+F`$. When $`q\lt 1`$, $`C`$ is faithful on the reference support tensored with the two output levels. The pinching identity and the [averaged-metric comparison](entropy-comparison.md#relative-entropy-comparison) give
 
 ```math
 \begin{aligned}
 D(\omega\Vert D)&=D_{\mathrm{ext}}(\omega\Vert C)-D_{\mathrm{ext}}(D\Vert C)\\
 &\le J_C(O)+J_C(F)-\tfrac12 K_C(F)\\
-&\le J_C(O)+\tfrac12\operatorname{Tr}F.
+&\le J_C(O)+\tfrac12\mathrm{Tr}\,F.
 \end{aligned}
 ```
 
-Here block-diagonal and block-off-diagonal matrices are orthogonal in $`J_C`$. Along the segment $`C-tF`$ the BKM form dominates $`K_C`$ by [order monotonicity](bkm_geometry.md), proving the lower bound on the subtracted divergence by Taylor integration, with singular endpoints obtained by a limit. Both $`K`$ and $`S`$ decrease with the reference in positive order. This follows from the inverse-resolvent formula and tensor-product order for $`K`$, and from the inverse of the arithmetic mean of left and right multiplication for $`S`$. In particular $`S_C(F)\le S_C(C,F)=\operatorname{Tr}F`$ by positivity preservation of the SLD inverse and $`F\le C`$. The product lower bound $`C\ge\rho\otimes\operatorname{diag}(p+k\eta,1-q)`$ then bounds the off-diagonal contribution as in the product metric test. Thus it suffices that
+Here block-diagonal and block-off-diagonal matrices are orthogonal in $`J_C`$. Along the segment $`C-tF`$ the BKM form dominates $`K_C`$ by [order monotonicity](bkm_geometry.md), proving the lower bound on the subtracted divergence by Taylor integration, with singular endpoints obtained by a limit. Both $`K`$ and $`S`$ decrease with the reference in positive order. This follows from the inverse-resolvent formula and tensor-product order for $`K`$, and from the inverse of the arithmetic mean of left and right multiplication for $`S`$. In particular $`S_C(F)\le S_C(C,F)=\mathrm{Tr}\,F`$ by positivity preservation of the SLD inverse and $`F\le C`$. The product lower bound $`C\ge\rho\otimes\mathrm{diag}(p+k\eta,1-q)`$ then bounds the off-diagonal contribution as in the product metric test. Thus it suffices that
 
 ```math
 1+k/2+4P(p+k\eta,1-q)/h_u\le g.
@@ -79,7 +79,7 @@ Explicitly, for $`v=x,y`$ in $`(0,1/a)`$ it checks
 v\ln v+(1/a-v)\ln\frac{1-av}{1-a}\gt d.
 ```
 
-Set $`p_0=ax`$, $`B_0=1-by`$ and choose a positive lower bound $`H`$ on $`h_b\le h_u`$. Indeed $`h_u=2\operatorname{arctanh}(1-2u)/(1-2u)`$ decreases to two. For the coherence test require $`B_0\gt 0`$ and check $`e^{-p_0 z}+e^{-B_0 z}\le1`$ at $`z=(g-1)H/4`$.
+Set $`p_0=ax`$, $`B_0=1-by`$ and choose a positive lower bound $`H`$ on $`h_b\le h_u`$. Indeed $`h_u=2\mathrm{arctanh}(1-2u)/(1-2u)`$ decreases to two. For the coherence test require $`B_0\gt 0`$ and check $`e^{-p_0 z}+e^{-B_0 z}\le1`$ at $`z=(g-1)H/4`$.
 
 ### Product metric test over a rectangle
 
@@ -198,7 +198,7 @@ Expressing any point as a convex combination of corners and expanding the produc
 
 This neighborhood uses a single slope in the trace test. The local proof covers $`w=\frac12\ln((1-u)/u)\in[0,1/20]`$ and $`\eta\in[0.04,0.075]`$. In particular it covers $`0.49\le u\le0.5`$ and $`0.0565\le\eta\le f(1/3)`$.
 
-Put $`a(x)=\operatorname{arctanh}x`$, $`f(x)=((1+x)\ln(1+x)+(1-x)\ln(1-x))/2`$, $`T(x)=x/a(x)`$, $`S=1/3`$, $`R=2\ln2`$, $`h=\ln(4/3)/f(S)-1`$, and $`\alpha=2h a(S)-R`$. Write $`s=2\sqrt W`$ for the maximum transverse Bloch component in the relative entropy ball. By the [trace test](qubit-optimum.md#trace-test), it suffices to find $`\beta\ge0`$ such that, for every real $`x`$,
+Put $`a(x)=\mathrm{arctanh}\,x`$, $`f(x)=((1+x)\ln(1+x)+(1-x)\ln(1-x))/2`$, $`T(x)=x/a(x)`$, $`S=1/3`$, $`R=2\ln2`$, $`h=\ln(4/3)/f(S)-1`$, and $`\alpha=2h a(S)-R`$. Write $`s=2\sqrt W`$ for the maximum transverse Bloch component in the relative entropy ball. By the [trace test](qubit-optimum.md#trace-test), it suffices to find $`\beta\ge0`$ such that, for every real $`x`$,
 
 ```math
 r(x)=H(e^x,e^{-x})\le \alpha d(x)+\beta,\qquad
@@ -255,13 +255,13 @@ J&=M_--\frac{M_-^2}{2(1-L^2)}-\frac{T(b)}2+\frac{v^2}8,\qquad C=J/a(b).
 
 Here $`T`$ decreases because $`a(x)/x`$ increases. Thus $`M_-\le M\le M_+`$. The rational certificate verifies $`M_-\gt 1-L^2`$ and $`J\lt 0`$. Thus the preceding concave quadratic decreases for $`M\ge M_-`$ with $`n\ge L`$, and $`n-s\le Cw^2`$ by the mean value theorem.
 
-The function $`r(x)=2\cosh x\ln(2\cosh x)-2x\sinh x`$ is even and decreasing for $`x\gt 0`$. Indeed $`x\coth x-\ln(2\cosh x)`$ decreases to zero, with derivative $`(\tanh x-x)/\sinh^2x`$. Hence the maximum of $`r(x)-\alpha d(x)`$ is at $`x=-y`$, $`0\le y\le\operatorname{arctanh}(m/(1-n))`$, since $`d`$ has its minimum at the left end of this range in $`x`$. On this range $`y\le\sinh y`$, so
+The function $`r(x)=2\cosh x\ln(2\cosh x)-2x\sinh x`$ is even and decreasing for $`x\gt 0`$. Indeed $`x\coth x-\ln(2\cosh x)`$ decreases to zero, with derivative $`(\tanh x-x)/\sinh^2x`$. Hence the maximum of $`r(x)-\alpha d(x)`$ is at $`x=-y`$, $`0\le y\le\mathrm{arctanh}(m/(1-n))`$, since $`d`$ has its minimum at the left end of this range in $`x`$. On this range $`y\le\sinh y`$, so
 
 ```math
 y^2\le X^2=\frac{(M_+v)^2}{(1-b)^2-(M_+v)^2}\lt 0.01 .
 ```
 
-Use $`r''(y)=r(y)-2/\cosh y\le R-2+y^2`$ (integrate the bound $`|(\operatorname{sech}y)'|\le y`$), $`\cosh y\ge1+y^2/2`$ and $`\sinh y\le y(1+0.17X^2)`$ by its power series. Integrating twice gives $`r(y)\le R+(R-2)y^2/2+y^4/12`$. Substitute $`y^4\le X^2y^2`$, $`n\le s+Cw^2`$ in the constant term and $`n\le b`$ in the quadratic term. Maximizing the resulting quadratic in $`y`$ gives
+Use $`r''(y)=r(y)-2/\cosh y\le R-2+y^2`$ (integrate the bound $`|(\mathrm{sech}\,y)'|\le y`$), $`\cosh y\ge1+y^2/2`$ and $`\sinh y\le y(1+0.17X^2)`$ by its power series. Integrating twice gives $`r(y)\le R+(R-2)y^2/2+y^4/12`$. Substitute $`y^4\le X^2y^2`$, $`n\le s+Cw^2`$ in the constant term and $`n\le b`$ in the quadratic term. Maximizing the resulting quadratic in $`y`$ gives
 
 ```math
 \begin{aligned}
@@ -289,6 +289,6 @@ The [local checker](../verification/qubit/local_log.py) verifies that the bracke
 
 The [rectangle verifier](../verification/qubit/replay.py) reads only rational trial values. It confirms coverage by adding $`+1`$ at the lower left and upper right of each rectangle, and $`-1`$ at its two other corners. It subtracts the same corner contributions for the target regions and requires every resulting entry to vanish, separately for the two coordinate systems. A double prefix sum recovers multiplicity on half-open cells. Because the list is finite and each bound holds through its endpoints, the closed rectangles cover the closure. This checks gaps and overlap independently of how the proposals were found.
 
-Both primary programs use exact fractions and outward integer enclosures with unit $`2^{-200}`$. To bound $`\ln x`$, reduce $`x=2^k y`$ with $`1\le y\lt 2`$ and use $`\ln y=2\operatorname{arctanh}((y-1)/(y+1))`$. Through degree 139 the omitted tail is at most $`2(1/3)^{141}/(1-1/9)\lt 2^{-200}`$. Use the same formula at $`y=2`$ for $`\ln 2`$, reversing endpoints when multiplying by negative $`k`$. To bound $`\exp(x)`$, halve $`|x|`$ until at most $`1/8`$ and use the series through degree 42. The remaining tail is at most $`2(1/8)^{43}/43!\lt 2^{-200}`$. Repeated squaring and reciprocation recover the desired interval. Integer square root gives the lower endpoint for radicals after scaling, and adding one unit gives an upper endpoint.
+Both primary programs use exact fractions and outward integer enclosures with unit $`2^{-200}`$. To bound $`\ln x`$, reduce $`x=2^k y`$ with $`1\le y\lt 2`$ and use $`\ln y=2\mathrm{arctanh}((y-1)/(y+1))`$. Through degree 139 the omitted tail is at most $`2(1/3)^{141}/(1-1/9)\lt 2^{-200}`$. Use the same formula at $`y=2`$ for $`\ln 2`$, reversing endpoints when multiplying by negative $`k`$. To bound $`\exp(x)`$, halve $`|x|`$ until at most $`1/8`$ and use the series through degree 42. The remaining tail is at most $`2(1/8)^{43}/43!\lt 2^{-200}`$. Repeated squaring and reciprocation recover the desired interval. Integer square root gives the lower endpoint for radicals after scaling, and adding one unit gives an upper endpoint.
 
 The [verification guide](../verification/README.md) also describes how to regenerate the rational proposals and cross-check them with separate enclosure and local series calculations. The analytic tails, rectangle checks and local estimates together complete the [proof of the qubit theorem](qubit-optimum.md#completing-the-proof).

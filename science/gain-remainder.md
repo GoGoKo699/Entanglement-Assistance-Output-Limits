@@ -185,7 +185,7 @@ In (4) use $`a=p d_s`$, $`c=q d_t`$, $`d_s=\tau_s/u\in[1,2]`$ and take the two o
 1-F/H\ge c_0(z^2+w^2)\qquad (6)
 ```
 
-for an absolute $`c_0\gt 0`$. Indeed, $`F/H=(1+f(z)/z)/(2d)`$ where $`f=\operatorname{arctanh}`$ and $`d=(f(z)-f(w))/(z-w)`$, using continuous extensions. The degree-two term of $`d-(1+f(z)/z)/2`$ is $`((z+w)^2+w^2)/6`$. Higher even degrees are nonnegative. For opposite signs this follows from $`(1+t^{2j+1})/(1+t)\ge1/2`$ for $`t\ge0`$, and for equal signs it is immediate. Normalize $`p+q=1`$. Compactness gives (6) away from zero since $`F/H\to0`$ at either endpoint uniformly in $`d_s,d_t`$.
+for an absolute $`c_0\gt 0`$. Indeed, $`F/H=(1+f(z)/z)/(2d)`$ where $`f=\mathrm{arctanh}`$ and $`d=(f(z)-f(w))/(z-w)`$, using continuous extensions. The degree-two term of $`d-(1+f(z)/z)/2`$ is $`((z+w)^2+w^2)/6`$. Higher even degrees are nonnegative. For opposite signs this follows from $`(1+t^{2j+1})/(1+t)\ge1/2`$ for $`t\ge0`$, and for equal signs it is immediate. Normalize $`p+q=1`$. Compactness gives (6) away from zero since $`F/H\to0`$ at either endpoint uniformly in $`d_s,d_t`$.
 
 Put $`R=\rho\otimes\mathrm{diag}(d_s)`$ on this block and define $`W`$ by
 

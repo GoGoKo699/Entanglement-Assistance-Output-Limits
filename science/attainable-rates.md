@@ -18,7 +18,7 @@ The proof needs control of the ordinary capacity even for signal states entangle
 
 ## Channel and two estimates
 
-Let $`\sigma=\operatorname{diag}(\lambda_1,\dots,\lambda_b)\gt 0`$ be a state, $`\mu=\lambda_{\min}`$, $`R=\lambda_{\max}/\mu`$, $`m=b^2-1`$. Write $`E_{st}`$ for the output matrix units. Let $`F_1,\ldots,F_m`$ be a real orthonormal basis for the traceless Hermitian matrices in the [BKM metric](bkm_geometry.md#the-quadratic-form) $`K_\sigma`$. Use diagonal directions and the pair
+Let $`\sigma=\mathrm{diag}(\lambda_1,\dots,\lambda_b)\gt 0`$ be a state, $`\mu=\lambda_{\min}`$, $`R=\lambda_{\max}/\mu`$, $`m=b^2-1`$. Write $`E_{st}`$ for the output matrix units. Let $`F_1,\ldots,F_m`$ be a real orthonormal basis for the traceless Hermitian matrices in the [BKM metric](bkm_geometry.md#the-quadratic-form) $`K_\sigma`$. Use diagonal directions and the pair
 
 ```math
 F_{st,1}=\frac{E_{st}+E_{ts}}{\sqrt{2h(\lambda_s,\lambda_t)}},
@@ -31,12 +31,12 @@ where $`h(u,v)=(\ln u-\ln v)/(u-v)`$ with the continuous value $`h(u,u)=1/u`$. O
 
 ```math
 \begin{aligned}
-T_t(X)&=\operatorname{Tr}(X)\sigma+t\sum_{i=1}^m \operatorname{Tr}(\Gamma_i X)F_i,\\
+T_t(X)&=\mathrm{Tr}(X)\sigma+t\sum_{i=1}^m \mathrm{Tr}(\Gamma_i X)F_i,\\
 \alpha&=(2\sqrt{2b-1}+1)|t|/\sqrt{\mu}.
 \end{aligned}
 ```
 
-Write $`\mathcal R_\sigma(X)=\operatorname{Tr}(X)\sigma`$. We first compare the channel with this replacer. The order means that the difference is completely positive.
+Write $`\mathcal R_\sigma(X)=\mathrm{Tr}(X)\sigma`$. We first compare the channel with this replacer. The order means that the difference is completely positive.
 
 ```math
 (1-\alpha)\mathcal R_\sigma\le_{\mathrm{CP}} T_t\le_{\mathrm{CP}}(1+\alpha)\mathcal R_\sigma.
@@ -88,13 +88,13 @@ Conjugating the Choi matrix by the inverse square root of the replacer Choi matr
 Consider an arbitrary state on one untouched input $`A`$ and $`n`$ further input registers. Send the latter through $`T_t^{\otimes n}`$ and call their outputs $`B`$. For the resulting state $`\omega_{AB}`$ put
 
 ```math
-W=\omega_B,\qquad Y_i=\operatorname{Tr}_A[(\Gamma_i\otimes I)\omega_{AB}].
+W=\omega_B,\qquad Y_i=\mathrm{Tr}_A[(\Gamma_i\otimes I)\omega_{AB}].
 ```
 
 For any Hermitian matrix $`G\ge0`$ of size $`m`$ with entrywise real part $`I`$, set
 
 ```math
-\mathcal F_G(Y,W)=\sum_{ik}G_{ik}\operatorname{Tr}(Y_i W^{-1}Y_k^\dagger).
+\mathcal F_G(Y,W)=\sum_{ik}G_{ik}\mathrm{Tr}(Y_i W^{-1}Y_k^\dagger).
 ```
 
 All inverses act on supports. For example, if $`G=\sum_\ell g_\ell g_\ell^\dagger`$, this is the sum over $`\ell`$ of the squared Hilbert–Schmidt norms of $`(\sum_i g_{\ell i}Y_i)W^{-1/2}`$. This also defines the expression for non-Hermitian families. The bound to prove by induction on $`n`$ is
@@ -103,7 +103,7 @@ All inverses act on supports. For example, if $`G=\sum_\ell g_\ell g_\ell^\dagge
 \mathcal F_G(Y,W)\le1.
 ```
 
-For $`n=0`$, $`Y_i`$ are the real spin expectations, whose Euclidean norm is at most one by the Clifford identity. Thus the claim follows from $`\operatorname{Re}G=I`$.
+For $`n=0`$, $`Y_i`$ are the real spin expectations, whose Euclidean norm is at most one by the Clifford identity. Thus the claim follows from $`\mathrm{Re}\,G=I`$.
 
 For the induction step, consider an additional untouched input $`C`$ alongside $`A`$ and the $`n`$ outputs $`B`$. Write $`Z_j`$ and $`Y_{ij}`$ for the partial traces over $`A,C`$ weighted by $`\Gamma_j^C`$ and $`\Gamma_i^A\Gamma_j^C`$, respectively. Use $`Y_i,W`$ for the previous quantities after discarding $`C`$, and define
 
@@ -113,13 +113,13 @@ H_{ij}=Y_{ij}-Y_iW^{-1}Z_j.
 
 ### A square completion for extensions
 
-If $`W',Y'_i`$ are extensions on $`B\otimes B'`$ with partial traces $`W,Y_i`$, and $`Y'_i`$ supported on $`\operatorname{supp} W'`$, then with $`U_i=Y'_i-(Y_iW^{-1}\otimes I)W'`$,
+If $`W',Y'_i`$ are extensions on $`B\otimes B'`$ with partial traces $`W,Y_i`$, and $`Y'_i`$ supported on $`\mathrm{supp}\,W'`$, then with $`U_i=Y'_i-(Y_iW^{-1}\otimes I)W'`$,
 
 ```math
 \mathcal F_G(Y',W')-\mathcal F_G(Y,W)=\mathcal F_G(U,W').
 ```
 
-The cross terms vanish since $`\operatorname{Tr}_{B'}U_i=0`$. The stated support condition holds for every physical extension here, by positivity of the underlying states. In particular a null vector of a marginal is annihilated by every matrix obtained by weighting the traced-out subsystem.
+The cross terms vanish since $`\mathrm{Tr}_{B'}U_i=0`$. The stated support condition holds for every physical extension here, by positivity of the underlying states. In particular a null vector of a marginal is annihilated by every matrix obtained by weighting the traced-out subsystem.
 
 ### Measuring one generator
 
@@ -145,7 +145,7 @@ Y'_i&=Y_i\otimes\sigma+t\sum_j Y_{ij}\otimes F_j.
 The residuals become $`U_i=t\sum_j H_{ij}\otimes F_j`$. The completely positive comparison gives $`W'\ge(1-\alpha)W\otimes\sigma`$. For any complex coefficients $`a_j`$ and $`D=\sum_j a_j F_j`$,
 
 ```math
-\operatorname{Tr}(D\sigma^{-1}D^\dagger)
+\mathrm{Tr}(D\sigma^{-1}D^\dagger)
 \le \mu^{-1}\lVert D\rVert_2^2\le R K_\sigma(D)
 =R\sum_j |a_j|^2.
 ```
@@ -182,7 +182,7 @@ Take the matrix
 G_{ik}=2\sum_{s,t}a(\lambda_t,\lambda_s)(F_i)_{st}\overline{(F_k)_{st}}.
 ```
 
-It is positive semidefinite. Hermiticity and BKM orthonormality give $`\operatorname{Re}G=I`$ by swapping $`s,t`$. In a $`W`$ eigenbasis with positive eigenvalues $`p_k`$, apply the displayed scalar inequality to the entries of the Hermitian matrix $`V=\sum_iY_i\otimes F_i`$. Swapping both pairs of indices identifies the two terms. The result is
+It is positive semidefinite. Hermiticity and BKM orthonormality give $`\mathrm{Re}\,G=I`$ by swapping $`s,t`$. In a $`W`$ eigenbasis with positive eigenvalues $`p_k`$, apply the displayed scalar inequality to the entries of the Hermitian matrix $`V=\sum_iY_i\otimes F_i`$. Swapping both pairs of indices identifies the two terms. The result is
 
 ```math
 \begin{aligned}
