@@ -35,10 +35,10 @@ Prescribe the ordinary capacity $`C=r_b\gt0`$ in nats per use. At effective outp
 
 For example, at $`C=1/(b^2\ln b)`$ a PPT channel can deliver $`C_E\sim2/\ln b`$. At that same ordinary rate every measure-and-prepare channel has gain $`o(b^2)`$. Both classes allow unlimited preshared entanglement.
 
-**How close to the optimum?** Let $`J`$ be the supremum of the gain in the chosen class at exactly $`b`$ and $`r_b`$, allowing any finite sender. For $`L=\ln(1/(b^q r_b))\to\infty`$, the [additive loss](science/rate-loss.md) satisfies
+**How close to the optimum?** Let $`J_{b,\mathcal A}(r_b)`$ be the supremum of the gain in the chosen class $`\mathcal A`$ at exactly $`b`$ and $`r_b`$, allowing any finite sender. For $`L=\ln(1/(b^q r_b))\to\infty`$, the [additive loss](science/rate-loss.md) satisfies
 
 ```math
- 1+G_b-J=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
+ 1+G_b-J_{b,\mathcal A}(r_b)=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
 ```
 
 The added one leaves losses below unit scale unresolved. For fixed $`D\gt0`$, requiring gain at least $`W_b-D`$ among channels defining $`G_b`$ puts the [supremum of each rate](science/rate-loss.md#a-fixed-additive-window) at $`\exp[-\Theta_D(b^2\ln^2 b)]`$.

@@ -332,10 +332,10 @@ h(pu,qv)\le\frac{a(u,v)}p+\frac{a(v,u)}q .
 Take the matrix
 
 ```math
-G_{ik}=2\sum_{s,t}a(\lambda_t,\lambda_s)(F_i)_{st}\overline{(F_k)_{st}}.
+G_{ik}=2\sum_{s,t}a(\lambda_t,\lambda_s)(F_i)_{st}(F_k)_{ts}.
 ```
 
-It is positive semidefinite. Hermiticity and BKM orthonormality give $`\mathrm{Re}\,G=I`$ by swapping $`s,t`$. In a $`W`$ eigenbasis with positive eigenvalues $`p_k`$, apply the displayed scalar inequality to the entries of the Hermitian matrix $`V=\sum_iY_i\otimes F_i`$. Swapping both pairs of indices identifies the two terms. The result is
+Hermiticity makes the last factor the complex conjugate of $`(F_k)_{st}`$, so $`G`$ is positive semidefinite. BKM orthonormality gives $`\mathrm{Re}\,G=I`$ by swapping $`s,t`$. In a $`W`$ eigenbasis with positive eigenvalues $`p_k`$, apply the displayed scalar inequality to the entries of the Hermitian matrix $`V=\sum_iY_i\otimes F_i`$. Swapping both pairs of indices identifies the two terms. The result is
 
 ```math
 \begin{aligned}

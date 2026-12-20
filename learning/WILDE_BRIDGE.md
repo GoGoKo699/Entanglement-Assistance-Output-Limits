@@ -371,10 +371,10 @@ D_{\mathrm{Ber}}(e^{C_E}/b\Vert 1/b)\le\chi,
 
 Substitute $`\chi\le r_b`$ to obtain $`C_E/C\le b\sqrt{2(b-1)\ln b}=o(b^2)`$. The PPT examples must therefore have entangled Choi states for all large $`b`$, since a separable Choi state would give a measure-and-prepare channel. More generally the square-root bound alone gives $`C=O(b^{-3})`$ for measure-and-prepare channels at leading coefficient two. The [strict limit](../science/attainable-rates.md#why-the-cubic-threshold-is-strict) $`b^3C\to0`$ uses the spectral estimate of [M31](MILESTONES.md#m31) and separability on the output levels of small weight.
 
-**How much gain does a prescribed rate cost?** Let $`J`$ be the supremum of the gain in the chosen class at effective dimension exactly $`b`$ and $`C=r_b`$, allowing any finite sender. Keep the unrestricted benchmark $`G_b`$ from step 8. For $`L=\ln(1/(b^q r_b))\to\infty`$, the [loss law](../science/rate-loss.md) gives
+**How much gain does a prescribed rate cost?** Let $`J_{b,\mathcal A}(r_b)`$ be the supremum of the gain in the chosen class $`\mathcal A`$ at effective dimension exactly $`b`$ and $`C=r_b`$, allowing any finite sender. Keep the unrestricted benchmark $`G_b`$ from step 8. For $`L=\ln(1/(b^q r_b))\to\infty`$, the [loss law](../science/rate-loss.md) gives
 
 ```math
-1+G_b-J=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
+1+G_b-J_{b,\mathcal A}(r_b)=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
 ```
 
 The added one leaves losses below unit scale unresolved. For $`r_b=b^{-q-1}`$, substitute $`L=\ln b`$ to see a loss of order $`b^2(\ln\ln b)^2/\ln b`$. It grows even as the gain divided by $`b^2`$ tends to two. Requiring gain at least $`W_b-1`$ forces $`\ln(1/C)=\Omega(b^2(\ln b)^2)`$. A [measure-and-prepare construction](../science/gain-remainder.md#rates-within-a-fixed-additive-window) matches that order.

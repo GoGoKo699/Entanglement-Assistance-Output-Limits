@@ -560,10 +560,10 @@ If $`2m\lt r`$, add independent perturbations of arbitrarily small nonzero size.
 
 **Central question** · How much gain does a prescribed rate cost, and when can the loss stay bounded?
 
-**Understanding target** · Let $`J`$ be the supremum of the gain at effective dimension exactly $`b`$ and $`C=r_b\gt0`$ in the chosen class, allowing any finite sender. Take $`q=2`$ for all channels or those with positive partial transpose (PPT), and $`q=3`$ for measure-and-prepare channels. With $`L=\ln(1/(b^q r_b))\to\infty`$, count pairs of shifted log eigenvalues at each distance scale. Explain how integrating the savings in M31 gives the lower bound in
+**Understanding target** · Let $`J_{b,\mathcal A}(r_b)`$ be the supremum of the gain at effective dimension exactly $`b`$ and $`C=r_b\gt0`$ in the chosen class $`\mathcal A`$, allowing any finite sender. Take $`q=2`$ for all channels or those with positive partial transpose (PPT), and $`q=3`$ for measure-and-prepare channels. With $`L=\ln(1/(b^q r_b))\to\infty`$, count pairs of shifted log eigenvalues at each distance scale. Explain how integrating the savings in M31 gives the lower bound in
 
 ```math
-1+G_b-J=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
+1+G_b-J_{b,\mathcal A}(r_b)=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
 ```
 
 **Dependencies and story role** · M21, M27, M29, M31. The benchmark $`G_b`$ is unrestricted in every class. The added one leaves losses below unit scale unresolved.
