@@ -105,7 +105,7 @@ For $`b\ge2`$, define $`G_b`$ as the supremum of $`C_E/C`$ over $`C\gt0`$, arbit
 
 The [exact qubit optimum](qubit-optimum.md) is $`G_2=\ln(4/3)/[(5/3)\ln2-\ln3]`$. For [commuting outputs](sharp_examples.md#commuting-outputs-give-a-linear-law) the supremum is between $`b-1`$ and $`b`$.
 
-The [rate corollary](quadratic-output.md#the-rate-cost-of-approaching-two) and [matching construction](attainable-rates.md) characterize positive ordinary rates for approaching the leading coefficient. The condition is $`C=o(b^{-2})`$ and then $`C_E=o(1)`$. Within the class defining $`G_b`$, requiring $`C_E/C\ge W_b-D`$ with fixed $`D\gt0`$ gives the [smaller rate scale](gain-remainder.md#rates-within-a-fixed-additive-window) $`\exp[-\Theta_D(b^2\ln^2 b)]`$ for the supremum of each rate.
+For effective dimension exactly $`b`$, prescribe the positive ordinary capacity $`C=r_b`$ for all sufficiently large $`b`$. The [rate thresholds](attainable-rates.md) characterize when $`C_E/(b^2 C)\to2`$. General channels and channels with positive partial transpose require and attain $`r_b=o(b^{-2})`$. Measure-and-prepare channels require and attain $`r_b=o(b^{-3})`$. In each case $`C_E=o(1)`$ and $`b^2g_b`$ input dimensions suffice for any $`g_b\to\infty`$. The [additive loss theorem](rate-loss.md) allows arbitrary finite senders. Within the class defining $`G_b`$, imposing $`C_E/C\ge W_b-D`$ for fixed $`D\gt0`$ gives the [rate scale](rate-loss.md#a-fixed-additive-window) $`\exp[-\Theta_D(b^2\ln^2 b)]`$ for the supremum of each rate.
 
 ## Joint-dimension and weak-signal results
 

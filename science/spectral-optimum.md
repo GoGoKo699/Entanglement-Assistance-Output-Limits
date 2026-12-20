@@ -277,4 +277,6 @@ Use all $`m=\binom b2`$ pairs and $`a=m+1`$ with a normalized geometric spectrum
 
 Thus a sequence of finite channels reaches the leading coefficient with vanishing shared entropy per use. The smallest output eigenvalue, and hence the ordinary rate in this example, decreases faster than any inverse polynomial.
 
-The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) shows which part of this decay is unavoidable. Every sequence reaching the leading coefficient has $`C=o(b^{-2})`$ and $`C_E=o(1)`$. The faster decay above is a feature of this construction. With unrestricted sender dimension, [every positive ordinary rate sequence](attainable-rates.md) satisfying $`C=o(b^{-2})`$ is attainable at leading coefficient two.
+The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) shows which part of this decay is unavoidable. Every sequence reaching the leading coefficient has $`C=o(b^{-2})`$ and $`C_E=o(1)`$. The faster decay above is a feature of this construction.
+
+With at most $`b^2g_b`$ input dimensions for any $`g_b\to\infty`$, [every positive rate sequence](attainable-rates.md) satisfying $`C=o(b^{-2})`$ is attainable at leading coefficient two. Measure-and-prepare channels require and attain $`C=o(b^{-3})`$.

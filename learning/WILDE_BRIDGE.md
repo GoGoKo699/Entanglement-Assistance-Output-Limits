@@ -324,7 +324,7 @@ For general $`b\ge2`$, let $`G_b`$ denote the supremum over all signal strengths
 2b^2-b-1\le G_b\le2b^2-2 .
 ```
 
-Thus $`G_b/b^2\to2`$. Step 10 sharpens the upper estimate. The [shared-vector construction](../science/spectral-optimum.md#reaching-the-leading-coefficient-two) needs only $`1+\binom b2`$ input dimensions to reach the leading coefficient.
+Thus $`G_b/b^2\to2`$. Step 10 sharpens the upper estimate. The [shared-vector construction](../science/spectral-optimum.md#reaching-the-leading-coefficient-two) needs only $`1+\binom b2`$ input dimensions to reach the leading coefficient when we can choose the rate.
 
 ### 9. Charge the shared Schmidt entropy
 
@@ -353,10 +353,31 @@ The ratio is $`5.079759\ldots`$. The [qubit proof](../science/qubit-optimum.md) 
 
 **How close to optimal?** For larger outputs set $`W_b=2b^2-b-1`$. The [sharper proof](../science/gain-remainder.md) keeps the positive matrix in a spectral integral for the entropy comparison of step 4. It shows that $`G_b-W_b`$ stays bounded by an absolute constant. The exact values remain open for $`b\ge3`$.
 
-For positive ordinary capacity and output support of dimension at most $`b`$, compare two targets as $`b`$ grows. Here the rates are in nats per use.
+**Prescribe the ordinary rate.** Fix effective output dimension $`b`$ and ask for $`C=r_b\gt0`$ nats per use exactly for all sufficiently large $`b`$, with $`C_E/(b^2 C)\to2`$. A channel has positive partial transpose (PPT) if transposing its output still gives a completely positive map. A measure-and-prepare channel breaks entanglement with every reference. Both restrictions apply to the channel. Alice and Bob may still share arbitrary entanglement.
 
-- A gain of at least $`W_b-1`$ forces $`\ln(1/C)=\Omega(b^2(\ln b)^2)`$. A [measure-and-prepare construction](../science/gain-remainder.md#rates-within-a-fixed-additive-window) matches this order.
-- For $`C_E/(b^2 C)\to2`$, the necessary condition from step 6 is [also sufficient](../science/attainable-rates.md) with unrestricted finite input dimension. For example, one can prescribe $`C=1/(b^2\ln b)`$ for all large $`b`$ and get $`C_E\sim2/\ln b`$. The proof bounds the ordinary rate even when the sender entangles signals across channel uses.
+| Channel class | [Necessary and sufficient condition](../science/attainable-rates.md) | Threshold exponent $`q`$ |
+|---|---|---|
+| All channels or PPT channels | $`b^2r_b\to0`$ | 2 |
+| Measure-and-prepare channels | $`b^3r_b\to0`$ | 3 |
+
+In each class Alice can use $`a\le b^2g_b`$ for any prescribed $`g_b\to\infty`$. Step 7 forces $`a\ge(1/6-o(1))b^2`$. Whether $`O(b^2)`$ suffices for every allowed sequence remains open. To tune $`C`$ exactly, the proof bounds the Holevo information per use for every block length and varies the signal continuously. The chosen purification costs $`\log_2\binom b2+o(1)`$ ebits per use to achieve the leading assisted rate by step 9.
+
+**Try $`r_b=1/(b^2\ln b)`$.** Take $`g_b=\ln\ln b`$. A PPT channel can give $`C_E\sim2/\ln b`$ with $`a\le b^2\ln\ln b`$. For measure-and-prepare channels a [test on product vectors](../science/attainable-rates.md#a-finite-bound-from-separability) gives two bounds using the binary divergence from step 2,
+
+```math
+D_{\mathrm{Ber}}(e^{C_E}/b\Vert 1/b)\le\chi,
+\qquad C_E\le\sqrt{2(b-1)\chi}.
+```
+
+Substitute $`\chi\le r_b`$ to obtain $`C_E/C\le b\sqrt{2(b-1)\ln b}=o(b^2)`$. The PPT examples must therefore have entangled Choi states for all large $`b`$, since a separable Choi state would give a measure-and-prepare channel. More generally the square-root bound alone gives $`C=O(b^{-3})`$ for measure-and-prepare channels at leading coefficient two. The [strict limit](../science/attainable-rates.md#why-the-cubic-threshold-is-strict) $`b^3C\to0`$ uses the spectral estimate of [M31](MILESTONES.md#m31) and separability on the output levels of small weight.
+
+**How much gain does a prescribed rate cost?** Let $`J_{b,\mathcal A}(r_b)`$ be the supremum of the gain in the chosen class $`\mathcal A`$ at effective dimension exactly $`b`$ and $`C=r_b`$, allowing any finite sender. Keep the unrestricted benchmark $`G_b`$ from step 8. For $`L=\ln(1/(b^q r_b))\to\infty`$, the [loss law](../science/rate-loss.md) gives
+
+```math
+1+G_b-J_{b,\mathcal A}(r_b)=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
+```
+
+The added one leaves losses below unit scale unresolved. For $`r_b=b^{-q-1}`$, substitute $`L=\ln b`$ to see a loss of order $`b^2(\ln\ln b)^2/\ln b`$. It grows even as the gain divided by $`b^2`$ tends to two. Requiring gain at least $`W_b-1`$ forces $`\ln(1/C)=\Omega(b^2(\ln b)^2)`$. A [measure-and-prepare construction](../science/gain-remainder.md#rates-within-a-fixed-additive-window) matches that order.
 
 ## Connect this bridge to the project map
 

@@ -14,7 +14,7 @@ In particular $`G_b=2b^2-b+O(1)`$. Both upper bounds hold already for $`C_E/\eta
 
 The [logarithmic rate bound](quadratic-output.md) gives the upper bound $`W_b+b-1`$. To reduce this gap, we keep a positive matrix in the entropy estimate. Its sign immediately saves a fraction of the diagonal contribution. If many output levels lie within a factor of two of one another, near equality would force approximately anticommuting observables. The resulting sign change contradicts positivity. For isolated levels, a derivative estimate uses the strict inequality available on separated pairs.
 
-Counting the separated pairs gives a [matching rate law](#rates-within-a-fixed-additive-window) for a fixed additive loss from $`W_b`$. The [rate law for a vanishing relative loss](attainable-rates.md) covers a wider range of gains.
+Counting the separated pairs at every distance scale gives the [loss at a prescribed rate](rate-loss.md), including the [fixed additive window](#rates-within-a-fixed-additive-window). The comparable-level lemma alone supplies the spectral input for the [leading rate thresholds](attainable-rates.md).
 
 ## A positive entropy test
 
@@ -362,51 +362,4 @@ Combining (12) with (5) proves Theorem 1. Both upper envelopes increase with $`b
 
 The supremum of $`C_E`$ has the same exponential order. Measure-and-prepare channels attain the lower estimate.
 
-### Bounded occupancy of spectral intervals
-
-For large $`b`$ the support has dimension $`b`$ by (5), and the [large-radius estimate](#one-center-for-every-coordinate) is too small. Since $`C_E/\eta\ge W_b-D`$, (12) bounds both sums by constants depending only on $`D`$. Every bin consequently has $`O_D(1)`$ levels, including the small bins. Any interval of length $`16`$ in the sorted log spectrum $`x_s=\ln\tau_s`$ intersects at most $`26`$ bins, so it contains $`O_D(1)`$ points. Write $`T=x_b-x_1`$.
-
-### Counting distances
-
-For each integer $`k`$ between a sufficiently large constant $`k_D`$ and $`b/2`$, all distances $`x_{s+k}-x_s`$ are at least $`16`$ and at least $`c_D k`$ by the occupancy bound. Their sum is at most $`kT`$ by telescoping. At least $`b/4`$ distances at each such $`k`$ are at most $`4kT/b`$. Consequently
-
-```math
-O_D(1)\ge\sum_{\ell_{st}\ge16,\ s\lt t}\frac{\ln\ell_{st}}{\ell_{st}}
-\ \ge\ \mathrm{const}_D\,\frac{b^2}{T}
-\sum_{k=k_D}^{\lfloor b/2\rfloor}\frac{\ln k}{k}.
-```
-
-Hence $`T=\Omega_D(b^2\ln^2 b)`$. Since $`\eta/3\le\tau_s\le1`$, $`\eta\le3e^{-T}`$. Also $`C_E\le2b^2\eta`$ and $`C\le C_E`$, giving the required upper bounds.
-
-### A matching family at nonzero signal
-
-Choose constants $`A,B\ge1`$, set $`a=B b(1+\ln b)^2`$, and use a normalized geometric output spectrum with adjacent log spacing $`a`$. Use the [full Clifford construction](spectral-optimum.md#attainment-at-every-fixed-spectrum), orienting each pair from the smaller eigenvalue to the larger. Use the matching output directions, Schmidt weights $`(p,1-p)`$ with odds $`z=A b^2`$, $`p=z/(1+z)`$, and a maximally mixed extra register. Its quadratic gain score $`S`$ includes $`b-1`$ diagonal units. For a pair $`k`$ steps apart its contribution is
-
-```math
-4p\,\frac{1-e^{-ka}}{1-ze^{-ka}}\left(1-\frac{\ln z}{ka}\right)
-\ \ge\ 4p\left(1-\frac{\ln z}{ka}\right)
-```
-
-for large $`b`$. There are $`b-k`$ such pairs. Since $`W_b=(b-1)+4\binom{b}{2}`$ and $`\sum_{k=1}^{b-1}1/k\le1+\ln b`$,
-
-```math
-\begin{aligned}
-W_b-S&\le 2b(b-1)(1-p)+\frac{4b\ln z}{a}(1+\ln b)\\
-&\le 2/A+4(\ln A+2)/B.
-\end{aligned}
-```
-
-Let $`N=b^2-1`$, $`\lambda_{\min}`$ be the least baseline eigenvalue and $`t=\lambda_{\min}/(A b^2 N)`$. Measure $`(I\pm\Gamma_j)/(2N)`$ and prepare $`\sigma\pm Nt F_j`$, where $`\Gamma_j`$ are the Clifford generators and $`F_j`$ are traceless $`K_\sigma`$-orthonormal directions. Since $`h(u,v)\ge1`$ on the spectrum, $`\Vert F_j\Vert\le\Vert F_j\Vert_2\le1`$. Thus each preparation is between $`(1-\alpha)\sigma`$ and $`(1+\alpha)\sigma`$ for $`\alpha=1/(A b^2)`$. Tensor with the positive unnormalized reference state conditional on the measurement outcome and sum. This gives
-
-```math
-(1-\alpha)\rho\otimes\sigma\le P\le(1+\alpha)\rho\otimes\sigma
-```
-
-uniformly in the Schmidt weights. The product input marginal above has zero generator expectations, so $`P_B=\sigma`$. All single outputs have squared $`K_\sigma`$ distance at most $`t^2`$ from $`\sigma`$ by anticommutation. Opposite eigenstates of one generator attain that radius about their average. The [Hessian estimates](bkm_geometry.md#relative-entropy-and-its-quadratic-upper-bound) and additivity for these channels give
-
-```math
-\frac{t^2}{2(1+\alpha)}\le C=\eta\le\frac{t^2}{2(1-\alpha)},\qquad
-\frac{C_E}{C}\ge S\,\frac{1-\alpha}{1+\alpha}.
-```
-
-Since $`S\le W_b\le 2b^2`$, the finite-signal loss is at most $`2\alpha S\le4/A`$. Choose $`A,B`$ so the total loss is below $`D`$. Since $`\lambda_{\min}\ge e^{-(b-1)a}/b`$, we have $`\ln(1/t)=O_D(b^2(\ln b)^2)`$. The ordinary lower bound and $`C_E\ge C`$ prove the lower estimate for both suprema.
+**Proof.** The [quantitative loss theorem](rate-loss.md) uses (12) above to bound the loss at a prescribed rate. Its [fixed-window corollary](rate-loss.md#a-fixed-additive-window) gives both directions of this theorem, with the construction recovering all diagonal directions. The benchmark here is $`W_b`$, whose distance from $`G_b`$ is bounded by Theorem 1.

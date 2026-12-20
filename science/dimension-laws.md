@@ -41,7 +41,7 @@ The [rate bound](quadratic-output.md#the-rate-cost-of-approaching-two) also give
 b^2 C\to0,\quad C_E\to0,\quad \chi/C\to1 .
 ```
 
-This holds even when the sender dimension and the output spectrum vary with $`b`$. Conversely, every prescribed positive sequence $`r_b=o(b^{-2})`$ is [achievable](attainable-rates.md) as the ordinary rate along such a sequence for all sufficiently large $`b`$.
+This holds even when the sender dimension and the output spectrum vary with $`b`$. Conversely, [every prescribed positive sequence](attainable-rates.md) $`r_b=o(b^{-2})`$ is attainable as $`C=r_b`$ eventually, even with positive partial transpose and input dimension at most $`b^2g_b`$ for any $`g_b\to\infty`$. For measure-and-prepare channels the exact condition tightens to $`r_b=o(b^{-3})`$.
 
 ## A linear bound from Schmidt pairs
 

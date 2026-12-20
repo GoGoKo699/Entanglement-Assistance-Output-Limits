@@ -28,8 +28,8 @@ Run with assertions enabled. The runner stops on the first failure. It runs 15 n
 | [Spectral optimum](check_spectra.py) | Reconstruct joint curvatures and evaluate a finite-rate example at high precision | Four Clifford examples and five shared-vector examples |
 | [Arbitrary blocks](check_blocks.py) | Enumerate the random measurement records and check entropy estimates | 12 conditioning tests on two or three uses, plus 18 Clifford tests |
 | [Positive entropy test](check_entropy_test.py) | Test the integral, directional derivative and block commutator | 54 noncommuting instances and 12 block identities |
-| [Gain and fixed loss](check_gain.py) | Test separated pairs, pinching and the geometric construction | 143 derivative tests, 200 binary examples and six output dimensions |
-| [Attainable rates](check_attainable.py) | Check the annihilator norm, assisted signal, flag residuals and complex Gram bound | Two output dimensions, four assisted scores and 24 three-use tests |
+| [Gain and fixed loss](check_gain.py) | Test separated pairs, pinching, rescaled divergence and the fixed-window loss | 143 derivative tests, 200 binary examples and six output dimensions |
+| [Attainable rates](check_attainable.py) | Check binary equality, both Choi orientations, measurement effects, assisted scores and conditional bounds | Output dimensions 2 through 4, four channels and 24 three-use tests |
 
 ## Qubit proof certificates
 
@@ -69,6 +69,14 @@ For the [output bound](../science/quadratic-output.md), the code takes the radiu
 The [rate checks](check_rate.py) use a four-phase measurement channel with analytically known Holevo radius. The two opposite balanced input states achieve that radius. The code computes the joint state independently by summing the prepared states and by applying the channel to a matrix entry. It checks that unused reference and output dimensions drop out before the shift. Depolarizing channels test both branches of the theorem. The high-precision scalar inputs check the threshold and the consequences of a small deficit without assuming the corresponding ratios can all be realized.
 
 The [spectral checks](../science/spectral-optimum.md) use direct joint matrices in small dimensions. For the larger shared-vector examples they diagonalize a representative block at 75-digit precision and use its multiplicity. At output dimension 64 the calculated mutual information divided by the ordinary capacity upper bound is about 2233.79. This is a lower bound on the gain of that channel.
+
+## Prescribed rates
+
+The [threshold checks](../science/attainable-rates.md) recover equality in the binary bound for the transpose-depolarizing channel. For complex rectangular matrices they reconstruct the Choi matrix from all fourth-root phase outcomes and check the upper off-diagonal block before and after transposing the output. The qutrit example includes a pair with equal joint eigenvalues. The [signed Clifford construction](../science/rate-loss.md) adds one unit of curvature per diagonal direction. Both constructions are tested on opposite signals and a nonuniform purified input. For each Choi orientation the checks bound both extreme eigenvalues relative to the replacer.
+
+The [loss checks](check_gain.py) compare the pair formula with the unexpanded entropy curvature for a geometric spectrum. They include the diagonal terms and the relative error at the end of the tuning interval. At six dimensions the resulting lower estimate on gain exceeds $`W_b-1`$. The converse tests check the entropy cost of pinching and the divergence bound after rescaling the light block.
+
+For each channel, six seeded entangled inputs test the flag and transmission residuals, complex Gram bound and final conditional divergence. A singular example verifies the square completion with right support. A second example violates the support condition and gives a score change of −1 and a residual score of 1.
 
 ## Block coding
 
