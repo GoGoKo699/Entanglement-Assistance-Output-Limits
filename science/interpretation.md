@@ -18,7 +18,7 @@ For [commuting outputs](sharp_examples.md#commuting-outputs-give-a-linear-law) t
 
 ## How large must the sender be?
 
-At prescribed dimensions $`a,b\ge2`$ the largest gain has order $`\min\{a,b^2-1\}`$. An input dimension of order $`b^2`$ is necessary for quadratic gain. For the full leading coefficient, [one input vector shared across all pairs](spectral-optimum.md#reaching-the-leading-coefficient-two) suffices with $`1+\binom b2`$ input dimensions.
+At prescribed dimensions $`a,b\ge2`$ the largest gain has order $`\min\{a,b^2-1\}`$. An input dimension of order $`b^2`$ is necessary for quadratic gain. For the full leading coefficient at particular very small rates, [one input vector shared across all pairs](spectral-optimum.md#reaching-the-leading-coefficient-two) suffices with $`1+\binom b2`$ input dimensions.
 
 When the image varies along only $`r`$ independent real directions the sharp order becomes $`\min\{a,r\}`$. For example, at fixed $`r`$ one can enlarge the output support indefinitely without making the ratio unbounded. The [affine bound](dimension-laws.md#the-affine-bound-by-an-optimized-correction) controls all signal strengths.
 
@@ -45,13 +45,23 @@ The [finite example at dimension 64](spectral-optimum.md#a-polynomial-ordinary-r
 
 ### Two kinds of near-optimal gain
 
-If the target is $`C_E/(b^2 C)\to2`$, the only restriction on the positive ordinary rate sequence is $`C=o(b^{-2})`$. For example, choose $`C=1/(b^2\ln b)`$. The [prescribed-rate construction](attainable-rates.md) gives $`C_E\sim 2/\ln b`$ using $`2^{b^2-1}`$ input dimensions. Its proof allows arbitrary input entanglement across uses.
+**Reach the leading coefficient.** When the ordinary rate is free to vary, measure-and-prepare channels already reach $`C_E/(b^2 C)\to2`$. Now prescribe $`C=1/(b^2\ln b)`$. A channel whose Choi matrix has positive partial transpose (PPT) can deliver $`C_E\sim2/\ln b`$. If that Choi matrix were separable, the [finite bound](attainable-rates.md#a-finite-bound-from-separability) would give
 
-If instead the gain must reach $`W_b-D`$ for fixed $`D\gt0`$ and effective output dimension at most $`b`$, the [largest rates](gain-remainder.md#rates-within-a-fixed-additive-window) have scale $`\exp[-\Theta_D(b^2\ln^2 b)]`$. Nearly every coherence pair must contribute close to its upper bound. This forces the output spectrum to span many scales and the signal to be extremely small. The result concerns the explicit benchmark $`W_b`$. Its difference from the true optimum is only known to be bounded as $`b`$ grows.
+```math
+ C_E\le\sqrt{2(b-1)C}=o(1/\ln b).
+```
+
+Thus the PPT examples have entangled Choi states for all large $`b`$. The distinction concerns what happens to entanglement sent through the channel. Preshared entanglement is unlimited in both comparisons.
+
+The [exact thresholds](attainable-rates.md) are $`C=o(b^{-2})`$ for general and PPT channels and $`C=o(b^{-3})`$ for measure-and-prepare channels. All three constructions can match the chosen capacity exactly with at most $`b^2 g_b`$ input dimensions for any $`g_b\to\infty`$. The proof controls arbitrary block lengths, including inputs entangled across uses.
+
+**Control the additive loss.** Prescribe $`C=b^{-3}`$ for a PPT channel. The leading coefficient is attainable, yet even the [best gain at this rate](rate-loss.md) falls short of $`G_b`$ by order $`b^2(\ln\ln b)^2/\ln b`$. This loss grows without bound. A rate constraint limits the range of log eigenvalues available to a positive fraction of the output levels. Counting pairs at each separation shows how much their combined contribution must fall short.
+
+To stay within fixed $`D\gt0`$ of $`W_b`$ from below, the [largest rates](rate-loss.md#a-fixed-additive-window) have scale $`\exp[-\Theta_D(b^2\ln^2 b)]`$. The difference between $`W_b`$ and the true optimum is only known to be bounded as $`b`$ grows.
 
 ## Open questions
 
 - What is $`G_b`$ for each fixed $`b\ge3`$? The first interval is $`14\le G_3\le15.125`$. The [qubit optimum](qubit-optimum.md) shows that a finite signal can beat the weak-signal benchmark. Does it do so for a qutrit?
-- Can every positive ordinary rate sequence $`o(b^{-2})`$ at leading coefficient two be achieved with polynomial input dimension or with measure-and-prepare channels?
+- In each channel class, can [every allowed rate sequence](attainable-rates.md#can-a-constant-times-the-square-of-the-output-dimension-suffice) reach leading coefficient two with $`O(b^2)`$ input dimensions?
 - What are the best global numerical coefficients for the input dimension and affine dimension?
 - Which channel directions admit a one-letter formula for the entire regularized finite-budget curve? The uniform weak-signal calculation still contains a supremum over block lengths.

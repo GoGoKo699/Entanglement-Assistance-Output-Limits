@@ -27,9 +27,9 @@ The coding theorems give $`\chi(T)\le C(T)`$.
 
 For $`a,b\ge2`$, the supremum of $`C_E/C`$ at fixed dimensions, allowing all output images, has order $`\min\{a,b^2-1\}`$ at every aspect ratio. With unrestricted finite input dimension and effective output dimension at most $`b`$, the [spectral examples](../science/spectral-optimum.md) give the lower bound $`G_b\ge2b^2-b-1`$ on the supremum. The right side is the exact supremum in the weak-signal problem over full-rank baselines. The global upper estimate fixes the linear term in $`G_b=2b^2-b+O(1)`$. The exact value remains open for each $`b\ge3`$. Ratios exclude replacers, for which all three information quantities vanish.
 
-The [rate theorem](../science/quadratic-output.md#the-rate-cost-of-approaching-two) retains a logarithm in the comparison. In nats per use, $`C_E\le 2\ln(1+(b^2-1)\chi)`$. This forces $`b^2C\to0`$ and $`C_E\to0`$ whenever $`C_E/(b^2C)\to2`$. With unrestricted finite input, the [attainable-rate construction](../science/attainable-rates.md) realizes every prescribed positive ordinary rate sequence $`o(b^{-2})`$ at this leading coefficient.
+The [logarithmic bound](../science/quadratic-output.md#the-rate-cost-of-approaching-two) gives $`C_E\le2\ln(1+(b^2-1)\chi)`$ in nats per use. It forces $`b^2C\to0`$ and $`C_E\to0`$ whenever $`C_E/(b^2C)\to2`$. The [rate thresholds](../science/attainable-rates.md) prove sufficiency even for PPT channels and give the stricter condition $`b^3C\to0`$ for measure-and-prepare channels. The latter converse uses [Choi separability](#hsr2003) on a subset of output levels. All three classes can reach the leading gain at every allowed rate with at most $`b^2g_b`$ input dimensions for any $`g_b\to\infty`$.
 
-A [fixed additive window](../science/gain-remainder.md#rates-within-a-fixed-additive-window) imposes a stronger requirement. For fixed $`D\gt0`$, output support dimension at most $`b`$, $`C\gt0`$ and $`C_E/C\ge W_b-D`$, the supremum of each rate is $`\exp[-\Theta_D(b^2(\ln b)^2)]`$. Measure-and-prepare channels suffice for the lower estimate.
+The [additive loss theorem](../science/rate-loss.md) counts pairs of output levels at all logarithmic separations. It includes the [fixed window](../science/rate-loss.md#a-fixed-additive-window) at gain at least $`W_b-D`$ for fixed $`D\gt0`$. Among channels of positive capacity and output support dimension at most $`b`$ meeting that target, the supremum of each rate is $`\exp[-\Theta_D(b^2(\ln b)^2)]`$. Measure-and-prepare channels suffice for the lower estimate.
 
 Section 4.5 of [Belzig's thesis](#belzig2023), printed page 132, discusses a proposed upper bound $`2(b+1)`$ in terms of the output dimension. With unrestricted sender dimension this cannot hold for $`b\ge3`$, since $`2b^2-b-1>2(b+1)`$. The construction uses a larger sender, so this observation makes no claim for square channels.
 
@@ -171,6 +171,14 @@ Alexander S. Holevo, “On Entanglement-Assisted Classical Capacity,” *Journal
 
 Equations (23)–(26) and the subsequent discussion cover the two depolarizing limits. The exact endpoint formulas yield the more precise expansion $`2b+4/3-4/(9b)+O(b^{-2})`$. The paper's $`2(b+1)`$ describes the leading multiplicative growth.
 
+<a id="hsr2003"></a>
+
+### Horodecki, Shor and Ruskai — Entanglement-breaking channels
+
+Michał Horodecki, Peter W. Shor and Mary Beth Ruskai, “Entanglement Breaking Channels,” *Reviews in Mathematical Physics* **15**, 629–641 (2003). [DOI: 10.1142/S0129055X03001709](https://doi.org/10.1142/S0129055X03001709). [arXiv:quant-ph/0302031](https://arxiv.org/abs/quant-ph/0302031).
+
+Theorem 4 gives the equivalence with a separable Choi state and with a measure-and-prepare representation. For unequal dimensions, write the unnormalized Choi matrix in output-first order as $`\sum_i\sigma_i\otimes F_i^{\mathsf T}`$, normalizing the output factors to states. Trace preservation gives $`\sum_iF_i=I`$, so the positive $`F_i`$ are measurement effects and the $`\sigma_i`$ are the preparations. Conversely such a measurement gives this separable decomposition.
+
 <a id="shor2002"></a>
 
 ### Shor — Entanglement-breaking channel additivity
@@ -201,7 +209,7 @@ Igor Devetak, Aram W. Harrow, and Andreas Winter, “A Resource Framework for Qu
 
 Andreas Winter, “Tight Uniform Continuity Bounds for Quantum Entropies: Conditional Entropy, Relative Entropy Distance and Energy Constraints,” *Communications in Mathematical Physics* **347**(1), 291–313 (2016). [DOI](https://doi.org/10.1007/s00220-016-2609-8). [arXiv:1507.07775](https://arxiv.org/abs/1507.07775).
 
-Lemma 2 controls the change in $`S(A\mid B)`$ using the trace distance and the dimension of $`A`$. In the limited-budget argument $`A`$ is a single input sector. The [rate-matching argument](../science/attainable-rates.md) derives the same modulus directly for one output at a time to control ordinary capacity uniformly in block length.
+Lemma 2 controls the change in $`S(A\mid B)`$ using the trace distance and the dimension of $`A`$. In the limited-budget argument $`A`$ is a single input sector.
 
 <a id="zhu2017"></a>
 

@@ -6,7 +6,9 @@
 
 For a channel with input dimension a, output support dimension b and real affine output dimension r, C_E ≤ min{12a−11, κr, 2(b²−1)} χ ≤ min{12a−11, κr, 2(b²−1)} C, where κ=1/(2 ln 2−1)+4/5. The largest ratio at fixed feasible a,b,r has order min{a,r} for r≥1. For unrestricted finite input and effective output dimension at most b≥2, write G_b for the supremum of C_E/C over C>0. With W_b=2b²−b−1, the exact weak-signal supremum over full-rank baselines, W_b ≤ G_b ≤ W_b + min{9(b−1)/16,K₀} for an absolute constant K₀. The qubit optimum is G₂ = ln(4/3)/[(5/3) ln 2−ln 3]. Its upper bound uses interval certificates. Exact values at b≥3 remain open.
 
-In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For C_E/(b² C)→2, the possible positive ordinary rate sequences are precisely C=o(b⁻²) for unrestricted finite sender dimension. Also C_E→0 and χ/C→1. Within the class defining G_b, at gain ≥ W_b−D for fixed D>0, the supremum of each rate is exp[−Θ_D(b² ln² b)]. The amount of shared entanglement per use is a separate resource.
+In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). At effective output dimension exactly b and prescribed C=r_b>0, a sequence with C_E/(b² C)→2 exists exactly when b^q r_b→0. Take q=2 for all channels or channels with positive partial transpose (PPT) and q=3 for measure-and-prepare channels. Then C_E→0 and χ/C→1. Input dimension at most b²g_b suffices for any g_b→∞. Whether O(b²) suffices for every allowed rate sequence remains open.
+
+Let J be the supremum of the gain at exactly b and r_b in the chosen class, with arbitrary finite input. For L=ln(1/(b^q r_b))→∞, 1+G_b−J=Θ(1+b²(ln L)²/L). This leaves losses below unit scale unresolved. Among channels defining G_b at gain ≥ W_b−D for fixed D>0, the supremum of each rate is exp[−Θ_D(b² ln² b)].
 
 ## Authoritative scientific routes
 
@@ -16,9 +18,10 @@ In nats per use, C_E ≤ 2 ln(1+(b²−1)χ) ≤ 2 ln(1+(b²−1)C). For C_E/(b�
 - [Main theorem](science/dimension-laws.md) proves the input and affine bounds and states the joint law.
 - [Entropy comparison](science/entropy-comparison.md) proves the averaged metric inequality and Schmidt comparison. An [appendix](science/appendix-entropy.md) gives a second proof by spectral integration.
 - [Output constant](science/quadratic-output.md) proves the logarithmic rate bound, the factor 2(b²−1) and the rate cost of approaching two.
-- [Linear term and fixed-window rates](science/gain-remainder.md) proves the bounded additive remainder and the rate scale at fixed loss from the weak-signal benchmark.
+- [Linear term](science/gain-remainder.md) proves the bounded additive remainder and supplies the spectral penalty for the rate converse.
 - [Qubit optimum](science/qubit-optimum.md) proves attainment and reduces the converse to a [certificate argument](science/qubit-certificates.md).
-- [Attainable rates](science/attainable-rates.md) proves sufficiency for any positive ordinary rate sequence o(b⁻²) with unrestricted sender dimension.
+- [Rate thresholds](science/attainable-rates.md) proves the separability bound, the construction with a nearly quadratic sender and exact matching of regularized ordinary capacity.
+- [Gain loss at a prescribed rate](science/rate-loss.md) proves the trade-off and the fixed-window corollary. The finer construction can require a larger sender.
 - [Spectral optimum](science/spectral-optimum.md) gives fixed-spectrum optimization, matching constructions and a family approaching the leading constant with vanishing entanglement costs and rates.
 - [Arbitrary blocks](science/regularized-assistance.md) proves the uniform limit and exact saturation cost at the maximally mixed baseline.
 - [Equal endpoints](science/equal-endpoints.md) gives two families with different costs of reaching one thousandth of the limiting gain.
@@ -49,6 +52,7 @@ The single educational anchor is Wilde's second edition. Primary research refere
 
 - C(T) is the regularized ordinary classical capacity. Do not replace it by the single-use Holevo quantity χ(T) for an arbitrary channel; the proof uses χ(T)≤C(T).
 - C_E(T) allows unlimited preshared entanglement. The dimension b counts the channel output alone, not the receiver's stored entanglement or the reference system.
+- PPT and entanglement breaking restrict the channel. Unlimited preshared entanglement is allowed in either case.
 - The global converse covers every finite channel dimension. The worst-case gain has order min{a,b²−1} at every aspect ratio. The matching local law assumes a fixed full-rank replacer and takes the signal to zero at fixed dimensions.
 - Use the capacity inequality when C(T)=0. A ratio is only defined when the denominator is positive.
 - The BKM metric is evaluated on the effective support and, for Schmidt decompositions, on the support of the input marginal. The compressed square (PHP)² and the compression PH²P need not coincide.

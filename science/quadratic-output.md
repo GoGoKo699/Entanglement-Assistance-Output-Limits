@@ -220,4 +220,4 @@ C_E\le\frac{(2-\delta)\delta}{1-\delta}.
 
 **Corollary.** If $`C_E/(b^2 C)\to2`$, then $`b\to\infty`$, $`C=o(b^{-2})`$ and $`C_E\to0`$. Also $`\chi/C\to1`$ since $`1-\delta/2\le\chi/C\le1`$. This applies regardless of how the channels are constructed.
 
-The [geometric spectra](spectral-optimum.md#reaching-the-leading-coefficient-two) realize the limiting coefficient with even smaller rates. The [prescribed-rate construction](attainable-rates.md) attains every positive sequence $`C=o(b^{-2})`$ when the sender dimension is unrestricted. The [finite checks](../verification/check_rate.py) test normalization, the signal regimes and the deficit estimate.
+The [geometric spectra](spectral-optimum.md#reaching-the-leading-coefficient-two) realize the limiting coefficient with even smaller rates. The [prescribed-rate construction](attainable-rates.md) attains every positive sequence $`C=o(b^{-2})`$ even for channels with positive partial transpose and input dimension at most $`b^2g_b`$ for any $`g_b\to\infty`$. The [finite checks](../verification/check_rate.py) test normalization, the signal regimes and the deficit estimate.

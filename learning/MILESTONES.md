@@ -554,19 +554,23 @@ If $`2m\lt r`$, add independent perturbations of arbitrarily small nonzero size.
 
 <a id="m32"></a>
 
-### M32 — Stay within a fixed additive window
+### M32 — From a prescribed rate to a fixed additive window
 
 **ID and phase** · M32 · narrative/innovation.
 
-**Central question** · How much information can get through if the gain must be at least $`W_b-1`$?
+**Central question** · How much gain does a prescribed rate cost, and when can the loss stay bounded?
 
-**Understanding target** · Allow any finite sender, cap the effective output dimension at $`b`$ and require $`C\gt0`$. For fixed $`D\gt0`$, impose $`C_E/C\ge W_b-D`$. Sort the logarithms of the shifted eigenvalues. Use the savings in M31 to bound the number in a short interval. Sum distances between levels $`k`$ positions apart to show how $`\sum_{k\le b/2}(\ln k)/k`$ enters the estimate.
+**Understanding target** · Let $`J`$ be the supremum of the gain at effective dimension exactly $`b`$ and $`C=r_b\gt0`$ in the chosen class, allowing any finite sender. Take $`q=2`$ for all channels or those with positive partial transpose (PPT), and $`q=3`$ for measure-and-prepare channels. With $`L=\ln(1/(b^q r_b))\to\infty`$, count pairs of shifted log eigenvalues at each distance scale. Explain how integrating the savings in M31 gives the lower bound in
 
-**Dependencies and story role** · M21, M27, M29, M31. The geometry of a nearly optimal spectrum now constrains the absolute rates.
+```math
+1+G_b-J=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
+```
 
-**Conceptual connection** · The supremum of each rate is $`\exp[-\Theta_D(b^2(\ln b)^2)]`$. Check the matching lower estimate using a geometric spectrum and measure-and-prepare signals at positive strength. Explain why grouping many channel uses would defeat an estimate that omitted the output cap.
+**Dependencies and story role** · M21, M27, M29, M31. The benchmark $`G_b`$ is unrestricted in every class. The added one leaves losses below unit scale unresolved.
 
-**Source pointers** · [Fixed additive window](../science/gain-remainder.md#rates-within-a-fixed-additive-window), [spectral construction](../science/spectral-optimum.md).
+**Conceptual connection** · Substitute $`L=A b^2(\ln b)^2`$ for fixed $`A\gt0`$ to see why bounded loss is possible. For any fixed $`D\gt0`$, impose $`C_E/C\ge W_b-D`$ with $`C\gt0`$ and effective output dimension at most $`b`$. The supremum of each rate is $`\exp[-\Theta_D(b^2(\ln b)^2)]`$. Check how recovering the $`b-1`$ diagonal directions lets a measure-and-prepare construction meet this specific window around $`W_b`$.
+
+**Source pointers** · [Gain loss at a prescribed rate](../science/rate-loss.md), [fixed additive window](../science/gain-remainder.md#rates-within-a-fixed-additive-window).
 
 <a id="m33"></a>
 
@@ -590,12 +594,12 @@ If $`2m\lt r`$, add independent perturbations of arbitrarily small nonzero size.
 
 **ID and phase** · M34 · narrative/innovation.
 
-**Central question** · Could an ordinary rate of $`1/(b^2\ln b)`$ nats per use still allow $`C_E/(b^2 C)\to2`$?
+**Central question** · Which channels allow $`C=1/(b^2\ln b)`$ nats per use and $`C_E/(b^2 C)\to2`$?
 
-**Understanding target** · Take any positive sequence $`r_b=o(b^{-2})`$. Explain how a bound on a matrix of annihilation operators ensures complete positivity. Trace the induction that bounds the Holevo information per use uniformly over entangled block inputs. Use continuity along the channel family to choose $`C=r_b`$ exactly for all sufficiently large $`b`$.
+**Understanding target** · Use the classes and exponents of M32. Show why $`b^q r_b\to0`$ is necessary and sufficient at positive rates. Check both orientations of the rectangular matrix sum to prove complete positivity before and after transposing the output. In the [induction over block length](../science/attainable-rates.md#conditional-quadratic-estimates-for-every-block-length), explain why $`-W'\le Y'_i\le W'`$ gives $`Y'_iP'=Y'_i`$ for the support projection $`P'`$ of $`W'`$. Trace how conditioning on two measurement outcomes bounds the ordinary rate for entangled block inputs. Use continuity to tune $`C=r_b`$ exactly for all sufficiently large $`b`$.
 
-**Dependencies and story role** · M08, M09, M12, M21, M27, M30, M32. This matches the necessary rate condition in M21 while allowing the finite sender to grow without a dimension cap.
+**Dependencies and story role** · M08, M09, M12, M21, M23, M27, M30–M32. Apply M23 to obtain $`a\ge(1/6-o(1))b^2`$. For the leading coefficient, $`a\le b^2g_b`$ suffices for any $`g_b\to\infty`$. The quantitative optimum in M32 allows any finite sender.
 
-**Conceptual connection** · For the proposed example $`C_E\sim2/\ln b`$. This is compatible with M32 because an asymptotically optimal leading coefficient allows an unbounded additive loss. The construction uses $`2^{b^2-1}`$ input dimensions.
+**Conceptual connection** · For the proposed example a PPT channel gives $`C_E\sim2/\ln b`$. Derive $`C_E/C\le b\sqrt{2(b-1)\ln b}=o(b^2)`$ for measure-and-prepare channels from $`C_E\le\sqrt{2(b-1)\chi}`$. To sharpen $`C=O(b^{-3})`$ to $`C=o(b^{-3})`$ at leading coefficient two, use M31 to show that only $`o(b)`$ eigenvalues of the Holevo center reach $`1/(Hb)`$ for fixed $`H\gt1`$. Apply separability on the remaining levels before letting $`H\to\infty`$.
 
-**Source pointers** · [Attainable rates](../science/attainable-rates.md), [necessary decay](../science/quadratic-output.md#the-rate-cost-of-approaching-two).
+**Source pointers** · [Rate thresholds and construction](../science/attainable-rates.md), [necessary decay](../science/quadratic-output.md#the-rate-cost-of-approaching-two), [worked comparison](WILDE_BRIDGE.md#10-return-to-the-qubit-and-compare-rate-targets).

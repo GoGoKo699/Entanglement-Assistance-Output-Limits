@@ -25,14 +25,29 @@ For $`b=3`$ the bounds give $`14\le G_3\le15.125`$. The [exact optimum remains o
 
 ## How much information gets through?
 
-Both rates vanish as $`C_E/(b^2 C)\to2`$. How fast they vanish depends on the target.
+Prescribe the ordinary capacity $`C=r_b\gt0`$ in nats per use. At effective output dimension exactly $`b`$, when can the gain still satisfy $`C_E/(b^2 C)\to2`$? The [rate thresholds](science/attainable-rates.md) give an exact answer.
 
-- **Approach the leading coefficient two.** The [rate converse](science/quadratic-output.md#the-rate-cost-of-approaching-two) and [matching construction](science/attainable-rates.md) characterize the possible ordinary rates. Every positive sequence $`r_b=o(b^{-2})`$ is attainable as $`C=r_b`$ for sufficiently large $`b`$. For example, $`C=1/(b^2\ln b)`$ allows $`C_E\sim 2/\ln b`$ nats per use.
-- **Stay within a fixed loss of the weak-signal benchmark.** Among the channels defining $`G_b`$ with $`C_E/C\ge W_b-D`$ for fixed $`D\gt0`$, the [supremum of either rate](science/gain-remainder.md#rates-within-a-fixed-additive-window) is $`\exp[-\Theta_D(b^2\ln^2 b)]`$. Measure-and-prepare channels suffice for the lower estimate.
+| Channel class | Necessary and sufficient condition | Exponent $`q`$ |
+|---|---|---|
+| All channels | $`b^2r_b\to0`$ | 2 |
+| Channels whose Choi matrix has positive partial transpose (PPT) | $`b^2r_b\to0`$ | 2 |
+| Measure-and-prepare channels (entanglement breaking) | $`b^3r_b\to0`$ | 3 |
+
+For example, at $`C=1/(b^2\ln b)`$ a PPT channel can deliver $`C_E\sim2/\ln b`$. At that same ordinary rate every measure-and-prepare channel has gain $`o(b^2)`$. Both classes allow unlimited preshared entanglement.
+
+**How close to the optimum?** Let $`J`$ be the supremum of the gain in the chosen class at exactly $`b`$ and $`r_b`$, allowing any finite sender. For $`L=\ln(1/(b^q r_b))\to\infty`$, the [additive loss](science/rate-loss.md) satisfies
+
+```math
+ 1+G_b-J=\Theta\!\left(1+\frac{b^2(\ln L)^2}{L}\right).
+```
+
+The added one leaves losses below unit scale unresolved. For fixed $`D\gt0`$, requiring gain at least $`W_b-D`$ among channels defining $`G_b`$ puts the [supremum of each rate](science/rate-loss.md#a-fixed-additive-window) at $`\exp[-\Theta_D(b^2\ln^2 b)]`$.
 
 ## What if the sender is small?
 
-At input dimension $`a\ge2`$ and output dimension $`b\ge2`$, the [sharp order](science/dimension-laws.md) is $`\min\{a,b^2-1\}`$. Prescribing a feasible real affine image dimension $`r\ge1`$ gives order $`\min\{a,r\}`$. A [shared-vector construction](science/spectral-optimum.md#reaching-the-leading-coefficient-two) reaches the leading coefficient with $`1+\binom b2`$ input dimensions and vanishing entanglement cost per use.
+At input dimension $`a\ge2`$ and output dimension $`b\ge2`$, the [sharp order](science/dimension-laws.md) is $`\min\{a,b^2-1\}`$. Prescribing a feasible real affine image dimension $`r\ge1`$ gives order $`\min\{a,r\}`$.
+
+For every allowed rate sequence in the table, input dimension $`a\le b^2g_b`$ suffices to reach the leading coefficient for any $`g_b\to\infty`$, however slowly. Whether a constant factor suffices [remains open](science/interpretation.md#open-questions). For particular very small rates, a [shared-vector construction](science/spectral-optimum.md#reaching-the-leading-coefficient-two) reaches the leading coefficient with $`1+\binom b2`$ input dimensions and vanishing entanglement cost per use.
 
 [Wolff et al., Physical Review Letters (2025)](https://arxiv.org/html/2408.17290v3#S4) asked whether a bound linear in input dimension is possible and whether an output-only bound exists. The [source comparison](references/RELATED_WORK.md) explains how both answers build on earlier work.
 

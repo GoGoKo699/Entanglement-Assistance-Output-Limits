@@ -1,97 +1,250 @@
-# Which rates can approach the leading coefficient two?
+# Which ordinary rates allow a gain near twice the squared output dimension?
 
-[Scientific account](README.md) · [Capacity model](model.md) · [Rate converse](quadratic-output.md#the-rate-cost-of-approaching-two) · [Fixed additive window](gain-remainder.md#rates-within-a-fixed-additive-window)
+[Scientific account](README.md) · [Model](model.md) · [Loss at a prescribed rate](rate-loss.md)
 
-Suppose $`C_E/(b^2 C)\to2`$ as the output dimension $`b`$ grows. The [rate converse](quadratic-output.md#the-rate-cost-of-approaching-two) forces $`b^2 C\to0`$. Every positive ordinary rate sequence obeying this condition is attainable when the sender dimension may grow without restriction.
+The same leading gain is possible for general channels and for channels that destroy entanglement. The difference appears when we also prescribe how much classical information must get through without assistance.
 
-**Theorem.** For every positive sequence $`r_b=o(b^{-2})`$, there are channels $`T_b`$ with finite input dimension and effective output dimension $`b`$ for all sufficiently large $`b`$ such that
-
-```math
-C(T_b)=r_b,\qquad C_E(T_b)=(2+o(1))b^2r_b.
-```
-
-For example, $`r_b=1/(b^2\ln b)`$ gives $`C_E\sim2/\ln b`$ nats per use. Requiring gain at least $`2b^2-b-2`$ would impose the much smaller rate scale in the [fixed additive window theorem](gain-remainder.md#rates-within-a-fixed-additive-window).
-
-This construction uses $`2^{b^2-1}`$ input dimensions and unlimited preshared entanglement for the assisted code. The proof makes no claim about the entanglement-breaking subclass.
-
-The proof needs control of the ordinary capacity even for signal states entangled across uses. We show that a remaining input of a partially transmitted block satisfies a quadratic bound independent of the number of outputs already received. This bounds the extra information in each successive output.
-
-## Channel and two estimates
-
-Let $`\sigma=\mathrm{diag}(\lambda_1,\dots,\lambda_b)\gt 0`$ be a state, $`\mu=\lambda_{\min}`$, $`R=\lambda_{\max}/\mu`$, $`m=b^2-1`$. Write $`E_{st}`$ for the output matrix units. Let $`F_1,\ldots,F_m`$ be a real orthonormal basis for the traceless Hermitian matrices in the [BKM metric](bkm_geometry.md#the-quadratic-form) $`K_\sigma`$. Use diagonal directions and the pair
+**Rate thresholds.** Fix positive rates $`r_b`$ in nats per use. We seek finite-dimensional memoryless channels of effective output dimension exactly $`b`$ for all sufficiently large $`b`$, satisfying
 
 ```math
-F_{st,1}=\frac{E_{st}+E_{ts}}{\sqrt{2h(\lambda_s,\lambda_t)}},
-\qquad
-F_{st,2}=\frac{i(E_{st}-E_{ts})}{\sqrt{2h(\lambda_s,\lambda_t)}}
-\quad(s\lt t),
+ C(T_b)=r_b,\qquad \frac{C_E(T_b)}{b^2r_b}\longrightarrow2.
 ```
 
-where $`h(u,v)=(\ln u-\ln v)/(u-v)`$ with the continuous value $`h(u,u)=1/u`$. On an $`m`$-mode fermionic Fock space of dimension $`2^m`$, let $`c_i`$ be the annihilation operators and $`\Gamma_i=c_i+c_i^\dagger`$. The $`\Gamma_i`$ are Hermitian anticommuting unitaries and are real symmetric in the occupation basis. Take
+| Channel class | Necessary and sufficient condition |
+|---|---|
+| All channels | $`b^2r_b\to0`$ |
+| Channels with positive partial transpose (PPT) | $`b^2r_b\to0`$ |
+| Measure-and-prepare channels | $`b^3r_b\to0`$ |
+
+A PPT channel stays completely positive when followed by output transposition. Equivalently its Choi matrix has positive partial transpose. A [measure-and-prepare channel](../references/RELATED_WORK.md#hsr2003) has a separable Choi state and is also called entanglement breaking. Both restrictions apply to the channel. The assisted code may use unlimited preshared entanglement.
+
+The converses allow arbitrary finite inputs. In each row, for **any** prescribed $`g_b\to\infty`$, input dimension $`a_b\le b^2g_b`$ suffices eventually. The [input bound](dimension-laws.md) forces $`a_b\ge(1/6-o(1))b^2`$. The polynomial exponent is therefore optimal.
+
+For example, prescribe $`r_b=1/(b^2\ln b)`$. PPT channels can have $`C_E\sim 2/\ln b`$. Every measure-and-prepare channel at that rate has gain at most $`b\sqrt{2(b-1)\ln b}=o(b^2)`$ by the next bound. Thus the PPT examples have entangled Choi states for all sufficiently large $`b`$.
+
+## A finite bound from separability
+
+Write $`\eta=\chi(T)`$, the one-use Holevo quantity. For any measure-and-prepare channel and $`b\ge2`$,
 
 ```math
 \begin{aligned}
-T_t(X)&=\mathrm{Tr}(X)\sigma+t\sum_{i=1}^m \mathrm{Tr}(\Gamma_i X)F_i,\\
-\alpha&=(2\sqrt{2b-1}+1)|t|/\sqrt{\mu}.
+ D_{\mathrm{Ber}}(e^{C_E}/b\Vert 1/b)&\le\eta,\\
+ C_E&\le\sqrt{2(b-1)\eta}.
 \end{aligned}
 ```
 
-Write $`\mathcal R_\sigma(X)=\mathrm{Tr}(X)\sigma`$. We first compare the channel with this replacer. The order means that the difference is completely positive.
+Here $`D_{\mathrm{Ber}}`$ is binary relative entropy. We use the [BKM form](bkm_geometry.md#the-quadratic-form) with weight $`h(u,v)=(\ln u-\ln v)/(u-v)`$ and $`h(u,u)=1/u`$. For $`P\ge0`$, $`Q\gt0`$, the [entropy Hessian](bkm_geometry.md#relative-entropy-and-its-quadratic-upper-bound) and $`h(u,v)\le1/\sqrt{uv}`$ give
 
 ```math
-(1-\alpha)\mathcal R_\sigma\le_{\mathrm{CP}} T_t\le_{\mathrm{CP}}(1+\alpha)\mathcal R_\sigma.
+\begin{aligned}
+ D_{\mathrm{ext}}(P\Vert Q)&\le K_Q(P-Q)\\
+ &\le\mathrm{Tr}(P Q^{-1/2}P Q^{-1/2})
+       -2\mathrm{Tr}P+\mathrm{Tr}Q .
+\end{aligned}\qquad (1)
 ```
 
-Since $`T_t`$ preserves trace, it is a channel with full output support whenever $`\alpha\lt 1`$. Under the two conditions $`\alpha\lt 1`$ and $`2mt^2R\le 1-\alpha`$ we then prove the capacity bounds
+### A test on product vectors
+
+Let $`\omega`$ be the joint output on a purified input, with the output first and reference marginal $`\rho`$ restricted to its support. Suppose every output $`x`$ satisfies $`x\le\Delta`$ for some common $`\Delta\gt0`$. Set $`Q=\Delta\otimes\rho`$. The expectation of $`Q^{-1/2}\omega Q^{-1/2}`$ on every unit product vector is at most one. Indeed, compressing
 
 ```math
-\frac{t^2}{2(1+\alpha)}\le \chi(T_t)\le C(T_t)\le \frac{t^2}{2(1-\alpha)}.
+ (I\otimes\rho^{-1/2})\omega(I\otimes\rho^{-1/2})
 ```
 
-The upper bound is uniform in block length and in the entanglement across input registers.
+by a unit reference vector gives the channel output on its conjugate in the Schmidt basis. Conjugation by $`\Delta^{-1/2}`$ bounds this output by identity.
 
-## A matrix of annihilation operators
+A separable $`\omega`$ is a mixture of product states. Hence the first trace on the right of (1), with $`P=\omega`$, is at most one. The same conclusion holds after compressing both operators to any output subspace commuting with $`\Delta`$, with one replaced by the trace of the compressed state. The compression preserves separability and uses the original $`\rho`$.
 
-First let $`a_{st}`$ be independent canonical annihilation modes indexed by all $`b^2`$ ordered pairs, with anticommutators $`\{a_{st},a_{rq}^\dagger\}=\delta_{sr}\delta_{tq}I`$, $`\{a_{st},a_{rq}\}=0`$. Define
+### Optimizing a binary test
+
+Let $`\sigma`$ be the [Holevo center](output_bound.md#the-regularized-holevo-center). For any output $`x`$ and unit vector $`v`$, write $`s=v^\dagger xv`$, $`u=v^\dagger\sigma v`$. Data processing and the binary variational formula give, for $`y\gt0`$ and $`a=e^y-1`$,
 
 ```math
-A=\sum_{s,t} E_{st}\otimes a_{st},\quad
-L_{ij}=\sum_t a_{it}^\dagger a_{jt},\quad
-B=\sum_{s,r} E_{sr}\otimes L_{rs}.
+ ys\le\eta+\ln(1+au).
 ```
 
-The anticommutation relations give $`AA^\dagger=bI-B`$ and $`[L_{ij},L_{kl}]=\delta_{jk}L_{il}-\delta_{il}L_{kj}`$. Thus $`B`$ commutes with $`J_{ij}=E_{ij}\otimes I+I\otimes L_{ij}`$. We claim $`B\ge (1-b)I`$.
-
-For any eigenvalue $`\beta`$ of $`B`$, take a vector $`v=\sum_s |s\rangle v_s`$ in its eigenspace maximizing the eigenvalue of $`H=\sum_j (b-j)J_{jj}`$. This is possible since the space is finite dimensional and $`[H,B]=0`$. For $`i\lt j`$, $`[H,J_{ij}]=(j-i)J_{ij}`$, so $`J_{ij}v=0`$. Hence $`L_{ij}v_i=-v_j`$ for $`i\lt j`$. Take the largest $`k`$ with $`v_k\ne0`$. The $`k`$-component of $`Bv=\beta v`$ reads
+The tangent at $`u=1/b`$ yields $`x\le\Delta`$, where
 
 ```math
-\beta v_k=\sum_j L_{jk}v_j=(L_{kk}-(k-1)I)v_k.
+\begin{aligned}
+ y\Delta&=(\eta+\ln(1+a/b))I
+       +\frac{a}{1+a/b}(\sigma-I/b),\\
+ k&=\mathrm{Tr}\Delta=b(\eta+\ln(1+a/b))/y .
+\end{aligned}
 ```
 
-Since $`L_{kk}\ge0`$, $`\beta\ge 1-b`$. Therefore $`\lVert A\rVert\le\sqrt{2b-1}`$.
-
-The same norm bound holds for $`\sum E_{st}\otimes d_{st}a_{st}`$ with arbitrary real $`0\le d_{st}\le1`$. Indeed, take the convex average of independent sign changes $`a_{st}\mapsto\pm a_{st}`$ with means $`d_{st}`$. Each sign change preserves the anticommutation relations, so the preceding proof gives the same norm. Missing modes with zero weight can be adjoined by enlarging the Fock space and placing the extra modes last in the occupation ordering. This leaves every old mode tensored with identity.
-
-Set $`D_i=\sigma^{-1/2} F_i\sigma^{-1/2}`$. For the off-diagonal directions, unitary rotation of the two annihilators for each unordered pair gives independent annihilators $`a_{st}=(c_{st,1}+i c_{st,2})/\sqrt2`$ and $`a_{ts}=(c_{st,1}-i c_{st,2})/\sqrt2`$. Then
+This operator is positive definite since $`\ln(1+z)\gt z/(1+z)`$ for $`z\gt0`$. Expand the divergence and discard $`D(\omega_B\Vert\Delta/k)`$, where $`\omega_B`$ is the output marginal. The product test gives
 
 ```math
-\sum_{i\in\mathrm{off}}D_i\otimes c_i
-=\sum_{s\ne t}\frac{E_{st}\otimes a_{st}}{\sqrt{\lambda_s\lambda_t h(\lambda_s,\lambda_t)}}.
+ I(R:B)_\omega-\ln k-1+k
+ \le D_{\mathrm{ext}}(\omega\Vert Q)\le k-1.
 ```
 
-All weights are at most $`\mu^{-1/2}`$, since $`h(u,v)\ge 1/\max(u,v)`$. Using the norm estimate and adding the adjoint gives norm at most $`2\sqrt{2b-1}/\sqrt\mu`$ for the off-diagonal contribution to $`\sum_i D_i\otimes\Gamma_i`$. For each diagonal entry $`s`$, Bessel's inequality on the diagonal subspace gives $`\sum_{i\in\mathrm{diag}} (F_i)_{ss}^2\le\lambda_s`$. The Clifford identity $`\lVert \sum_i y_i\Gamma_i\rVert=\lVert y\rVert_2`$ for real $`y`$ bounds the whole diagonal contribution by $`\mu^{-1/2}`$.
+Maximizing over purifications gives $`C_E\le\ln k`$. As $`y\to\infty`$, $`k\to b`$. Thus $`e^{C_E}/b\in[1/b,1]`$. Taking the supremum over $`y\gt0`$ of $`y e^{C_E}/b-\ln(1+(e^y-1)/b)`$ gives the claimed binary bound, including endpoints by limits. For $`p=e^z/b`$, the second derivative of $`D_{\mathrm{Ber}}(p\Vert1/b)`$ in $`z`$ is
 
-Conjugating the Choi matrix by the inverse square root of the replacer Choi matrix gives, after swapping factors, $`I+t\sum_i D_i\otimes\Gamma_i^{\mathsf T}`$. Since the generators are real symmetric in this basis, the two norm bounds give the [comparison in completely positive order](#channel-and-two-estimates).
+```math
+ p\ln\frac{(b-1)p}{1-p}+\frac{p}{1-p}\ge\frac1{b-1}
+ \qquad(0\le z\lt\ln b).
+```
 
-## Conditional quadratic estimates for every block length
+The function and first derivative vanish at zero. Integrating twice proves the square-root estimate.
+
+**Equality in the binary bound.** Take $`T(X)=(\mathrm{Tr}(X)I+X^{\mathsf T})/(b+1)`$. Its normalized Choi state is uniform on the symmetric subspace, the Haar average of $`(|\psi\rangle\langle\psi|)^{\otimes2}`$ by unitary invariance. Thus it is separable. A maximally entangled input gives mutual information $`\ln(2b/(b+1))`$. Pure inputs give output spectrum $`(2,1,\ldots,1)/(b+1)`$, so they minimize output entropy. A uniform basis ensemble has maximally mixed average output. Hence $`\eta=D_{\mathrm{Ber}}(2/(b+1)\Vert1/b)`$, forcing equality in the first bound.
+
+## Why the cubic threshold is strict
+
+Suppose $`C_E/(b^2 C)\to2`$. The [general rate converse](quadratic-output.md#the-rate-cost-of-approaching-two) gives $`b^2 C\to0`$ and $`\eta\sim C`$. For measure-and-prepare channels the square-root bound already gives $`C=O(b^{-3})`$. We show why the constant must vanish.
+
+Let $`\lambda_i`$ be the eigenvalues of the Holevo center and set $`\tau=(1-2\eta/3)\sigma+(\eta/3)I`$. The [comparable-level lemma](gain-remainder.md#many-comparable-levels-cannot-saturate) and the coordinate bounds outside a bin of size $`n\ge n_0`$ give $`C_E/\eta\le2b^2-\gamma n^2`$ for an absolute $`\gamma\gt0`$. Thus the largest population of a dyadic bin of $`\tau`$ is $`o(b)`$. The hypothesis $`0\lt\eta\lt1/(b+1)`$ holds eventually.
+
+For fixed $`H\gt1`$, call a level heavy if $`\lambda_i\ge1/(Hb)`$. Their number $`k`$ is $`o(b)`$. For any fixed $`A\gt1`$, shifting the interval $`[1/(Hb),A/b]`$ to the $`\tau`$ scale gives a bounded number of bins. At most $`b/A`$ levels exceed $`A/b`$. Let $`A`$ grow after taking the limit in $`b`$.
+
+### A bound for any split of the levels
+
+Write $`U`$ for the light subspace, $`m_0=\mathrm{Tr}\sigma_U`$, $`p_0=\mathrm{Tr}\omega_{UU}`$ for a maximizing purification. For any $`0\lt y\le1`$ put
+
+```math
+ \Delta=\frac{(e^y-1)\sigma+\eta I}{y},\qquad
+ Q=(\tau_{U^\perp}\oplus\Delta_U)\otimes\rho .
+```
+
+The binary test with $`\ln(1+z)\le z`$ gives $`x\le\Delta`$ for all outputs and $`\Delta\ge\tau`$. By the [product-reference identity](output_bound.md#from-the-quadratic-bound-to-capacities), $`C_E\le D_{\mathrm{ext}}(\omega\Vert Q)\le K_Q(\omega-Q)`$.
+
+At the original comparison $`\tau\otimes\rho`$ the [coordinate bounds](gain-remainder.md#an-explicit-bound-in-every-dimension) cost at most $`2\eta`$ per diagonal and $`8\eta`$ per unordered pair in $`K`$ since $`K\le2J`$ and the diagonal bound holds for $`K`$ directly. Terms touching a heavy level still obey these bounds. Only light diagonal displacements changed and the weights $`h`$ decrease in each argument. Apply (1) and the compressed product test on the light block. As $`e^y\le1+y+y^2`$,
+
+```math
+\begin{aligned}
+ C_E&\le 8bk\eta+\mathrm{Tr}\Delta_U-p_0\\
+ &\le 8bk\eta+y m_0+b\eta/y+m_0-p_0 .
+\end{aligned}\qquad (2)
+```
+
+For the cutoff above, $`m_0\le1/H`$. Take $`y=\sqrt{Hb\eta}`$ and use $`m_0-p_0\le\sqrt{\eta/2}`$ by binary Pinsker. Moving the heavy cost to the left gives
+
+```math
+ (2-o(1))b^2\eta\le(2+o(1))\sqrt{b\eta/H}.
+```
+
+Thus $`\limsup b^3\eta\le1/H`$ for every fixed $`H`$, proving $`b^3 C\to0`$.
+
+## A nearly quadratic sender
+
+The construction uses one rectangular input matrix per unordered output pair. We need two properties. Real combinations of the resulting observables must be contractions for unit coefficient vectors. The Choi perturbation must also stay small in both orientations of the output indices.
+
+### One choice of matrices for both orientations
+
+Let $`m=\binom b2`$, $`d=m`$, $`D=\lceil fm\rceil`$, where $`f\to\infty`$. Index $`j=(s,u)`$ by $`s\lt u`$ and fix weights $`|w_{su}|\le1`$. For all large $`b`$ there exist complex $`D\times d`$ matrices $`V_j`$ such that for all complex unit vectors $`z\in\mathbb C^m`$, $`x\in\mathbb C^d`$,
+
+```math
+ \kappa\le\left\|\sum_j z_j V_jx\right\|\le1,
+ \qquad\kappa=1-O(f^{-1/4}).\qquad (3)
+```
+
+With output matrix units $`E_{su}`$ we can simultaneously require
+
+```math
+\begin{aligned}
+ B_1&=\sum_{s\lt u}w_{su} E_{us}\otimes V_{su},\\
+ B_2&=\sum_{s\lt u}w_{su} E_{su}\otimes V_{su},\\
+ \max\{\|B_1\|,\|B_2\|\}&\le8\sqrt b .
+\end{aligned}\qquad (4)
+```
+
+Use independent centered circular complex Gaussian entries of second moment $`1/D`$ in matrices $`G_j`$. For fixed unit $`z,x`$, $`\|\sum z_jG_jx\|^2`$ is the mean of $`D`$ independent unit-mean exponentials. The exponential moment $`(1-t)^{-1}`$ gives failure probability at most $`2e^{-D\epsilon^2/4}`$ for deviation beyond $`\epsilon=f^{-1/4}\lt1/2`$.
+
+A maximal $`\epsilon`$-separated subset of the complex unit sphere in dimension $`n`$ is an $`\epsilon`$-net of size at most $`(1+2/\epsilon)^{2n}`$ by volume comparison. The two nets together have failure probability at most
+
+```math
+ 2(1+2/\epsilon)^{2(m+d)} e^{-D\epsilon^2/4}=o(1).
+```
+
+Replacing the two arguments successively costs at most $`2\epsilon`$ times the supremum. Thus the supremum is at most $`U=\sqrt{1+\epsilon}/(1-2\epsilon)`$ and the infimum is at least $`\sqrt{1-\epsilon}-2\epsilon U`$.
+
+For $`B_1`$ formed with $`G_j`$, a matrix element between fixed unit vectors with blocks $`x_s,y_u`$ is Gaussian with second moment at most $`D^{-1}\sum_{s\lt u}\|x_s\|^2\|y_u\|^2\le D^{-1}`$. Swapping the indices gives the same bound for $`B_2`$. On two $`1/4`$-nets the probability that either orientation exceeds $`4\sqrt b`$ is at most
+
+```math
+ 2\cdot9^{2b(d+D)}e^{-16bD}=o(1).
+```
+
+Passing to the spheres doubles this threshold. The union bound now supplies one choice meeting all estimates. Set $`V_j=G_j/U`$. The matrices are fixed once when defining the channel.
+
+### The channel and its partial transpose
+
+Choose a state $`\sigma=\mathrm{diag}(\lambda_1,\ldots,\lambda_b)`$ with strictly increasing positive eigenvalues. Here $`\sigma`$ denotes the construction's baseline. Set $`\mu=\lambda_1`$, $`R=\lambda_b/\mu`$ and
+
+```math
+ h_j=h(\lambda_s,\lambda_u),\quad
+ v_j=\lambda_s\lambda_u h_j,\quad
+ w_{su}=\sqrt{\mu/v_j}\le1 .
+```
+
+Indeed $`h_j\ge1/\lambda_u`$. On $`\mathbb C^d\oplus\mathbb C^D`$ define $`L_j(x\oplus y)=0\oplus V_jx`$. Use the two input observables and output directions
+
+```math
+\begin{aligned}
+ A_{j1}&=L_j+L_j^\dagger,&
+ F_{j1}&=\frac{E_{su}+E_{us}}{\sqrt{2h_j}},\\
+ A_{j2}&=-i(L_j-L_j^\dagger),&
+ F_{j2}&=\frac{i(E_{su}-E_{us})}{\sqrt{2h_j}}.
+\end{aligned}
+```
+
+Combine the indices into $`i=1,\ldots,M`$, where $`M=2m`$. Define
+
+```math
+\begin{aligned}
+ \mathcal R_\sigma(X)&=\mathrm{Tr}(X)\sigma,\\
+ T_t(X)&=\mathcal R_\sigma(X)+t\sum_i\mathrm{Tr}(A_i X)F_i .
+\end{aligned}\qquad (5)
+```
+
+The $`F_i`$ are traceless and $`K_\sigma(\sum c_i F_i)=\sum|c_i|^2`$ for complex coefficients. For real $`a`$ the lower block of $`\sum a_i A_i`$ is $`\sum_j(a_{j1}-i a_{j2})V_j`$. Hence (3) and duality give
+
+```math
+ \left\|\sum_i a_i A_i\right\|\le\|a\|_2,
+ \qquad \sum_i(\mathrm{Tr}A_i\xi)^2\le1\qquad (6)
+```
+
+for every state $`\xi`$. In particular the $`A_i`$ are Hermitian contractions. For any unit $`x`$ and fixed $`j`$, the two inputs
+
+```math
+ \frac1{\sqrt2}\left(x\oplus\left(\pm\frac{V_j x}{\|V_j x\|}\right)\right)
+```
+
+have opposite expectation vectors of norm at least $`\kappa`$ by the $`A_{j1}`$ coordinate.
+
+Conjugate the output-first Choi matrix by $`\sigma^{-1/2}\otimes I`$. The result is identity plus $`t`$ times a Hermitian matrix with zero diagonal blocks in the input splitting. Since $`A_{j1}+iA_{j2}=2L_j`$, its upper off-diagonal coefficient is $`\sqrt{2/\mu}\,B_1^{\mathsf T}`$. Output transposition exchanges $`E_{su}`$ and $`E_{us}`$, producing $`\sqrt{2/\mu}\,B_2^{\mathsf T}`$. The final full matrix transpose preserves norm. By (4), for $`S=T_t`$ and also for $`S(X)=T_t(X)^{\mathsf T}`$,
+
+```math
+\begin{aligned}
+ (1-\alpha)\mathcal R_\sigma&\le_{\mathrm{CP}} S
+ \le_{\mathrm{CP}}(1+\alpha)\mathcal R_\sigma,\\
+ \alpha&=8|t|\sqrt{2b/\mu}.
+\end{aligned}\qquad (7)
+```
+
+The differences in this order are completely positive. For $`\alpha\lt1`$ we have a trace-preserving PPT channel with full output support.
+
+## Capacity estimates for contractions
+
+The following argument applies to any family (5) with $`M`$ traceless Hermitian BKM-orthonormal output directions, Hermitian observables satisfying (6), a pair of opposite expectation vectors of norm at least $`\kappa`$ and the comparison (7) for $`T_t`$. We allow a different comparison constant $`\alpha`$ in other realizations. When $`\alpha\lt1`$ and $`2Mt^2R\le1-\alpha`$ we claim
+
+```math
+ \frac{\kappa^2t^2}{2(1+\alpha)}\le\chi(T_t)
+ \le C(T_t)\le\frac{t^2}{2(1-\alpha)} .\qquad (8)
+```
+
+The two opposite signals with equal probabilities have mean output $`\sigma`$. The [entropy Hessian bounds](bkm_geometry.md#monotonicity-in-the-reference-operator) along the segment from $`\sigma`$ to each output give the lower estimate. We prove the upper estimate uniformly over inputs entangled across uses.
+
+### Conditional quadratic estimates for every block length
 
 Consider an arbitrary state on one untouched input $`A`$ and $`n`$ further input registers. Send the latter through $`T_t^{\otimes n}`$ and call their outputs $`B`$. For the resulting state $`\omega_{AB}`$ put
 
 ```math
-W=\omega_B,\qquad Y_i=\mathrm{Tr}_A[(\Gamma_i\otimes I)\omega_{AB}].
+W=\omega_B,\qquad Y_i=\mathrm{Tr}_A[(A_i\otimes I)\omega_{AB}].
 ```
 
-For any Hermitian matrix $`G\ge0`$ of size $`m`$ with entrywise real part $`I`$, set
+For any Hermitian matrix $`G\ge0`$ of size $`M`$ with entrywise real part $`I`$, set
 
 ```math
 \mathcal F_G(Y,W)=\sum_{ik}G_{ik}\mathrm{Tr}(Y_i W^{-1}Y_k^\dagger).
@@ -103,27 +256,27 @@ All inverses act on supports. For example, if $`G=\sum_\ell g_\ell g_\ell^\dagge
 \mathcal F_G(Y,W)\le1.
 ```
 
-For $`n=0`$, $`Y_i`$ are the real spin expectations, whose Euclidean norm is at most one by the Clifford identity. Thus the claim follows from $`\mathrm{Re}\,G=I`$.
+For $`n=0`$, $`Y_i`$ are the real expectations, whose Euclidean norm is at most one by (6). Thus the claim follows from $`\mathrm{Re}\,G=I`$.
 
-For the induction step, consider an additional untouched input $`C`$ alongside $`A`$ and the $`n`$ outputs $`B`$. Write $`Z_j`$ and $`Y_{ij}`$ for the partial traces over $`A,C`$ weighted by $`\Gamma_j^C`$ and $`\Gamma_i^A\Gamma_j^C`$, respectively. Use $`Y_i,W`$ for the previous quantities after discarding $`C`$, and define
+For the induction step, consider an additional untouched input $`C`$ alongside $`A`$ and the $`n`$ outputs $`B`$. Write $`Z_j`$ and $`Y_{ij}`$ for the partial traces over $`A,C`$ weighted by $`A_j^C`$ and $`A_i^AA_j^C`$, respectively. Use $`Y_i,W`$ for the previous quantities after discarding $`C`$, and define
 
 ```math
 H_{ij}=Y_{ij}-Y_iW^{-1}Z_j.
 ```
 
-### A square completion for extensions
+**A square completion for extensions.**
 
-If $`W',Y'_i`$ are extensions on $`B\otimes B'`$ with partial traces $`W,Y_i`$, and $`Y'_i`$ supported on $`\mathrm{supp}\,W'`$, then with $`U_i=Y'_i-(Y_iW^{-1}\otimes I)W'`$,
+If $`W'\ge0`$ and $`Y'_i`$ are extensions on $`B\otimes B'`$ with partial traces $`W,Y_i`$, and $`Y'_i=Y'_i P'`$ with $`P'`$ the support projection of $`W'`$, then with $`U_i=Y'_i-(Y_iW^{-1}\otimes I)W'`$,
 
 ```math
 \mathcal F_G(Y',W')-\mathcal F_G(Y,W)=\mathcal F_G(U,W').
 ```
 
-The cross terms vanish since $`\mathrm{Tr}_{B'}U_i=0`$. The stated support condition holds for every physical extension here, by positivity of the underlying states. In particular a null vector of a marginal is annihilated by every matrix obtained by weighting the traced-out subsystem.
+The residuals obey $`U_iP'=U_i`$ and $`\mathrm{Tr}_{B'}U_i=0`$, so the cross terms vanish. The remaining square reduces to the old score by partial trace. Every physical extension here obeys the support condition since $`-W'\le Y'_i\le W'`$.
 
-### Measuring one generator
+**Measuring one observable.**
 
-For fixed $`j`$, measure $`\Gamma_j^C`$ projectively and retain the sign. The flag blocks are $`W_\pm=(W\pm Z_j)/2`$, $`Y_{i,\pm}=(Y_i\pm Y_{ij})/2`$. The flag extension has score at most one by the induction hypothesis applied to each normalized conditional input before the $`n`$ uses, then weighted by its flag probability. The residual blocks in the square completion are $`\pm H_{ij}/2`$. Since $`W_\pm\le W`$, each contributes at least $`\mathcal F_G(H_{\bullet j},W)/4`$ to the score increment by inverse comparison. Here $`H_{\bullet j}`$ is the family with $`j`$ fixed. Summing the two contributions gives
+For fixed $`j`$, measure the binary effects $`(I\pm A_j^C)/2`$ on the extra input and retain the sign. The flag blocks are $`W_\pm=(W\pm Z_j)/2`$, $`Y_{i,\pm}=(Y_i\pm Y_{ij})/2`$. The flag extension has score at most one by the induction hypothesis applied to each normalized conditional input before the $`n`$ uses, then weighted by its flag probability. The residual blocks in the square completion are $`\pm H_{ij}/2`$. Since $`W_\pm\le W`$, each contributes at least $`\mathcal F_G(H_{\bullet j},W)/4`$ to the score increment by inverse comparison. Here $`H_{\bullet j}`$ is the family with $`j`$ fixed. Summing the two contributions gives
 
 ```math
 \mathcal F_G(H_{\bullet j},W)\le2(1-\mathcal F_G(Y,W)).
@@ -131,7 +284,7 @@ For fixed $`j`$, measure $`\Gamma_j^C`$ projectively and retain the sign. The fl
 
 For a singular block use $`(W_\pm+\epsilon I)^{-1}\ge (W+\epsilon I)^{-1}`$ and take $`\epsilon\downarrow0`$. Each residual has right support in the associated block. Zero-probability flags cause no term.
 
-### Transmitting the extra input
+**Transmitting the extra input.**
 
 Sending $`C`$ through $`T_t`$ gives
 
@@ -150,19 +303,19 @@ The residuals become $`U_i=t\sum_j H_{ij}\otimes F_j`$. The completely positive 
 =R\sum_j |a_j|^2.
 ```
 
-Indeed $`h(u,v)\ge1/\lambda_{\max}`$ on this spectrum. Apply this Gram bound after factoring $`G`$, entry by entry on $`B`$ to the matrices $`\sum_i g_{\ell i}H_{ij}W^{-1/2}`$. The square completion and the bound from measuring one generator now yield
+Indeed $`h(u,v)\ge1/\lambda_{\max}`$ on this spectrum. Apply this Gram bound after factoring $`G`$, entry by entry on $`B`$ to the matrices $`\sum_i g_{\ell i}H_{ij}W^{-1/2}`$. The square completion and the bound from measuring one observable now yield
 
 ```math
 \begin{aligned}
 &\mathcal F_G(Y',W')-\mathcal F_G(Y,W)\\
 &\quad\le\frac{t^2R}{1-\alpha}\sum_j\mathcal F_G(H_{\bullet j},W)\\
-&\quad\le\frac{2mt^2R}{1-\alpha}(1-\mathcal F_G(Y,W)).
+&\quad\le\frac{2Mt^2R}{1-\alpha}(1-\mathcal F_G(Y,W)).
 \end{aligned}
 ```
 
-The condition $`2mt^2R\le1-\alpha`$ bounds the last expression by $`1-\mathcal F_G(Y,W)`$, closing the induction.
+The condition $`2Mt^2R\le1-\alpha`$ bounds the last expression by $`1-\mathcal F_G(Y,W)`$, closing the induction.
 
-## From the conditional estimate to ordinary capacity
+### From the conditional estimate to ordinary capacity
 
 For positive $`u,v`$, define
 
@@ -210,63 +363,105 @@ For any $`N`$-use input let $`\omega_k`$ be the state of the first $`k`$ outputs
 
 The preceding bound on the increment applies with $`B`$ the first $`k-1`$ outputs, since trace preservation lets us discard future inputs. Summing gives $`D(\omega_N\Vert\sigma^{\otimes N})\le Nt^2/[2(1-\alpha)]`$. Averaging over an ensemble gives its Holevo information plus the nonnegative divergence of the average output from the same product state. Hence the total bound also applies to the Holevo information.
 
-The ordinary capacity is
+Taking the [regularized supremum](model.md#two-standard-capacity-facts) over block lengths proves the upper estimate in (8).
+
+### Matching the ordinary rate exactly
+
+For $`0\lt s\le t`$, obtain $`T_s`$ from $`T_t`$ by replacing the output by $`\sigma`$ with probability $`e=1-s/t`$. For an arbitrary block ensemble keep the independent replacement flags. Conditioned on them, each discarded output costs at most $`2\ln b`$ in label mutual information by the conditional entropy bounds. Forgetting all flags costs at most their entropy $`N h_2(e)`$ since the flags are classical. Here $`h_2`$ uses nats. After division by $`N`$ and optimization,
 
 ```math
-C(T)=\sup_{N\ge1}\frac{\chi(T^{\otimes N})}{N}.
+ 0\le C(T_t)-C(T_s)\le2e\ln b+h_2(e).
 ```
 
-The coding theorem of [Holevo](../references/RELATED_WORK.md#holevo1998) and [Schumacher and Westmoreland](../references/RELATED_WORK.md#schumacher1997) applied to blocks gives achievability. The Holevo bound and Fano's inequality give the converse. Our bound for every $`N`$ therefore proves $`C(T_t)\le t^2/[2(1-\alpha)]`$.
-
-For the lower bound, take normalized eigenprojectors of $`\Gamma_1`$ as two equiprobable inputs with outputs $`\sigma\pm t F_1`$. Their average is $`\sigma`$. The completely positive comparison and the reverse integrated Hessian bound give the claimed lower estimate since $`K_\sigma(F_1)=1`$.
+This proves continuity for positive signal, and (8) supplies continuity at zero. In particular if (8) holds throughout $`[0,2\sqrt{2r_b}]`$, with $`\kappa\to1`$ and $`\alpha=o(1)`$ uniformly, then the upper endpoint gives $`C\ge 4\kappa^2r_b/(1+\alpha)\gt r_b`$ eventually. The intermediate value theorem gives $`C=r_b`$ exactly.
 
 ## Assisted signal and choice of scales
 
-Choose $`\lambda_s`$ proportional to $`R^{(s-1)/(b-1)}`$ for $`s=1,\ldots,b`$. For each pair $`s\lt q`$, let $`\Gamma_a,\Gamma_c`$ be its two coordinates in the order fixed above. The commuting involutions $`H_{sq}=i\Gamma_a\Gamma_c`$ have eigenvalues $`\pm1`$, and $`D_{sq}=\Gamma_a+i\Gamma_c`$ satisfies $`D_{sq}^\dagger D_{sq}=2(I+H_{sq})`$. Thus $`D_{sq}`$ maps the $`+1`$ space to the $`-1`$ space with singular value two, kills the $`-1`$ space, and preserves every other pair label. The joint label spaces have equal dimensions since $`\Gamma_a`$ flips just its own label.
-
-Put weight $`p`$ on $`+1`$ and $`1-p`$ on $`-1`$ independently for each pair and choose the maximally mixed state inside each joint space. This defines an input state $`\rho`$ with every generator expectation zero. The off-diagonal generators change labels, and the diagonal generators are traceless within each label space by conjugation with fermion parity, which preserves all label spaces and negates each generator.
-
-Purify in a joint eigenbasis and use the [assisted capacity formula](model.md#two-standard-capacity-facts). The reference-output marginal product is $`\rho_R\otimes\sigma`$, and the joint state differs from this by $`tV_\psi`$, where $`V_\psi=\sum_i\sqrt{\rho_R}\Gamma_i^{\mathsf T}\sqrt{\rho_R}\otimes F_i`$ with transposes taken in this eigenbasis. Each pair contributes
+For the two input subspaces in (5), purify a diagonal input with weight $`p=(1-\delta)/d`$ per coordinate of the first and $`l=\delta/D`$ per coordinate of the second. The marginal output is $`\sigma`$ because all $`A_i`$ are off diagonal. With reference marginal $`\rho`$ the joint output is $`\sigma\otimes\rho+tX`$, where
 
 ```math
-4p(1-p)\frac{h(p\lambda_s,(1-p)\lambda_q)}{h(\lambda_s,\lambda_q)}
+ X=\sum_i F_i\otimes\sqrt{\rho}\,A_i^{\mathsf T}\sqrt{\rho}.
 ```
 
-to $`K_{\rho_R\otimes\sigma}(V_\psi)`$. The coefficient of $`E_{sq}`$ contains $`D_{sq}^{\mathsf T}`$. Its reference row has label $`+1`$ and its column has label $`-1`$, giving the displayed order of the two arguments of $`h`$. Fixing all other pair labels gives a sector of probability $`w`$ and multiplicity $`d`$ for each sign. The two Schmidt weights are $`wp/d,w(1-p)/d`$ and the sum of squared moduli of the entries of $`D_{sq}^{\mathsf T}`$ in this sector is $`4d`$. Homogeneity of $`h`$ and the identical conjugate contribution give the formula after summing $`w`$. Different pairs are orthogonal and all diagonal terms are nonnegative.
-
-The integrated lower bound and the completely positive comparison give
+Its perturbation block $`X_{su}=\sqrt{2pl/h_j}\,L_j^{\mathsf T}`$ pairs the larger input weight with the smaller output eigenvalue when $`p\ge l`$. Write $`x=\lambda_s/\lambda_u`$ and $`z=p/l`$. In $`K_{\sigma\otimes\rho}(X)`$ both orientations together contribute
 
 ```math
-C_E(T_t)\ge \frac{t^2}{2(1+\alpha)}
-\sum_{s\lt q}4p(1-p)\frac{h(p\lambda_s,(1-p)\lambda_q)}{h(\lambda_s,\lambda_q)}.
+\begin{aligned}
+ S_j&=4pl\|V_j\|_{\mathrm{HS}}^2
+      \frac{h(p\lambda_s,l\lambda_u)}{h_j}\\
+ &=4p\|V_j\|_{\mathrm{HS}}^2
+ \frac{1-x}{1-zx}\left(1-\frac{\ln z}{\ln(1/x)}\right).
+\end{aligned}\qquad (9)
+```
+
+At $`zx=1`$ the product of the last two factors is $`(1-x)/\ln(1/x)`$ by continuity. The [assisted capacity formula](model.md#two-standard-capacity-facts), (7) and the lower Hessian bound give $`C_E\ge t^2\sum_j S_j/[2(1+\alpha)]`$. Dividing by (8) gives
+
+```math
+ \frac{C_E}{C}\ge\frac{1-\alpha}{1+\alpha}\sum_j S_j
+ \qquad(t\gt0).\qquad (10)
 ```
 
 ### Choosing the spectral range
 
-Now let $`r_b\gt 0`$ with $`b^2 r_b\to0`$. Take $`R=\min\{b,(b^2r_b)^{-1/2}\}`$, $`p=1-1/\ln R`$ for large enough $`b`$, and initially $`t_0=\sqrt{2r_b}`$. Then $`R\to\infty`$, $`b^2r_bR\to0`$ and $`\mu\ge1/(bR)`$. Uniformly for $`0\le t\le2t_0`$, $`\alpha=o(1)`$ and $`2mt^2R=o(1)`$. Indeed, $`\alpha=O(b\sqrt{r_bR})`$ throughout this interval.
-
-For a pair $`s\lt q`$, the log spacing is $`(q-s)\ln R/(b-1)`$. At most $`b(b-1)/\sqrt{\ln R}=o(b^2)`$ pairs have $`\ln(\lambda_q/\lambda_s)\lt \sqrt{\ln R}`$. For the other pairs, put $`x=\lambda_s/\lambda_q`$, $`z=p/(1-p)`$. Their scalar factor without the initial four is
+Use $`q=2`$ for all or PPT channels, $`q=3`$ for measure-and-prepare channels. Suppose $`b^q r_b\to0`$. Choose
 
 ```math
-p\frac{1-x}{1-zx}\left(1-\frac{\ln z}{\ln(1/x)}\right)=1-o(1)
+\begin{aligned}
+ R&=\min\{b,(b^q r_b)^{-1/2}\},&
+ \lambda_s&\propto R^{(s-1)/(b-1)},\\
+ f&=\min\{g_b,\ln R\},&
+ \delta&=1/\ln R .
+\end{aligned}
 ```
 
-uniformly, as $`zx\to0`$ and $`\ln z=O(\ln\ln R)`$. Consequently $`C_E(T_t)/C(T_t)\ge(2-o(1))b^2`$ uniformly on $`0\lt t\le2t_0`$. The [output upper bound](quadratic-output.md) supplies the reverse asymptotic estimate. The [capacity bounds](#channel-and-two-estimates) give $`C(T_{t_0})\sim r_b`$.
-
-## Matching the ordinary rate exactly
-
-At fixed $`b`$ the regularized capacity is continuous in $`t`$ on this interval. We give a direct argument using [Winter's conditional entropy bound](../references/RELATED_WORK.md#winter2016). For any two channels on these dimensions at half diamond distance $`\delta`$, replace one channel use at a time in an $`N`$-use output ensemble. In each replacement the receiver's other registers have identical marginal, and the half trace distance of the states is at most $`\delta`$. Thus the change in total entropy equals a change in conditional entropy of the replaced $`b`$-level output given the other outputs. For two states with half trace distance $`d`$, this change is at most
+Then $`R,f\to\infty`$, $`\mu\ge1/(bR)`$ and $`a_b=d+D\le b^2 g_b`$ eventually. Uniformly for $`0\le t\le2\sqrt{2r_b}`$,
 
 ```math
-2d\ln b+(1+d)h_2\!\left(\frac{d}{1+d}\right),
+ \alpha^2\le1024 b^2r_b R,\qquad
+ 2Mt^2 R\le16 b^2r_b R .
 ```
 
-where $`h_2`$ is binary entropy in nats. For states $`\rho,\tau`$ at distance $`d\gt0`$, write $`\rho-\tau=d(\gamma_+-\gamma_-)`$ with $`\gamma_\pm`$ the normalized positive and negative parts. Then $`(\rho+d\gamma_-)/(1+d)=(\tau+d\gamma_+)/(1+d)`$. These two mixtures have weights $`1/(1+d)`$ and $`d/(1+d)`$. Conditional entropy of each mixture exceeds the weighted average by between zero and the binary entropy of its flag, by strong subadditivity and the classical flag bound. The conditional entropies themselves lie in $`[-\ln b,\ln b]`$.
+Both vanish since $`b^q r_b R\le\sqrt{b^q r_b}`$. Thus (8) permits exact tuning. By (3), $`(1-\delta)\kappa^2\le p\|V_j\|_{\mathrm{HS}}^2\le1-\delta`$. Also $`1\le z=O(\ln^2 R)`$ eventually. All but $`o(b^2)`$ pairs have $`\ln(1/x)\ge\sqrt{\ln R}`$, since at most $`1+(b-1)/\sqrt{\ln R}`$ offsets fail. On those separated pairs (9) tends uniformly to four. The remaining terms are nonnegative. Equation (10) and the [output upper bound](quadratic-output.md) give $`C_E/(b^2C)\to2`$.
 
-The displayed modulus is increasing in $`d`$, so after telescoping it bounds the change per use in entropy at $`d=\delta`$. Apply it both to the average output and to each ensemble member. Twice the modulus then controls every per-use Holevo information and hence its regularized supremum. Diamond distance tends to zero for this affine finite-dimensional channel path.
+The witness input has entropy $`\ln m+h_2(\delta)+\delta\ln(D/m)=\ln m+o(1)`$ since $`D/m\le1+\ln R`$. The one-state case of [Shor's coding theorem](../references/RELATED_WORK.md#shor2004) therefore achieves the leading assisted rate with $`\log_2 m+o(1)`$ ebits per use. For each dimension choose rate slack $`o(b^2r_b)`$ and entanglement slack $`o(1)`$.
 
-Finally $`C(T_0)=0`$ while $`C(T_{2t_0})\gt r_b`$ by the lower capacity bound for large $`b`$. Continuity gives a parameter with $`C(T_t)=r_b`$. The assisted estimate holds throughout the positive interval.
+### A finite measurement and preparation
 
-## Finite checks
+For $`q=3`$ the same channel has a measure-and-prepare realization. Choose independent uniform fourth roots of unity $`u_s`$. Put $`|\psi\rangle=\sum_s\sqrt{\lambda_s}u_s|s\rangle`$ and for $`j=(s,k)`$ use real coefficients
 
-The [construction checks](../verification/check_attainable.py) test the annihilation-operator norm bound for $`b=2,3`$, four assisted scores and 24 three-use cases. The three-use cases exercise the conditional induction and the complex Gram bound. The [induction above](#conditional-quadratic-estimates-for-every-block-length) supplies the conclusion for arbitrary block lengths.
+```math
+ (y_{j1},y_{j2})=\sqrt{2v_j}
+ \big(\mathrm{Re}(u_s\bar u_k),\mathrm{Im}(u_s\bar u_k)\big).
+```
+
+Then $`|\psi\rangle\langle\psi|=\sigma+\sum_i y_iF_i`$. The $`y_i`$ have zero means and diagonal covariance with variance $`v_j`$ on both coordinates of pair $`j`$. An unmatched phase kills a cross term between different pairs, and the second moment of each complex phase is zero. Denote these coordinate variances by $`\nu_i`$. For outcome $`u=(u_1,\ldots,u_b)`$ use the effect
+
+```math
+ 4^{-b}\left(I+t\sum_i(y_i/\nu_i)A_i\right)
+```
+
+and prepare $`|\psi\rangle\langle\psi|`$. The effects sum to identity and are positive by (6) since
+
+```math
+ t^2\sum_i(y_i/\nu_i)^2
+ =2t^2\sum_j 1/v_j\le t^2b^3R=o(1).
+```
+
+The moments give (5) exactly. By Carathéodory's theorem the first and symmetric second moments can be preserved with at most $`1+M+M(M+1)/2`$ outcomes. Replace the uniform prefactors by the resulting probabilities. This completes the threshold theorem.
+
+## Can a constant times the square of the output dimension suffice?
+
+There is a limitation specific to (3). Put $`S=\sum_j\|V_j\|_{\mathrm{HS}}^2`$. For any unit $`x`$ let $`W_x`$ have columns $`V_jx`$. The upper half of (3) makes $`W_x`$ a contraction. Averaging $`|x^\dagger V_i^\dagger V_j x|^2`$ by the Haar second moment gives
+
+```math
+\begin{aligned}
+ S/d&\ge\mathbb E\,\mathrm{Tr}[(W_x^\dagger W_x)^2]\\
+ &=\frac{\mathrm{Tr}[(\sum_j V_jV_j^\dagger)^2]
+       +\sum_{i,j}|\mathrm{Tr}(V_i^\dagger V_j)|^2}{d(d+1)}\\
+ &\ge\frac{S^2(1/D+1/m)}{d(d+1)} .
+\end{aligned}
+```
+
+The last step uses the traces of two positive matrices of sizes $`D`$ and $`m`$. Hence $`S/(md)\le(1+1/d)/(1+m/D)`$. For $`d\to\infty`$, reaching $`S/(md)\to1`$ requires $`D/m\to\infty`$ in this design. Whether $`O(b^2)`$ inputs suffice for every allowed sequence remains open. The [shared-vector example](spectral-optimum.md#reaching-the-leading-coefficient-two) has $`d=1`$ and achieves the leading gain at a particular sequence of very small rates.
+
+[Finite checks](../verification/check_attainable.py) · [How much gain does a prescribed rate cost?](rate-loss.md)
